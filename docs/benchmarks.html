@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome CAD Agents — Leaderboards & Papers</title>
-<meta name="description" content="How good are AI agents at hardware design? Sortable leaderboards for mechanical, circuit and PCB; plus a paper table with one-tap TL;DR animations explaining each method.">
+<meta name="description" content="How good are AI agents at hardware design? Sortable leaderboards for mechanical, circuit and PCB; plus a paper table with method-grounded TL;DR animations.">
 <style>
   :root{
     --bg:#f7f8fa; --panel:#fff; --ink:#141821; --muted:#5b6472; --line:#e4e8ee;
@@ -51,6 +51,10 @@
   tbody tr:last-child td{border-bottom:0}
   .model{font-weight:600;display:flex;align-items:center;gap:7px}
   .lg{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;letter-spacing:-.02em}
+  .lg-logo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:20px;height:20px}
+  .lg-logo svg{width:100%;height:100%;display:block}
+  .lg-openai{color:var(--ink)}
+  .mmodels-inline{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
   .sub2{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
   .cellbar{position:relative;font-variant-numeric:tabular-nums}
   .cellbar .bar{position:absolute;right:0;top:50%;transform:translateY(-50%);height:20px;border-radius:5px;background:var(--bar);z-index:0}
@@ -74,32 +78,33 @@
   .mhead h3{margin:0;font-size:17px;line-height:1.3;flex:1}
   .mvenue{font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(31,86,148,.1);padding:3px 8px;border-radius:999px;white-space:nowrap}
   .mx{cursor:pointer;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:0 4px}
-  .midea{margin:2px 18px 12px;color:var(--muted);font-size:13.5px}
+  .midea{margin:2px 18px 10px;color:var(--muted);font-size:13.5px}
+  .mmodels{display:none;align-items:center;gap:6px;margin:0 18px 12px}
+  .mmodels.show{display:flex}
+  .mmodels .mlabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
   .mstage{background:linear-gradient(180deg,rgba(31,86,148,.05),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .anim-svg{display:block;width:100%;height:auto}
   .mhint{margin:10px 18px 16px;font-size:11.5px;color:var(--muted)}
   @media (max-width:640px){.metrics{grid-template-columns:1fr 1fr}.mhead h3{font-size:15px}}
-  /* ===== animation primitives ===== */
-  @keyframes drawline{to{stroke-dashoffset:0}}
-  @keyframes flow{to{stroke-dashoffset:-18}}
-  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
-  @keyframes blip{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}
-  @keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
-  @keyframes rise{0%{transform:scaleY(.05)}100%{transform:scaleY(1)}}
-  @keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-  @keyframes orbit{to{transform:rotate(360deg)}}
-  @keyframes hop{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-18px)}}
-  .adraw{stroke-dasharray:260;stroke-dashoffset:260;animation:drawline 2.6s ease-in-out infinite}
-  .aflow{stroke-dasharray:6 6;animation:flow 1.1s linear infinite}
-  .apulse{animation:pulse 1.6s ease-in-out infinite}
-  .apop{transform-box:fill-box;transform-origin:center;animation:pop 2.4s ease-in-out infinite}
+  /* scene player */
+  .sc-svg .sc-cap{font-size:10px;fill:var(--ink);text-anchor:middle;font-weight:600}
+  .sc-node{opacity:.34;transition:opacity .35s ease}
+  .sc-node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.2;transition:fill .35s ease,stroke .35s ease}
+  .sc-node text{fill:var(--muted);font-weight:600;text-anchor:middle;pointer-events:none;transition:fill .35s ease}
+  .sc-node.on{opacity:1}
+  .sc-node.on rect{fill:var(--accent);stroke:var(--accent)}
+  .sc-node.on[data-kind="data"] rect{fill:var(--accent-2);stroke:var(--accent-2)}
+  .sc-node.on[data-kind="out"] rect{fill:var(--amber);stroke:var(--amber)}
+  .sc-node.on text{fill:#fff}
+  .sc-edge{fill:none;stroke:var(--muted);stroke-opacity:.3;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease,stroke-opacity .45s ease}
+  .sc-edge.on{stroke:var(--accent-2);stroke-opacity:.85;stroke-dashoffset:0}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <span class="kicker">Awesome CAD Agents</span>
   <h1>Leaderboards &amp; paper TL;DRs</h1>
-  <p class="sub">Can AI agents design hardware? Compare models on <b>mechanical</b>, <b>circuit</b> and <b>PCB</b> benchmarks — then tap any paper's <b>TL;DR</b> to watch the idea.</p>
+  <p class="sub">Can AI agents design hardware? Compare models on <b>mechanical</b>, <b>circuit</b> and <b>PCB</b> benchmarks — then tap any paper's <b>TL;DR</b> to watch its method.</p>
   <div class="meta"><span>Data <b>2026-12-14</b></span><span>Sources: CADAgentBench · EEBench · PCBBench</span><span><a href="https://github.com/pando-ai-labs/awesome-cad-agent">← repo</a></span></div>
 </div></header>
 
@@ -172,7 +177,7 @@
 
   <section class="bench" id="papers">
     <div class="bh"><h2>Papers — tap TL;DR to watch</h2></div>
-    <p class="src">Venue abbreviations: CVPR · ICCV · ICML · NeurIPS · ICLR · TMLR · DATE · MLCAD · AAAI · DAC · TCAD · TODAES · TII · D&amp;T · TOG. Titles open a PDF/DOI.</p>
+    <p class="src">Each animation is built from that paper's <b>Method</b> section (abstract when full text is paywalled). Venue abbreviations: CVPR · ICCV · ICML · NeurIPS · ICLR · TMLR · DATE · MLCAD · AAAI · DAC · TCAD · TODAES · TII · D&amp;T · TOG.</p>
     <div class="tablecard"><div class="scroll"><table class="ptable"><thead><tr>
       <th>#</th><th style="text-align:left">Paper</th><th style="text-align:right">Venue</th><th>TL;DR</th>
     </tr></thead><tbody id="papers-body"></tbody></table></div></div>
@@ -183,18 +188,34 @@
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mtitle">
     <div class="mhead"><h3 id="mtitle"></h3><span class="mvenue" id="mvenue"></span><button class="mx" id="mx" aria-label="Close">×</button></div>
     <p class="midea" id="midea"></p>
+    <div class="mmodels" id="mmodels"></div>
     <div class="mstage" id="mstage"></div>
-    <p class="mhint">Looping schematic of the idea — not the exact architecture.</p>
+    <p class="mhint" id="mhint"></p>
   </div>
 </div>
 
 <script>
+/* ---------- real brand logos (inline SVG) ---------- */
+const LOGO = {
+  openai: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg"><path d="M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z"/></svg>',
+  anthropic: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" fill="#D97757" fill-rule="nonzero"/></svg>',
+  google: '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gm0)"/><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#gm1)"/><defs><linearGradient gradientUnits="userSpaceOnUse" id="gm0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"/><stop offset="1" stop-color="#08B962" stop-opacity="0"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="gm1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"/><stop offset="1" stop-color="#F94543" stop-opacity="0"/></linearGradient></defs></svg>'
+};
+const LNAME = { openai:"OpenAI (ChatGPT)", anthropic:"Claude (Anthropic)", google:"Gemini (Google)" };
+function logo(k, px){ const s = px || 18; return '<span class="lg-logo lg-' + k + '" title="' + LNAME[k] + '" aria-label="' + LNAME[k] + '" style="width:' + s + 'px;height:' + s + 'px">' + LOGO[k] + '</span>'; }
+function modelsInline(models){ if(!models || !models.length) return ""; return '<span class="mmodels-inline">' + models.map(function(k){ return logo(k, 14); }).join("") + '</span>'; }
+
 const PROVIDERS = {
-  Google:["G","#4285F4"], OpenAI:["O","#10A37F"], Anthropic:["A","#D97757"],
   Meta:["M","#0866FF"], xAI:["x","#111827"], DeepSeek:["D","#4D6BFE"],
   Qwen:["Q","#6B4FBB"], "Z.ai":["Z","#1F8A70"], Mistral:["Mi","#FA520F"]
 };
-function badge(p){ const m=PROVIDERS[p]; return m?`<span class="lg" style="background:${m[1]}">${m[0]}</span>`:""; }
+function badge(p){
+  if(p === "OpenAI") return logo("openai", 16);
+  if(p === "Anthropic") return logo("anthropic", 16);
+  if(p === "Google") return logo("google", 16);
+  const m = PROVIDERS[p];
+  return m ? '<span class="lg" style="background:' + m[1] + '">' + m[0] + '</span>' : "";
+}
 
 const MECH=[
  {model:"Gemini 4 Argon",provider:"Google",overall:75.0,solved:89.0,mass:.918,visual:.916,feasible:61.0,reward:1.082,time:60.9,cost:"—"},
@@ -267,198 +288,171 @@ function buildTable(id,rows,cfg){
 
 /* ---------- papers ---------- */
 const PAPERS=[
- // cat, title, url, venue, year, arch, idea
- ["CAD Representation","BRepNet: Topological Message Passing for Solid Models","https://arxiv.org/pdf/2104.00706","CVPR",2021,"graph","Messages flow face↔edge↔vertex over the B-rep."],
- ["CAD Representation","UV-Net: Learning from Boundary Representations","https://arxiv.org/pdf/2006.10211","CVPR",2021,"graph","UV-grid patches + graph net encode surfaces."],
- ["CAD Representation","DeepCAD: Generative Network for CAD Models","https://arxiv.org/pdf/2105.09492","ICCV",2021,"seq","Autoregressively emit CAD command sequences."],
- ["CAD Representation","SkexGen: Autoregressive CAD Construction Sequences","https://arxiv.org/pdf/2207.04632","ICML",2022,"seq","Disentangled codebooks drive construction order."],
- ["CAD Representation","SolidGen: Autoregressive Model for Direct B-rep Synthesis","https://arxiv.org/pdf/2203.13944","TMLR",2023,"seq","Build faces and edges directly, step by step."],
- ["CAD Representation","Hierarchical Neural Coding for Controllable CAD Generation","https://arxiv.org/pdf/2307.00149","ICML",2023,"graph","Hierarchical codes control what gets generated."],
- ["CAD Representation","Point2CAD: Reverse Engineering CAD from Point Clouds","https://arxiv.org/pdf/2312.04962","CVPR",2024,"points","Points → fitted surfaces → parametric B-rep."],
- ["Text / Multimodal→CAD","Text2CAD: Sequential CAD from Text Prompts","https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf","NeurIPS",2024,"seq","Text becomes a stream of CAD commands."],
- ["Text / Multimodal→CAD","FlexCAD: Controllable CAD Generation with LLMs","https://arxiv.org/pdf/2411.05823","ICLR",2025,"seq","An LLM writes commands you can steer."],
- ["Text / Multimodal→CAD","CAD-Coder: Text-to-CAD with Chain-of-Thought","https://arxiv.org/pdf/2505.19713","NeurIPS",2025,"codegen","Reason, then output runnable CAD code."],
- ["Text / Multimodal→CAD","CAD-Recode: Reverse-Engineering CAD Code from Points","https://arxiv.org/pdf/2412.14042","ICCV",2025,"points","Points → Python CAD code, executed."],
- ["Text / Multimodal→CAD","Img2CAD: Single Image → 3D CAD","https://arxiv.org/pdf/2410.03417","IEEE TII",2025,"image","One photo is lifted into a 3D solid."],
- ["Text / Multimodal→CAD","CAD-MLLM: Multimodality-Conditioned CAD","https://arxiv.org/pdf/2411.04954","arXiv",2024,"image","Text, image or points all map to CAD."],
- ["Chip Placement & Routing","A Graph Placement Methodology for Fast Chip Design","https://doi.org/10.1038/s41586-021-03544-w","Nature",2021,"place","RL moves cells to cut wirelength."],
- ["Chip Placement & Routing","MaskPlace: Reinforced Visual Placement","https://arxiv.org/pdf/2211.13382","NeurIPS",2022,"place","Place cells by painting a visual mask."],
- ["Chip Placement & Routing","ChiPFormer: Transferable Placement via Decision Transformer","https://arxiv.org/pdf/2306.14744","ICML",2023,"place","Offline trajectories transfer placement skill."],
- ["Chip Placement & Routing","DREAMPlace: GPU Analytic Placement","https://doi.org/10.1109/tcad.2020.3003843","TCAD",2020,"place","Gradient/GPU solver spreads cells fast."],
- ["Chip Placement & Routing","NCTU-GR 2.0: Collision-Aware Global Routing","https://doi.org/10.1109/tcad.2012.2235124","TCAD",2013,"route","Threaded maze routing avoids collisions."],
- ["Analog & Schematic","AutoCkt: RL for Analog Circuit Design","https://arxiv.org/pdf/2001.01808","DATE",2020,"analog","RL tunes component values to hit specs."],
- ["Analog & Schematic","ALIGN: Automated Analog Layout","https://arxiv.org/pdf/2008.10682","IEEE D&T",2020,"analog","Blocks are placed and wired automatically."],
- ["Analog & Schematic","AnalogCoder: Analog Design via Code Generation","https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171","AAAI",2025,"codegen","LLM writes and simulates analog code."],
- ["Analog & Schematic","Netlistify: Schematics → Netlists","https://doi.org/10.1109/mlcad65511.2025.11189145","MLCAD",2025,"sch2net","Read a schematic image, extract the netlist."],
- ["Analog & Schematic","SINA: Schematic Image → Netlist","https://arxiv.org/pdf/2601.22114","DATE",2026,"sch2net","Vision model parses symbols into a netlist."],
- ["Verilog / RTL","Benchmarking LLMs for Verilog RTL Generation","https://arxiv.org/pdf/2212.11140","DATE",2023,"codegen","Text → Verilog, graded by simulation."],
- ["Verilog / RTL","ChipNeMo: Domain-Adapted LLMs for Chip Design","https://arxiv.org/pdf/2311.00176","arXiv",2023,"codegen","Chip-tuned LLM writes design + EDA scripts."],
- ["Verilog / RTL","VeriGen: LLM for Verilog Generation","https://arxiv.org/pdf/2308.00708","TODAES",2024,"codegen","Fine-tuned model drafts Verilog from spec."],
- ["Verilog / RTL","RTLCoder: Open LLM-Assisted RTL Generation","https://doi.org/10.1109/tcad.2024.3483089","TCAD",2024,"codegen","Open model generates synthesizable RTL."],
- ["Verilog / RTL","ChatEDA: LLM Agent for EDA","https://arxiv.org/pdf/2308.10204","TCAD",2024,"codegen","An agent calls EDA tools to finish the flow."],
- ["Verilog / RTL","BetterV: Controlled Verilog Generation","https://raw.githubusercontent.com/mlresearch/v235/main/assets/pei24e/pei24e.pdf","ICML",2024,"codegen","Discriminator steers better Verilog."],
- ["Verilog / RTL","RTLFixer: Fixing RTL Syntax Errors with LLMs","https://dl.acm.org/doi/pdf/10.1145/3649329.3657353?download=true","DAC",2024,"codegen","Compiler errors feed back to auto-fix RTL."],
- ["Verilog / RTL","AutoChip: HDL Generation with LLM Feedback","https://arxiv.org/pdf/2311.04887","arXiv",2023,"codegen","Generate HDL, compile, repair, repeat."],
- ["Surveys","Machine Learning for EDA: A Survey","https://arxiv.org/pdf/2102.03357","TODAES",2021,"survey","Map of ML techniques across the EDA flow."],
- ["Surveys","LLMs for EDA: A Survey","https://doi.org/10.1145/3715324","TODAES",2025,"survey","Map of LLM uses across EDA."],
- ["PCB-Specific","FanoutNet: Neuralized PCB Fanout Automation","https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802","AAAI",2023,"route","RL routes PCB fanouts around pins."],
- ["PCB-Specific","Security-Oriented PCB Routing with Deep RL","https://doi.org/10.1016/j.vlsi.2025.102602","Integration",2025,"route","RL routes traces to meet security goals."],
- ["PCB-Specific","PCB-QA: Datasheet QA for PCB Design","https://dl.acm.org/doi/pdf/10.1145/3811922","TODAES",2026,"doc","Ask a datasheet, get a cited answer."]
+ ["CAD Representation","BRepNet: Topological Message Passing for Solid Models","https://arxiv.org/pdf/2104.00706","CVPR",2021],
+ ["CAD Representation","UV-Net: Learning from Boundary Representations","https://arxiv.org/pdf/2006.10211","CVPR",2021],
+ ["CAD Representation","DeepCAD: Generative Network for CAD Models","https://arxiv.org/pdf/2105.09492","ICCV",2021],
+ ["CAD Representation","SkexGen: Autoregressive CAD Construction Sequences","https://arxiv.org/pdf/2207.04632","ICML",2022],
+ ["CAD Representation","SolidGen: Autoregressive Model for Direct B-rep Synthesis","https://arxiv.org/pdf/2203.13944","TMLR",2023],
+ ["CAD Representation","Hierarchical Neural Coding for Controllable CAD Generation","https://arxiv.org/pdf/2307.00149","ICML",2023],
+ ["CAD Representation","Point2CAD: Reverse Engineering CAD from Point Clouds","https://arxiv.org/pdf/2312.04962","CVPR",2024],
+ ["Text / Multimodal→CAD","Text2CAD: Sequential CAD from Text Prompts","https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf","NeurIPS",2024],
+ ["Text / Multimodal→CAD","FlexCAD: Controllable CAD Generation with LLMs","https://arxiv.org/pdf/2411.05823","ICLR",2025],
+ ["Text / Multimodal→CAD","CAD-Coder: Text-to-CAD with Chain-of-Thought","https://arxiv.org/pdf/2505.19713","NeurIPS",2025],
+ ["Text / Multimodal→CAD","CAD-Recode: Reverse-Engineering CAD Code from Points","https://arxiv.org/pdf/2412.14042","ICCV",2025],
+ ["Text / Multimodal→CAD","Img2CAD: Single Image → 3D CAD","https://arxiv.org/pdf/2410.03417","IEEE TII",2025],
+ ["Text / Multimodal→CAD","CAD-MLLM: Multimodality-Conditioned CAD","https://arxiv.org/pdf/2411.04954","arXiv",2024],
+ ["Chip Placement & Routing","A Graph Placement Methodology for Fast Chip Design","https://doi.org/10.1038/s41586-021-03544-w","Nature",2021],
+ ["Chip Placement & Routing","MaskPlace: Reinforced Visual Placement","https://arxiv.org/pdf/2211.13382","NeurIPS",2022],
+ ["Chip Placement & Routing","ChiPFormer: Transferable Placement via Decision Transformer","https://arxiv.org/pdf/2306.14744","ICML",2023],
+ ["Chip Placement & Routing","DREAMPlace: GPU Analytic Placement","https://doi.org/10.1109/tcad.2020.3003843","TCAD",2020],
+ ["Chip Placement & Routing","NCTU-GR 2.0: Collision-Aware Global Routing","https://doi.org/10.1109/tcad.2012.2235124","TCAD",2013],
+ ["Analog & Schematic","AutoCkt: RL for Analog Circuit Design","https://arxiv.org/pdf/2001.01808","DATE",2020],
+ ["Analog & Schematic","ALIGN: Automated Analog Layout","https://arxiv.org/pdf/2008.10682","IEEE D&T",2020],
+ ["Analog & Schematic","AnalogCoder: Analog Design via Code Generation","https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171","AAAI",2025],
+ ["Analog & Schematic","Netlistify: Schematics → Netlists","https://doi.org/10.1109/mlcad65511.2025.11189145","MLCAD",2025],
+ ["Analog & Schematic","SINA: Schematic Image → Netlist","https://arxiv.org/pdf/2601.22114","DATE",2026],
+ ["Verilog / RTL","Benchmarking LLMs for Verilog RTL Generation","https://arxiv.org/pdf/2212.11140","DATE",2023],
+ ["Verilog / RTL","ChipNeMo: Domain-Adapted LLMs for Chip Design","https://arxiv.org/pdf/2311.00176","arXiv",2023],
+ ["Verilog / RTL","VeriGen: LLM for Verilog Generation","https://arxiv.org/pdf/2308.00708","TODAES",2024],
+ ["Verilog / RTL","RTLCoder: Open LLM-Assisted RTL Generation","https://doi.org/10.1109/tcad.2024.3483089","TCAD",2024],
+ ["Verilog / RTL","ChatEDA: LLM Agent for EDA","https://arxiv.org/pdf/2308.10204","TCAD",2024],
+ ["Verilog / RTL","BetterV: Controlled Verilog Generation","https://raw.githubusercontent.com/mlresearch/v235/main/assets/pei24e/pei24e.pdf","ICML",2024],
+ ["Verilog / RTL","RTLFixer: Fixing RTL Syntax Errors with LLMs","https://dl.acm.org/doi/pdf/10.1145/3649329.3657353?download=true","DAC",2024],
+ ["Verilog / RTL","AutoChip: HDL Generation with LLM Feedback","https://arxiv.org/pdf/2311.04887","arXiv",2023],
+ ["Surveys","Machine Learning for EDA: A Survey","https://arxiv.org/pdf/2102.03357","TODAES",2021],
+ ["Surveys","LLMs for EDA: A Survey","https://doi.org/10.1145/3715324","TODAES",2025],
+ ["PCB-Specific","FanoutNet: Neuralized PCB Fanout Automation","https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802","AAAI",2023],
+ ["PCB-Specific","Security-Oriented PCB Routing with Deep RL","https://doi.org/10.1016/j.vlsi.2025.102602","Integration",2025],
+ ["PCB-Specific","PCB-QA: Datasheet QA for PCB Design","https://dl.acm.org/doi/pdf/10.1145/3811922","TODAES",2026]
 ];
+
+/* Each scene is authored from that paper's Method section (abstract when paywalled).
+   nodes: [label, id, x, y, kind]  edges: [fromId, toId]  steps: [caption, [active ids]]  models: grounded vendors */
+const SCENES=[
+ {n:[["Face","f",60,40,"data"],["Edge","ed",60,100,"data"],["Loop","lo",150,40,"data"],["Coedge","co",150,100,"data"],["Vertex","v",250,70,"data"]],e:[["f","ed"],["f","lo"],["lo","co"],["ed","co"],["co","v"]],s:[["B-rep: faces, edges, loops, coedges, vertices",["f","ed","lo","co","v"]],["Coedges link faces to edges",["co"]],["Message passing over the topology",["f","ed","lo","co","v"]]],m:[],g:"method"},
+ {n:[["B-rep","b",55,70,"data"],["UV-grid","u",130,40,"data"],["Face graph","g",130,105,"data"],["GNN + CNN","nn",210,70,"proc"],["Embedding","em",280,70,"out"]],e:[["b","u"],["b","g"],["u","nn"],["g","nn"],["nn","em"]],s:[["Sample a UV-grid on each face",["b","u"]],["Build a face-adjacency graph",["g"]],["One embedding per solid",["nn","em"]]],m:[],g:"method"},
+ {n:[["Commands","c",55,70,"in"],["Transformer enc","te",140,42,"proc"],["Latent","z",215,42,"data"],["Transformer dec","td",140,112,"proc"],["New solid","out",265,112,"out"]],e:[["c","te"],["te","z"],["z","td"],["td","out"]],s:[["CAD = sketch + extrude commands",["c"]],["Transformer autoencoder",["te","z"]],["Sample latent → new commands",["td","out"]]],m:[],g:"method"},
+ {n:[["Two codebooks","cb",70,55,"data"],["Topology code","t",70,112,"data"],["Geometry code","g",160,55,"data"],["Decoder","dec",235,82,"proc"],["Sequence","seq",290,82,"out"]],e:[["cb","t"],["cb","g"],["t","dec"],["g","dec"],["dec","seq"]],s:[["Disentangle topology vs geometry",["cb","t","g"]],["One codebook per factor",["t","g"]],["Autoregressive construction",["dec","seq"]]],m:[],g:"method"},
+ {n:[["Faces","f",60,45,"data"],["Edges","ed",130,45,"data"],["Vertices","v",200,45,"data"],["Pointer net","p",135,108,"proc"],["B-rep","br",265,78,"out"]],e:[["f","ed"],["ed","v"],["ed","p"],["p","v"],["v","br"]],s:[["Predict faces, then edges, then vertices",["f","ed","v"]],["Pointer net reuses vertices",["p"]],["Assemble a B-rep directly",["br"]]],m:[],g:"method"},
+ {n:[["Model code","m",60,50,"data"],["Part code","p",140,50,"data"],["Sketch code","sk",220,50,"data"],["LLM","llm",140,112,"proc"],["CAD","cad",265,112,"out"]],e:[["m","p"],["p","sk"],["llm","m"],["llm","p"],["llm","sk"],["sk","cad"]],s:[["Codes: model→part→sketch",["m","p","sk"]],["LLM picks the level to edit",["llm"]],["Only that level changes",["cad"]]],m:[],g:"method"},
+ {n:[["Point cloud","pc",55,70,"in"],["Face clusters","cl",128,42,"data"],["Surfaces","su",128,108,"data"],["B-rep","br",215,75,"out"]],e:[["pc","cl"],["pc","su"],["cl","br"],["su","br"]],s:[["Split points into face clusters",["pc","cl"]],["Fit primitives and splines",["su"]],["Assemble the B-rep",["br"]]],m:[],g:"method"},
+ {n:[["Text prompt","t",55,42,"in"],["Annotated CAD","a",55,110,"data"],["Transformer","tr",150,76,"proc"],["Command seq","cs",245,76,"out"]],e:[["t","a"],["t","tr"],["a","tr"],["tr","cs"]],s:[["Annotate CAD models with text",["t","a"]],["Transformer maps text→commands",["tr"]],["Beginner-to-expert prompts",["cs"]]],m:[],g:"method"},
+ {n:[["CAD + mask","cm",65,70,"in"],["Tokenizer","tk",140,40,"proc"],["Fine-tuned LLM","llm",140,105,"proc"],["New CAD","nc",240,70,"out"]],e:[["cm","tk"],["tk","llm"],["llm","nc"]],s:[["Mask the part to change",["cm"]],["LLM rewrites its tokens",["tk","llm"]],["Only masked part changes",["nc"]]],m:[],g:"method"},
+ {n:[["Text","t",52,42,"in"],["Chain-of-thought","cot",120,82,"proc"],["CadQuery code","code",205,42,"data"],["Render+reward","r",272,98,"out"]],e:[["t","cot"],["cot","code"],["code","r"]],s:[["Reason step by step",["t","cot"]],["Emit runnable CadQuery",["code"]],["Execute and score geometry",["r"]]],m:[],g:"method"},
+ {n:[["Point cloud","pc",55,70,"in"],["Projector","pj",118,70,"proc"],["Code LLM","llm",196,42,"proc"],["CadQuery","cq",196,108,"data"],["Solid","sld",280,75,"out"]],e:[["pc","pj"],["pj","llm"],["llm","cq"],["cq","sld"]],s:[["Points → tokens",["pc","pj"]],["LLM writes CAD code",["llm","cq"]],["Run code → solid",["sld"]]],m:[],g:"method"},
+ {n:[["Image","img",55,70,"in"],["SVG wireframe","w",132,42,"data"],["CAD params","pr",132,108,"data"],["Editable CAD","cad",228,75,"out"]],e:[["img","w"],["img","pr"],["w","cad"],["pr","cad"]],s:[["Structured visual geometry",["img","w"]],["Vectorized wireframe + params",["pr"]],["Editable parametric CAD",["cad"]]],m:[],g:"method"},
+ {n:[["Text","t",52,36,"in"],["Image","i",52,80,"in"],["Points","p",52,120,"in"],["MLLM","m",148,82,"proc"],["Commands","c",228,82,"data"],["CAD","cad",292,82,"out"]],e:[["t","m"],["i","m"],["p","m"],["m","c"],["c","cad"]],s:[["Any modality is a condition",["t","i","p"]],["MLLM fuses them",["m"]],["Emit CAD commands",["c","cad"]]],m:[],g:"method"},
+ {n:[["Netlist graph","g",58,70,"in"],["GNN","g2",130,70,"proc"],["RL policy","p",200,42,"proc"],["Placement","pl",200,108,"out"],["Wirelength","w",280,70,"data"]],e:[["g","g2"],["g2","p"],["p","pl"],["pl","w"]],s:[["Chip = graph of cells and nets",["g","g2"]],["GNN + RL policy picks a cell",["p"]],["Place to cut wirelength",["pl","w"]]],m:[],g:"summary"},
+ {n:[["Board canvas","c",58,70,"in"],["CNN encoder","e",132,42,"proc"],["Policy","p",205,70,"proc"],["Painted mask","m",282,100,"out"]],e:[["c","e"],["e","p"],["p","m"]],s:[["View placement as a picture",["c"]],["Conv encoder-decoder policy",["e","p"]],["Paint cells onto the mask",["m"]]],m:[],g:"method"},
+ {n:[["Offline runs","r",60,55,"data"],["Decision Trans.","dt",152,76,"proc"],["Policy","p",228,42,"proc"],["New placement","np",228,110,"out"]],e:[["r","dt"],["dt","p"],["p","np"]],s:[["Collect offline placements",["r"]],["Decision Transformer learns",["dt"]],["Transfer to new chips",["p","np"]]],m:[],g:"method"},
+ {n:[["Netlist","n",55,55,"in"],["Analytic solver","s",125,76,"proc"],["GPU kernels","k",205,42,"proc"],["Placement","pl",205,110,"out"],["~40x faster","f",288,76,"data"]],e:[["n","s"],["s","k"],["k","pl"],["pl","f"]],s:[["Analytic placement = training",["n","s"]],["Wirelength + density kernels",["k"]],["GPU speedup, same quality",["pl","f"]]],m:[],g:"abstract"},
+ {n:[["Routing grid","g",55,55,"in"],["Maze routing","m",125,76,"proc"],["BLMR","b",198,42,"proc"],["Steiner tree","t",198,110,"data"],["Routes","r",282,76,"out"]],e:[["g","m"],["m","b"],["b","t"],["t","r"]],s:[["Global routing grid",["g"]],["Bounded-length maze routing",["m","b"]],["Threads + Steiner tree",["t","r"]]],m:[],g:"abstract"},
+ {n:[["Specs","sp",55,48,"in"],["Device sizes","d",122,76,"proc"],["Simulator","sim",200,76,"proc"],["Spec met","ok",278,48,"out"],["RL agent","rl",160,118,"data"]],e:[["sp","rl"],["rl","d"],["d","sim"],["sim","ok"],["sim","rl"]],s:[["Target: gain, power, bandwidth",["sp"]],["RL picks device sizes",["rl","d"]],["Simulate until specs are met",["sim","ok"]]],m:[],g:"method"},
+ {n:[["Netlist","n",52,70,"in"],["Primitives","p",122,40,"data"],["Placer","pl",192,40,"proc"],["Router","rt",192,108,"proc"],["GDSII","g",282,72,"out"]],e:[["n","p"],["p","pl"],["p","rt"],["pl","g"],["rt","g"]],s:[["Unannotated netlist + PDK",["n"]],["Generate primitive cells",["p"]],["Place, route → GDSII",["pl","rt","g"]]],m:[],g:"method"},
+ {n:[["Prompt","p",52,55,"in"],["LLM","llm",122,76,"proc"],["Python code","c",198,42,"data"],["Simulator","sim",198,110,"proc"],["Feedback","f",278,76,"data"]],e:[["p","llm"],["llm","c"],["c","sim"],["sim","f"],["f","llm"]],s:[["LLM writes analog code",["p","llm"]],["Simulate the circuit",["c","sim"]],["Feedback loop, no training",["f"]]],m:["openai"],g:"abstract"},
+ {n:[["Schematic img","img",52,70,"in"],["Detector","d",122,70,"proc"],["Symbols","sym",194,42,"data"],["Wires","w",194,108,"data"],["Netlist","nl",280,76,"out"]],e:[["img","d"],["d","sym"],["d","w"],["sym","nl"],["w","nl"]],s:[["Detect components and wires",["img","d"]],["Read symbols and labels",["sym","w"]],["Emit a SPICE netlist",["nl"]]],m:[],g:"abstract"},
+ {n:[["Schematic","img",52,70,"in"],["OCR","ocr",108,42,"proc"],["VLM GPT-4o","vlm",108,108,"proc"],["Text","t",188,42,"data"],["Netlist","nl",272,76,"out"]],e:[["img","ocr"],["img","vlm"],["ocr","t"],["t","vlm"],["vlm","nl"]],s:[["OCR extracts the text",["img","ocr","t"]],["VLM assigns refs and values",["vlm"]],["Generate a SPICE netlist",["nl"]]],m:["openai"],g:"method"},
+ {n:[["Spec","s",52,55,"in"],["LLM","llm",122,76,"proc"],["Verilog","v",198,42,"data"],["Simulator","sim",198,110,"proc"],["pass@k","k",282,76,"out"]],e:[["s","llm"],["llm","v"],["v","sim"],["sim","k"]],s:[["Natural-language spec",["s"]],["LLM writes Verilog",["llm","v"]],["Simulate and score pass@k",["sim","k"]]],m:["openai"],g:"method"},
+ {n:[["LLaMA2 base","b",55,55,"data"],["Domain adapt","a",132,76,"proc"],["Design","d",208,38,"out"],["EDA scripts","e",208,80,"out"],["Docs","doc",285,118,"out"]],e:[["b","a"],["a","d"],["a","e"],["a","doc"]],s:[["Start from LLaMA2",["b"]],["Adapt on chip corpora",["a"]],["Design, scripts, docs",["d","e","doc"]]],m:[],g:"method"},
+ {n:[["Verilog corpus","c",60,55,"data"],["Fine-tune","ft",135,76,"proc"],["Open LLM","m",212,55,"out"],["Modules","mod",282,100,"out"]],e:[["c","ft"],["ft","m"],["m","mod"]],s:[["Curate a Verilog corpus",["c"]],["Fine-tune an open LLM",["ft","m"]],["Generate Verilog modules",["mod"]]],m:[],g:"method"},
+ {n:[["Instructions","i",55,55,"data"],["Dataset","d",125,76,"proc"],["Open LLM","m",202,55,"proc"],["Verilog","v",278,96,"out"]],e:[["i","d"],["d","m"],["m","v"]],s:[["Build an instruction dataset",["i","d"]],["Fine-tune an open model",["m"]],["Synthesizable RTL output",["v"]]],m:[],g:"abstract"},
+ {n:[["User task","t",50,50,"in"],["LLM agent","a",125,76,"proc"],["EDA tools","e",205,42,"data"],["Result","r",205,110,"out"]],e:[["t","a"],["a","e"],["e","a"],["a","r"]],s:[["Parse the user task",["t"]],["Agent calls EDA tools",["a","e"]],["Return the finished flow",["r"]]],m:[],g:"method"},
+ {n:[["Spec","s",50,50,"in"],["Generator","g",122,76,"proc"],["Verilog","v",198,42,"data"],["Discriminator","d",198,110,"proc"],["Better","b",280,76,"out"]],e:[["s","g"],["g","v"],["v","d"],["d","g"],["d","b"]],s:[["Generator drafts Verilog",["s","g","v"]],["Discriminator scores the AIG",["d"]],["Steer toward smaller code",["b"]]],m:[],g:"method"},
+ {n:[["Broken Verilog","b",55,55,"in"],["Compiler","c",122,76,"proc"],["RAG fixes","r",194,42,"data"],["ReAct loop","a",194,110,"proc"],["Fixed","f",280,76,"out"]],e:[["b","c"],["c","r"],["r","a"],["a","c"],["a","f"]],s:[["Compile error",["b","c"]],["Retrieve similar fixes",["r"]],["ReAct loop repairs code",["a","f"]]],m:[],g:"abstract"},
+ {n:[["Prompt","p",50,55,"in"],["LLM","llm",122,76,"proc"],["Verilog","v",198,42,"data"],["Compiler","c",198,110,"proc"],["Feedback","f",278,76,"data"]],e:[["p","llm"],["llm","v"],["v","c"],["c","f"],["f","llm"]],s:[["Generate HDL",["p","llm","v"]],["Compile and test",["c"]],["Feed errors back",["f"]]],m:["openai"],g:"method"},
+ {n:[["RTL","r",55,50,"data"],["Placement","p",125,76,"proc"],["Routing","ro",202,50,"proc"],["Signoff","s",280,78,"out"]],e:[["r","p"],["p","ro"],["ro","s"]],s:[["ML across the EDA flow",["r"]],["Placement, routing, signoff",["p","ro"]],["Survey of techniques",["s"]]],m:[],g:"method"},
+ {n:[["LLMs","l",55,55,"data"],["EDA stages","e",132,76,"proc"],["Customization","c",208,50,"proc"],["Open problems","o",282,84,"out"]],e:[["l","e"],["e","c"],["c","o"]],s:[["LLMs across EDA",["l","e"]],["Model size and tuning",["c"]],["Survey + open problems",["o"]]],m:[],g:"abstract"},
+ {n:[["Pins + nets","p",55,55,"in"],["Board state","s",128,76,"data"],["RL agent","a",205,55,"proc"],["Fanout","f",280,96,"out"]],e:[["p","s"],["s","a"],["a","f"]],s:[["Pins and nets to fan out",["p"]],["RL routes from board state",["s","a"]],["Fanout eases later routing",["f"]]],m:[],g:"abstract"},
+ {n:[["Board","b",55,55,"in"],["Threats","t",128,42,"data"],["RL router","r",176,100,"proc"],["Traces","tr",252,74,"out"]],e:[["b","t"],["b","r"],["t","r"],["r","tr"]],s:[["Security constraints",["b","t"]],["RL routes the traces",["r"]],["Meet security and rules",["tr"]]],m:[],g:"summary"},
+ {n:[["Datasheets","d",55,55,"in"],["Retriever","r",128,76,"proc"],["LLM","l",202,55,"proc"],["Answer","a",278,84,"out"]],e:[["d","r"],["r","l"],["l","a"]],s:[["Datasheets are ingested",["d","r"]],["RAG retrieves evidence",["r","l"]],["Cited answer",["a"]]],m:[],g:"abstract"}
+];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function sceneSVG(sc){
+  const by={}; sc.n.forEach(function(n){ by[n[1]]=n; });
+  let edges="";
+  sc.e.forEach(function(pair){
+    const A=by[pair[0]], B=by[pair[1]]; if(!A||!B) return;
+    edges += '<path class="sc-edge" data-a="'+pair[0]+'" data-b="'+pair[1]+'" pathLength="1" d="M'+A[2]+' '+A[3]+' L'+B[2]+' '+B[3]+'"/>';
+  });
+  let nodes="";
+  sc.n.forEach(function(n){
+    const label=n[0], id=n[1], x=n[2], y=n[3], kind=n[4]||"proc";
+    const w=Math.max(42, Math.min(104, label.length*5.1+16));
+    let x1=x-w/2, x2=x+w/2;
+    if(x1<4){ x1=4; x2=4+w; }
+    if(x2>316){ x2=316; x1=316-w; }
+    const cx=(x1+x2)/2, fs=label.length>16?7.6:8.5;
+    nodes += '<g class="sc-node" data-id="'+id+'" data-kind="'+kind+'">'+'<rect x="'+x1.toFixed(1)+'" y="'+(y-12)+'" width="'+w.toFixed(1)+'" height="24" rx="6"/>'+'<text x="'+cx.toFixed(1)+'" y="'+y+'" font-size="'+fs+'" dominant-baseline="central">'+esc(label)+'</text></g>';
+  });
+  return '<svg viewBox="0 0 320 180" class="anim-svg sc-svg">'+edges+nodes+'<text class="sc-cap" x="160" y="168"></text></svg>';
+}
+function startScene(stage, sc){
+  let i=0, t=null, to=null;
+  const nodes = Array.prototype.slice.call(stage.querySelectorAll(".sc-node"));
+  const edges = Array.prototype.slice.call(stage.querySelectorAll(".sc-edge"));
+  const cap = stage.querySelector(".sc-cap");
+  function paint(){
+    const on={};
+    for(let k=0;k<=i;k++){ (sc.s[k][1]||[]).forEach(function(id){ on[id]=1; }); }
+    nodes.forEach(function(el){ el.classList.toggle("on", !!on[el.getAttribute("data-id")]); });
+    edges.forEach(function(el){ el.classList.toggle("on", !!(on[el.getAttribute("data-a")] && on[el.getAttribute("data-b")])); });
+    cap.textContent = sc.s[i][0];
+  }
+  function loop(){
+    i=0; paint();
+    t=setInterval(function(){
+      i++;
+      if(i>=sc.s.length){ clearInterval(t); i=sc.s.length-1; paint(); to=setTimeout(loop, 2400); }
+      else paint();
+    }, 1600);
+  }
+  loop();
+  return function(){ clearInterval(t); clearTimeout(to); };
+}
 
 function renderPapers(){
   const body=document.getElementById("papers-body"); let html=""; let cat=""; let n=0;
-  PAPERS.forEach((p,i)=>{
-    const [c,title,url,venue,year,arch,idea]=p;
-    if(c!==cat){cat=c;html+=`<tr class="cat"><td colspan="4">${c}</td></tr>`;}
+  PAPERS.forEach(function(p,i){
+    const c=p[0], title=p[1], url=p[2], venue=p[3], year=p[4];
+    if(c!==cat){ cat=c; html += '<tr class="cat"><td colspan="4">'+c+'</td></tr>'; }
     n++;
-    html+=`<tr><td>${n}</td>
-      <td class="ptitle"><a href="${url}" target="_blank" rel="noopener">${title}</a></td>
-      <td class="pvenue">${venue} '${String(year).slice(2)}</td>
-      <td><button class="tldr" data-i="${i}">TL;DR</button></td></tr>`;
+    const models = (SCENES[i] && SCENES[i].m) || [];
+    html += '<tr><td>'+n+'</td>'
+      + '<td class="ptitle"><a href="'+url+'" target="_blank" rel="noopener">'+title+'</a>'+modelsInline(models)+'</td>'
+      + '<td class="pvenue">'+venue+" '"+String(year).slice(2)+'</td>'
+      + '<td><button class="tldr" data-i="'+i+'">TL;DR</button></td></tr>';
   });
   body.innerHTML=html;
-  body.querySelectorAll(".tldr").forEach(b=>b.addEventListener("click",()=>openModal(+b.dataset.i)));
+  body.querySelectorAll(".tldr").forEach(function(b){ b.addEventListener("click",function(){ openModal(+b.dataset.i); }); });
 }
 
-/* ---------- animations (one looping schematic per method archetype) ---------- */
-const A={
-graph:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g stroke="var(--accent)" stroke-opacity=".35" stroke-width="1.4" class="aflow">
-    <line x1="52" y1="40" x2="158" y2="30"/><line x1="52" y1="90" x2="158" y2="70"/>
-    <line x1="52" y1="140" x2="158" y2="110"/><line x1="52" y1="90" x2="158" y2="150"/>
-    <line x1="162" y1="30" x2="268" y2="55"/><line x1="162" y1="70" x2="268" y2="55"/>
-    <line x1="162" y1="110" x2="268" y2="125"/><line x1="162" y1="150" x2="268" y2="125"/>
-  </g>
-  <g fill="var(--accent)"><circle cx="52" cy="40" r="8"/><circle cx="52" cy="90" r="8"/><circle cx="52" cy="140" r="8"/></g>
-  <g fill="var(--accent-2)"><circle cx="160" cy="30" r="7"/><circle cx="160" cy="70" r="7"/><circle cx="160" cy="110" r="7"/><circle cx="160" cy="150" r="7"/></g>
-  <g fill="var(--amber)"><circle cx="270" cy="55" r="9"/><circle cx="270" cy="125" r="9"/></g>
-  <g fill="#fff"><circle class="apulse" cx="52" cy="40" r="3"/><circle class="apulse" style="animation-delay:.3s" cx="160" cy="70" r="3"/><circle class="apulse" style="animation-delay:.6s" cx="270" cy="125" r="3"/></g>
-  <text x="40" y="20" font-size="10" fill="var(--muted)">V</text><text x="152" y="18" font-size="10" fill="var(--muted)">E</text><text x="266" y="40" font-size="10" fill="var(--muted)">F</text>
-</svg>`,
-seq:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <path class="adraw" d="M36 150 L36 74 L92 74 L92 112 L150 112 L150 44 L212 44 L212 150 Z" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
-  <g fill="var(--accent-2)">
-    <rect x="40" y="160" width="16" height="8" rx="2" class="apop"/>
-    <rect x="64" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:.25s"/>
-    <rect x="88" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:.5s"/>
-    <rect x="112" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:.75s"/>
-    <rect x="136" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:1s"/>
-  </g>
-  <text x="230" y="90" font-size="11" fill="var(--muted)">commands →</text><text x="230" y="106" font-size="11" fill="var(--muted)">shape</text>
-</svg>`,
-points:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g fill="var(--accent)" class="apulse">
-    <circle cx="40" cy="40" r="2.5"/><circle cx="70" cy="30" r="2.5"/><circle cx="55" cy="70" r="2.5"/><circle cx="95" cy="55" r="2.5"/><circle cx="80" cy="95" r="2.5"/><circle cx="45" cy="110" r="2.5"/><circle cx="110" cy="90" r="2.5"/><circle cx="120" cy="40" r="2.5"/>
-  </g>
-  <path class="adraw" d="M175 60 L245 60 L270 80 L270 140 L200 140 L175 120 Z M175 60 L175 120 M245 60 L245 120 L270 140" fill="none" stroke="var(--accent-2)" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M128 88 H168" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
-  <text x="34" y="140" font-size="11" fill="var(--muted)">points</text><text x="214" y="52" font-size="11" fill="var(--muted)">B-rep</text>
-</svg>`,
-image:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g stroke="var(--accent)" stroke-width="2" fill="none">
-    <rect x="34" y="50" width="80" height="80"/>
-    <path d="M34 70 H114 M34 90 H114 M34 110 H114 M54 50 V130 M74 50 V130 M94 50 V130"/>
-  </g>
-  <path d="M126 92 H170" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
-  <g class="apop">
-    <path d="M238 52 L286 72 L238 92 L190 72 Z" fill="var(--bar2)" stroke="var(--accent-2)" stroke-width="2"/>
-    <path d="M190 72 V120 L238 140 V92 Z" fill="var(--bar)" stroke="var(--accent-2)" stroke-width="2"/>
-    <path d="M286 72 V120 L238 140 V92 Z" fill="var(--bar2)" stroke="var(--accent-2)" stroke-width="2"/>
-  </g>
-  <text x="40" y="44" font-size="11" fill="var(--muted)">2D image</text><text x="214" y="44" font-size="11" fill="var(--muted)">3D solid</text>
-</svg>`,
-place:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g stroke="var(--line)" stroke-width="1">
-    ${Array.from({length:7},(_,i)=>`<line x1="${24+i*36}" y1="30" x2="${24+i*36}" y2="150"/>`).join("")}
-    ${Array.from({length:5},(_,i)=>`<line x1="24" y1="${30+i*30}" x2="240" y2="${30+i*30}"/>`).join("")}
-  </g>
-  <rect x="30" y="36" width="24" height="18" rx="2" fill="var(--accent)" class="apop"/>
-  <rect x="102" y="96" width="30" height="20" rx="2" fill="var(--accent-2)" class="apop" style="animation-delay:.3s"/>
-  <rect x="174" y="66" width="26" height="18" rx="2" fill="var(--amber)" class="apop" style="animation-delay:.6s"/>
-  <rect x="66" y="126" width="22" height="16" rx="2" fill="var(--accent)" class="apop" style="animation-delay:.9s"/>
-  <g transform="translate(258,40)"><rect x="0" y="90" width="20" height="10" fill="var(--bar)"/><rect x="0" y="70" width="20" height="10" fill="var(--bar)"/><rect x="0" y="55" width="20" height="10" fill="var(--accent-2)"/><text x="0" y="112" font-size="9" fill="var(--muted)">reward</text></g>
-  <text x="40" y="22" font-size="11" fill="var(--muted)">place cells → lower wirelength</text>
-</svg>`,
-route:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <rect x="34" y="30" width="252" height="120" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
-  <rect x="70" y="58" width="40" height="34" fill="var(--bar)" stroke="var(--muted)"/>
-  <rect x="150" y="86" width="46" height="40" fill="var(--bar2)" stroke="var(--muted)"/>
-  <g fill="var(--accent)"><rect x="46" y="44" width="10" height="10"/><rect x="264" y="126" width="10" height="10"/></g>
-  <path class="adraw" d="M56 49 H110 V108 H150 M196 106 H230 V131 H259" fill="none" stroke="var(--accent-2)" stroke-width="2.4" stroke-linejoin="round"/>
-  <circle cx="56" cy="49" r="3" fill="var(--amber)"/><circle cx="259" cy="131" r="3" fill="var(--amber)"/>
-  <text x="40" y="168" font-size="11" fill="var(--muted)">pin → pin, around obstacles</text>
-</svg>`,
-analog:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <path id="wire" d="M50 120 H110 V70 H160 V120 H220 V70 H270" fill="none" stroke="var(--accent)" stroke-width="2"/>
-  <rect x="110" y="58" width="50" height="24" fill="var(--bar)" stroke="var(--muted)"/>
-  <rect x="160" y="108" width="60" height="24" fill="var(--bar2)" stroke="var(--muted)"/>
-  <text x="124" y="74" font-size="10" fill="var(--ink)">R</text><text x="180" y="124" font-size="10" fill="var(--ink)">C</text>
-  <circle r="4" fill="var(--amber)"><animateMotion dur="3s" repeatCount="indefinite" path="M50 120 H110 V70 H160 V120 H220 V70 H270"/></circle>
-  <g transform="translate(240,30)"><rect x="0" y="0" width="54" height="8" fill="var(--line)"/><rect x="0" y="0" width="54" height="8" fill="var(--accent-2)" class="apop"/><text x="0" y="22" font-size="9" fill="var(--muted)">spec met</text></g>
-  <text x="46" y="150" font-size="11" fill="var(--muted)">tune values until specs pass</text>
-</svg>`,
-codegen:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g fill="var(--accent)">
-    <rect x="34" y="40" width="90" height="7" rx="3" class="apop"/>
-    <rect x="34" y="58" width="130" height="7" rx="3" class="apop" style="animation-delay:.2s"/>
-    <rect x="34" y="76" width="70" height="7" rx="3" class="apop" style="animation-delay:.4s"/>
-    <rect x="34" y="94" width="110" height="7" rx="3" class="apop" style="animation-delay:.6s"/>
-  </g>
-  <rect x="34" y="30" width="150" height="84" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
-  <path d="M200 72 H236" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
-  <g class="apop" style="animation-delay:.8s"><circle cx="266" cy="72" r="18" fill="var(--accent-2)"/><path d="M257 72 l6 6 11 -13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text x="34" y="22" font-size="11" fill="var(--muted)">prompt → code → test ✓</text>
-</svg>`,
-sch2net:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g stroke="var(--accent)" stroke-width="2" fill="none">
-    <path d="M40 60 H70 l8 -8 l8 16 l8 -16 l8 16 l8 -8 H140"/>
-    <path d="M40 60 V110 M40 110 H60"/>
-  </g>
-  <path d="M60 110 v8 M54 118 h12 M57 124 h6" stroke="var(--accent)" stroke-width="2"/>
-  <circle cx="140" cy="60" r="4" fill="var(--accent)"/><circle cx="40" cy="60" r="4" fill="var(--accent)"/>
-  <path d="M152 85 H188" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
-  <g fill="var(--accent-2)">
-    <rect x="200" y="54" width="90" height="6" rx="3" class="apop"/>
-    <rect x="200" y="72" width="76" height="6" rx="3" class="apop" style="animation-delay:.25s"/>
-    <rect x="200" y="90" width="84" height="6" rx="3" class="apop" style="animation-delay:.5s"/>
-    <rect x="200" y="108" width="64" height="6" rx="3" class="apop" style="animation-delay:.75s"/>
-  </g>
-  <text x="40" y="150" font-size="11" fill="var(--muted)">schematic</text><text x="210" y="150" font-size="11" fill="var(--muted)">netlist</text>
-</svg>`,
-survey:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <g stroke="var(--accent)" stroke-opacity=".35" stroke-width="1.4">
-    <line x1="160" y1="90" x2="70" y2="48"/><line x1="160" y1="90" x2="250" y2="48"/>
-    <line x1="160" y1="90" x2="70" y2="132"/><line x1="160" y1="90" x2="250" y2="132"/>
-    <line x1="160" y1="90" x2="160" y2="34"/>
-  </g>
-  <circle cx="160" cy="90" r="18" fill="var(--accent)" class="apulse"/>
-  <g fill="var(--accent-2)"><circle cx="70" cy="48" r="9"/><circle cx="250" cy="48" r="9"/><circle cx="70" cy="132" r="9"/><circle cx="250" cy="132" r="9"/><circle cx="160" cy="34" r="9"/></g>
-  <text x="46" y="166" font-size="11" fill="var(--muted)">topics mapped across the flow</text>
-</svg>`,
-doc:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
-  <rect x="44" y="30" width="120" height="120" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
-  <g fill="var(--line)"><rect x="58" y="46" width="92" height="5" rx="2"/><rect x="58" y="60" width="80" height="5" rx="2"/><rect x="58" y="86" width="92" height="5" rx="2"/><rect x="58" y="100" width="70" height="5" rx="2"/><rect x="58" y="126" width="84" height="5" rx="2"/></g>
-  <rect x="58" y="82" width="92" height="14" fill="var(--amber)" opacity=".18" class="apulse"/>
-  <path d="M178 90 H210" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
-  <g class="apop"><rect x="216" y="64" width="74" height="52" rx="8" fill="var(--accent-2)"/><path d="M228 84 h44 M228 96 h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
-  <text x="44" y="168" font-size="11" fill="var(--muted)">datasheet → cited answer</text>
-</svg>`
-};
-
+let stopScene=null;
 function openModal(i){
-  const p=PAPERS[i]; const [c,title,url,venue,year,arch,idea]=p;
-  document.getElementById("mtitle").textContent=title;
-  document.getElementById("mvenue").textContent=`${venue} '${String(year).slice(2)}`;
-  document.getElementById("midea").textContent=idea;
-  document.getElementById("mstage").innerHTML=(A[arch]||A.graph)();
+  if(stopScene){ stopScene(); stopScene=null; }
+  const p=PAPERS[i], venue=p[3], year=p[4];
+  const sc=SCENES[i]||SCENES[0];
+  document.getElementById("mtitle").textContent=p[1];
+  document.getElementById("mvenue").textContent=venue+" '"+String(year).slice(2);
+  document.getElementById("midea").textContent=(sc.s[sc.s.length-1][0]);
+  const mm=document.getElementById("mmodels");
+  if(sc.m && sc.m.length){ mm.innerHTML='<span class="mlabel">Models in paper</span>'+sc.m.map(function(k){return logo(k,18);}).join(""); mm.classList.add("show"); }
+  else { mm.innerHTML=""; mm.classList.remove("show"); }
+  const ground = sc.g==="abstract" ? "Built from the paper's abstract — full text is paywalled." : (sc.g==="summary" ? "Built from the paper's public summary." : "Built from the paper's Method section.");
+  document.getElementById("mhint").textContent = ground + " Looping schematic of the idea, not the exact architecture.";
+  const stage=document.getElementById("mstage");
+  stage.innerHTML=sceneSVG(sc);
+  stopScene=startScene(stage, sc);
   document.getElementById("modal").hidden=false;
 }
-function closeModal(){ document.getElementById("modal").hidden=true; }
+function closeModal(){
+  document.getElementById("modal").hidden=true;
+  if(stopScene){ stopScene(); stopScene=null; }
+}
 
 document.getElementById("mx").addEventListener("click",closeModal);
-document.getElementById("modal").addEventListener("click",e=>{ if(e.target.id==="modal")closeModal(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape")closeModal(); });
+document.getElementById("modal").addEventListener("click",function(e){ if(e.target.id==="modal") closeModal(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
 
 buildTable("t-mech",MECH,{initial:"overall",cols:[
  {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},{key:"mass",digits:3},
