@@ -1,201 +1,122 @@
-<p align="center">
-  <img src="assets/logo.png" alt="PANDO.AI" width="240">
+<div align="center">
+
+<h1>Awesome CAD Agents</h1>
+
+<p>
+  <b>The definitive map of AI agents, funded startups, MCP servers, benchmarks, and open-source tools<br>
+  automating hardware design — Schematics (ECAD), PCB Artwork, and Mechanical CAD (MCAD).</b>
 </p>
 
-<h1 align="center">Awesome CAD Agents</h1>
-
-<p align="center">
-  AI agents, MCP servers, models, and tools that automate <b>hardware design</b> —<br>
-  mechanical CAD, schematics, and PCB layout.
+<p>
+  <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
+  <a href="https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html"><img src="https://img.shields.io/badge/Interactive-Leaderboards%20%26%20TL%3BDRs-1f5694?style=flat" alt="Interactive Leaderboards"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-16794c?style=flat" alt="PRs Welcome"></a>
+  <a href="https://creativecommons.org/publicdomain/zero/1.0/"><img src="https://img.shields.io/badge/License-CC0%201.0-lightgrey?style=flat" alt="CC0 1.0"></a>
 </p>
 
-<p align="center">
-  Maintained by <a href="https://pando.co.kr">PANDO.AI</a> — building AI agents that automate end-to-end hardware design.
+<p>
+  <img src="assets/logo-icon.png" alt="PANDO.AI" width="18" valign="middle">&nbsp;
+  Curated by <a href="https://www.pandoai.net/"><b>PANDO.AI</b></a> — building autonomous end-to-end <b>Schematic &amp; PCB Artwork</b> agents <i>(MCAD on roadmap)</i>.
 </p>
+
+<p>
+  <a href="#-funded-ai-hardware--cad-startups">Market Map &amp; Funding</a> ·
+  <a href="#-live-benchmarks">Benchmarks</a> ·
+  <a href="#-ai-agents--mcp-servers">Agents &amp; MCPs</a> ·
+  <a href="#-open-source-cad--eda-stack">CAD / EDA Stack</a> ·
+  <a href="#-verification--simulation">Verification</a> ·
+  <a href="#-file-formats--plumbing">Formats &amp; BOM</a> ·
+  <a href="#-research-papers">Papers</a>
+</p>
+
+</div>
 
 ---
 
-## Why this list?
+## Why This List Exists
 
-Most "awesome CAD" lists are paper dumps or mechanical-only. This one covers the whole chain:
+Most "awesome CAD" lists are either static paper dumps or mechanical-only toy demos. Real hardware engineering breaks across **three tightly coupled stages**—and AI agents only become useful when they close the loop with real verification:
 
-- **Full hardware flow**: MCAD → ECAD/schematic → PCB layout
-- **Runnable tools and agents**, plus the research behind them
-- **The plumbing** that real automation needs: file formats, BOM, datasheets
-- **Opinionated and maintained** — quality over quantity
+```mermaid
+flowchart LR
+    A["Spec & Requirements"] --> B["Schematic Design (ECAD)<br/>Part Selection · Netlist · BOM"]
+    B --> C["PCB Artwork & Layout<br/>Placement · Routing · Stackup"]
+    C <--> D["Mechanical CAD (MCAD)<br/>Enclosure · Mounting · Thermal"]
+    B --> E["Automated Verification<br/>ERC · SPICE · SI/PI"]
+    C --> F["Automated Verification<br/>DRC · DFM · EMI"]
+    D --> G["Automated Verification<br/>FEM · Interference · Mass"]
+    E & F & G --> H["Manufacturing Outputs<br/>Gerber · Pick&Place · STEP · BOM"]
+```
 
-> New here? Jump to modeling parts (MCAD), wiring electronics (ECAD), routing the board (PCB), [benchmarks](#benchmarks), or [papers](#research-papers).
+- **Focused strictly on physical product design**: **Schematic (ECAD) → PCB Artwork → Mechanical CAD (MCAD)** (no bloated chip/RTL noise).
+- **Market & Capital Intelligence**: Tracks who is building what—and how much capital is backing each layer.
+- **Evidence over Hype**: Live public benchmarks (`CADAgentBench`, `EEBench`, `PCBBench`) + runnable MCP servers and verification tools.
 
-## Contents
+---
 
-- [Software & Tools](#software--tools)
-  - [Mechanical CAD (MCAD)](#mechanical-cad-mcad)
-  - [ECAD & PCB (EDA)](#ecad--pcb-eda)
-  - [PCB Automation & Manufacturing](#pcb-automation--manufacturing)
-  - [Text-to-CAD / Generative](#text-to-cad--generative)
-  - [AI Agents & MCP Servers](#ai-agents--mcp-servers)
-  - [Chip Design (RTL-to-GDS)](#chip-design-rtl-to-gds)
-- [File Formats & Extensions](#file-formats--extensions)
-- [BOM (Bill of Materials)](#bom-bill-of-materials)
-- [Datasheets & Component Data](#datasheets--component-data)
-- [Benchmarks](#benchmarks)
-- [Research Papers](#research-papers)
-- [Datasets & Benchmarks](#datasets--benchmarks)
-- [Contributing](#contributing)
-- [License](#license)
+## 💰 Funded AI Hardware & CAD Startups
 
-## Software & Tools
+Over **$200M+** has flowed into AI-native hardware design startups. Notice the structural gap: almost every company attacks **only one slice** (Schematic *or* PCB Routing *or* MCAD).
 
-### Mechanical CAD (MCAD)
+### ECAD — Schematics & PCB Artwork
 
-- [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Free and open-source multiplatform 3D parametric modeler, fully scriptable in Python.
-- [CadQuery](https://github.com/CadQuery/cadquery) - Python parametric CAD scripting framework built on OCCT.
-- [build123d](https://github.com/gumyr/build123d) - Pythonic, code-first parametric CAD library.
-- [OpenSCAD](https://github.com/openscad/openscad) - The programmers' solid 3D CAD modeler.
+| Company | Schematic | PCB Artwork | MCAD | Funding (Latest Round) | Notable Investors | Core Approach |
+|---|:---:|:---:|:---:|---|---|---|
+| <img src="https://www.google.com/s2/favicons?domain=flux.ai&sz=64" width="18" valign="middle">&nbsp; **[Flux.ai](https://www.flux.ai)** | ✅ | ✅ | ❌ | **~$49M** *(Series B, 2026)* | 8VC, Bain Capital Ventures, Outsiders Fund | Browser-based ECAD with AI Hardware Engineer copilot |
+| <img src="https://www.google.com/s2/favicons?domain=quilter.ai&sz=64" width="18" valign="middle">&nbsp; **[Quilter](https://www.quilter.ai)** | ❌ | ✅ | ❌ | **$40M** *($25M Series B, Oct 2025)* | Index Ventures, Benchmark, Coatue, Lip-Bu Tan | Physics-driven RL for autonomous PCB layout & routing |
+| <img src="https://www.google.com/s2/favicons?domain=circuitmind.io&sz=64" width="18" valign="middle">&nbsp; **[Circuit Mind](https://www.circuitmind.io)** | ✅ | ❌ | ❌ | **$33.4M** *($18.5M Series A, 2026)* | Norwest, IQT, Entrepreneurs First | AI electronics architecture, part selection & schematic generation |
+| <img src="https://www.google.com/s2/favicons?domain=celus.io&sz=64" width="18" valign="middle">&nbsp; **[CELUS](https://www.celus.io)** | ✅ | ⚠️ | ❌ | **~$28.8M** *(€25M Series A)* | Earlybird, Speedinvest | AI block-based schematic & BOM automation platform |
+| <img src="https://www.google.com/s2/favicons?domain=diode.computer&sz=64" width="18" valign="middle">&nbsp; **[Diode Computers](https://www.diode.computer)** | ✅ | ✅ | ❌ | **$14M+** *($11.4M Series A, Jul 2025)* | a16z, YC S24, BoxGroup | Code-driven AI PCB design & manufacturing automation |
+| <img src="https://www.google.com/s2/favicons?domain=jitx.com&sz=64" width="18" valign="middle">&nbsp; **[JITX](https://www.jitx.com)** | ✅ | ✅ | ❌ | **~$12.2M** *($12M Series A)* | Sequoia Capital, YC | Software-defined electronics via programmatic PCB language |
+| <img src="https://www.google.com/s2/favicons?domain=atopile.io&sz=64" width="18" valign="middle">&nbsp; **[atopile](https://atopile.io)** | ✅ | ⚠️ | ❌ | **~$500K** *(YC)* | Y Combinator, Offline Ventures | Open-source code-first circuit design language (`.ato`) |
+| <img src="https://www.google.com/s2/favicons?domain=tscircuit.com&sz=64" width="18" valign="middle">&nbsp; **[tscircuit](https://tscircuit.com)** | ✅ | ⚠️ | ❌ | **Seed** *(Undisclosed)* | Boost VC | Open-source TypeScript/React electronics & PCB toolchain |
+| <img src="assets/logo-icon.png" width="18" valign="middle">&nbsp; **[PANDO.AI](https://www.pandoai.net/)** | ✅ | ✅ | 🗓️ | **Building** *(Maintainer)* | — | Autonomous end-to-end Schematic & PCB Artwork agents *(MCAD on roadmap)* |
 
-### ECAD & PCB (EDA)
+### MCAD — Mechanical CAD
 
-- [KiCad](https://github.com/KiCad/kicad-source-mirror) - Open-source EDA suite for schematics and PCB design (development happens on GitLab).
-- [LibrePCB](https://github.com/LibrePCB/LibrePCB) - Powerful, intuitive open-source EDA suite for schematics and PCBs.
-- [Horizon EDA](https://github.com/horizon-eda/horizon) - Free, open-source EDA package with a modern data model.
-- [atopile](https://github.com/atopile/atopile) - Design circuit boards with code — version control, validation, and reuse.
-- [tscircuit](https://github.com/tscircuit/tscircuit) - Create real electronics with TypeScript and React.
-- [SKiDL](https://github.com/devbisme/skidl) - Design electronic circuits using Python.
+| Company | Schematic | PCB Artwork | MCAD | Funding (Latest Round) | Notable Investors | Core Approach |
+|---|:---:|:---:|:---:|---|---|---|
+| <img src="https://www.google.com/s2/favicons?domain=getleo.ai&sz=64" width="18" valign="middle">&nbsp; **[Leo AI](https://www.getleo.ai)** | ❌ | ❌ | ✅ | **$9.7M** *(Seed, Sep 2025)* | Flint Capital, Bertrand Sicot (ex-SolidWorks CEO) | Large Mechanical Model (LMM) copilot for 3D CAD |
+| <img src="https://www.google.com/s2/favicons?domain=zoo.dev&sz=64" width="18" valign="middle">&nbsp; **[Zoo (KittyCAD)](https://zoo.dev)** | ❌ | ❌ | ✅ | **~$5M+** *(Seed)* | Sequoia Capital, Embedded Ventures | Cloud CAD geometry engine, KCL language & Text-to-CAD API |
+| <img src="https://www.google.com/s2/favicons?domain=adam.new&sz=64" width="18" valign="middle">&nbsp; **[Adam](https://adam.new)** | ❌ | ❌ | ✅ | **$4.1M** *(Seed, YC W25)* | TQ Ventures, 468 Capital, Guillermo Rauch | Text-to-CAD parametric 3D modeling ([CADAM](https://github.com/Adam-CAD/CADAM)) |
+| <img src="https://www.google.com/s2/favicons?domain=mecagent.com&sz=64" width="18" valign="middle">&nbsp; **[MecAgent](https://www.mecagent.com)** | ❌ | ❌ | ✅ | **$3M** *(Seed)* | Kima Ventures | AI copilot embedded inside mechanical CAD workflows |
 
-### PCB Automation & Manufacturing
+<sub>Legend: ✅ Core focus · ⚠️ Partial / assisted · ❌ Not covered · 🗓️ On roadmap. Funding figures reflect publicly announced rounds; PRs welcome for corrections or updates.</sub>
 
-- [FreeRouting](https://github.com/freerouting/freerouting) - Advanced automatic PCB router.
-- [pcb-tools](https://github.com/curtacircuitos/pcb-tools) - Python tools for PCB data (Gerber, Excellon, NC files).
-- [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) - Interactive HTML BOM plugin for KiCad, EasyEDA, Eagle, Fusion360, and Allegro.
-- [KiBot](https://github.com/INTI-CMNB/KiBot) - KiCad automation utility: build Gerbers, drills, BOM, and reports from CI.
+---
 
-### Text-to-CAD / Generative
+## 📊 Live Benchmarks
 
-- [CADAM](https://github.com/Adam-CAD/CADAM) - Open-source text-to-CAD web application: generate CAD models from natural language.
-- [Amagine3D](https://github.com/amagine-ai/Amagine3D) - From hardware requirements to editable 3D designs.
-- [Multi-Agent CAD (MAC)](https://github.com/Pan-Chera/Multi-Agent-CAD) - Decoupled multi-agent framework for text-to-CAD generation.
-- [Zoo](https://zoo.dev) - Text-to-CAD API and modeling app (KittyCAD).
+Hardware agents must pass **three distinct physical tests**: model a solid part (**MCAD**), design a valid circuit (**Schematic**), and route a manufacturable board (**PCB Artwork**).
 
-### AI Agents & MCP Servers
+> **Snapshot `2026-12-14`** from public leaderboards. For sortable tables, cost-vs-accuracy views, and interactive paper TL;DR animations, open the **[Interactive Benchmark Portal →](https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html)**
 
-- [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) - Model Context Protocol server that lets LLMs drive KiCad for PCB design.
-- [freecad-ai](https://github.com/ghbalf/freecad-ai) - AI-powered assistant workbench for FreeCAD (natural language → 3D models).
-- [awesome-cad-agent (mlightcad)](https://github.com/mlightcad/awesome-cad-agent) - Related curated list of open-source CAD MCP servers, agents, and skills.
-
-### Chip Design (RTL-to-GDS)
-
-- [OpenROAD](https://github.com/The-OpenROAD-Project/OpenROAD) - Unified open-source RTL-to-GDS flow for digital chip design.
-
-## File Formats & Extensions
-
-The formats an automation agent actually has to read and write.
-
-| Purpose | Format | Extensions | Notes |
-|---|---|---|---|
-| 3D CAD exchange | STEP | `.step` `.stp` | ISO 10303; the de-facto neutral CAD format |
-| 3D CAD exchange | IGES | `.igs` `.iges` | Legacy neutral format |
-| 3D CAD kernel | Parasolid | `.x_t` `.x_b` | Siemens Parasolid |
-| 3D mesh | STL | `.stl` | 3D printing; triangles only |
-| 3D mesh | OBJ | `.obj` | Mesh with optional materials |
-| 3D printing | 3MF | `.3mf` | Modern, metadata-rich print format |
-| 2D/3D drawing | DXF / DWG | `.dxf` `.dwg` | Drawing exchange (DXF is open) |
-| IC layout | GDSII | `.gds` `.gds2` | Standard IC mask layout |
-| IC layout | OASIS | `.oas` | Compact successor to GDSII (SEMI P39) |
-| IC physical | LEF / DEF | `.lef` `.def` | Library exchange / design exchange |
-| Circuit netlist | SPICE | `.cir` `.sp` `.spice` | Analog/mixed-signal simulation |
-| Schematic/PCB | KiCad | `.kicad_sch` `.kicad_pcb` `.kicad_sym` `.kicad_mod` | KiCad project files |
-| Schematic/PCB | Eagle | `.sch` `.brd` | Autodesk Eagle |
-| Schematic/PCB | Altium | `.SchDoc` `.PcbDoc` | Altium Designer |
-| PCB fabrication | Gerber (RS-274X) | `.gbr` `.gtl` `.gbl` `.gto` `.gbo` `.gts` `.gbs` | Copper, silk, mask, paste layers |
-| PCB drilling | Excellon | `.drl` `.nc` `.xln` | Drill/hole data |
-| PCB manufacturing | ODB++ | `.tgz` (ODB bundle) | CAM data from EDA tools |
-| PCB manufacturing | IPC-2581 | `.xml` / `.cvg` | Open, single-file manufacturing data |
-| PCB ↔ MCAD | IDF | `.emn` `.emp` | Board outline/placement exchange |
-| Bill of materials | BOM | `.csv` `.xlsx` | Component list (see BOM section) |
-| CNC / 3D print | G-code | `.gcode` `.nc` | Toolpath output |
-
-## BOM (Bill of Materials)
-
-Generating, sourcing, and validating the component list is half the work of a real design.
-
-**Standards & specs**
-
-- [IPC-1752A](https://www.ipc.org/) - Standard for BOM/data exchange between design and manufacturing.
-- [IPC-2581](https://www.ipc2581.com/) - Open PCB manufacturing data format that carries BOM and netlist.
-
-**Tools**
-
-- [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) - Interactive, visual BOM to hand-assemble and check boards.
-- [KiBot](https://github.com/INTI-CMNB/KiBot) - Generate BOM plus Gerbers/drills in an automated, repeatable way.
-- KiCad CLI (`kicad-cli sch export bom`) - Headless, scriptable BOM export from a schematic.
-- [Octopart](https://octopart.com) - Parts search, pricing, and availability for sourcing a BOM.
-
-## Datasheets & Component Data
-
-Reading datasheets and mapping pins/footprints is where agents usually break.
-
-**Tools & data sources**
-
-- [KiCad symbol libraries](https://github.com/KiCad/kicad-symbols) - Official KiCad schematic symbols.
-- [KiCad footprint libraries](https://github.com/KiCad/kicad-footprints) - Official KiCad PCB footprints.
-- [Octopart](https://octopart.com) - Aggregated part data, datasheets, and stock across distributors.
-- [SnapEDA](https://www.snapeda.com) - CAD models, symbols, and footprints for millions of parts.
-- [Ultra Librarian](https://www.ultralibrarian.com) - Free CAD libraries generated from manufacturer data.
-- [Digi-Key API](https://www.digikey.com/en/resources/api-solutions) - Programmatic part search, pricing, and datasheets.
-- [Mouser API](https://www.mouser.com/api-hub/) - Distributor API for parts and datasheets.
-
-## Benchmarks
-
-Hardware automation has three testable skills: **model the part**, **get the circuit right**, **lay out a working board**. Snapshot **2026-12-14** from public leaderboards. For sortable tables, cost/time views, and per-paper TL;DR animations, open the **[interactive page](https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html)**.
-
-> Pilots, not gospel. Scores move as models and tasks change — always check the source links.
-
-### Mechanical — CADAgentBench
-
-[CADAgentBench](https://cadagentbench.github.io/) · [PDF](https://arxiv.org/pdf/2612.06015) · 200 tasks: 100 *Reconstruction* (rebuild a solid from drawings → **Mass** + **Visual** match) + 100 *Design* (optimize a load-bearing part under **FEM** → **feasible %** + lighter-part **reward**).
-
-| Model | Overall % | Recon % | Mass | Visual | Feasible % | Reward | Time (min) | Cost/task |
-|---|---|---|---|---|---|---|---|---|
-| Gemini 4 Argon | 75.0 | 89.0 | 0.918 | 0.916 | 61.0 | 1.082 | 60.9 | — |
-| GPT-6.1 Sol | 73.0 | 76.0 | 0.995 | 0.961 | 70.0 | 1.054 | 26.4 | — |
-| Claude Opus 5.5 | 63.0 | 65.0 | 0.980 | 0.922 | 61.0 | 0.994 | 44.1 | — |
-| GPT-6.1 Terra | 62.0 | 62.0 | 0.930 | 0.886 | 62.0 | 0.738 | 21.6 | $0.38 |
-| Gemini 3.8 Flash | 51.0 | 47.0 | 0.759 | 0.755 | 55.0 | 0.619 | 53.3 | — |
-| DeepSeek V4.1 Flash | 34.0 | 20.0 | 0.211 | 0.210 | 48.0 | 0.509 | 67.8 | — |
-| Claude Sonnet 5.5 | 26.5 | 30.0 | 0.673 | 0.689 | 23.0 | 0.322 | 38.1 | — |
-| Qwen3.8-27B | 13.5 | 6.0 | 0.181 | 0.220 | 21.0 | 0.247 | 84.1 | — |
-| GLM-5.3-Flash | 11.0 | 11.0 | 0.208 | 0.263 | 11.0 | 0.124 | 81.5 | — |
-| Claude Haiku 4.5 | 0.5 | 1.0 | 0.100 | 0.139 | 0.0 | 0.000 | 22.7 | — |
-
-<sub>† DeepSeek V4-Pro (text-only, Design only): feasible 21.0, reward 0.225, 90.8 min. Most costs unpublished (—).</sub>
+**Key Takeaway:** Frontier models now clear **89%** on pilot PCB tasks (`PCBBench`) and **84%** on physics-graded circuit tasks (`EEBench`), while FEM-constrained mechanical design (`CADAgentBench`) tops out at **75%**—showing that **tool harnesses and automated verification loops** matter as much as raw model scale.
 
 ### Circuit — EEBench
-
-[EEBench](https://www.eebench.org/) by atopile · 13 physics-graded questions · score = % correct, with API cost and wall-clock time per attempt.
+[EEBench](https://www.eebench.org/) (by atopile) · 13 physics-graded electrical engineering tasks · Score (% correct), API cost, wall-clock time.
 
 | Model | Score % | Cost/task | Time (min) | Tokens |
-|---|---|---|---|---|
-| Gemini 4 Carbon | 83.9 | $6.11 | 49.8 | 124,587 |
-| Gemini 4 Neon | 79.2 | $2.02 | 11.3 | 64,820 |
-| Claude Fable 5.2 | 77.3 | $8.87 | 29.5 | 139,765 |
+|---|---:|---:|---:|---:|
+| **Gemini 4 Carbon** | **83.9** | $6.11 | 49.8 | 124,587 |
+| **Gemini 4 Neon** | **79.2** | $2.02 | 11.3 | 64,820 |
+| **Claude Fable 5.2** | **77.3** | $8.87 | 29.5 | 139,765 |
 | Claude Opus 5.5 | 75.0 | $2.37 | 13.4 | 65,077 |
 | GPT-6.2 Astra | 74.6 | $2.31 | 9.3 | 21,271 |
 | GPT-6.3 Astra | 73.4 | $1.99 | 4.9 | 13,575 |
 | Gemini 4 Hydrogen | 69.8 | $1.92 | 9.6 | 71,280 |
 | GPT-6 Astra | 69.3 | $0.83 | 1.8 | 5,967 |
-| Claude Opus 5.5 (high) | 68.9 | $0.65 | 4.1 | 20,320 |
 | Claude Sonnet 5.5 | 67.2 | $0.83 | 7.6 | 44,780 |
 | GPT-6.1 Sol | 63.6 | $0.30 | 5.3 | 17,181 |
 
-### PCB — PCBBench
-
-[PCBBench](https://pcbbench.org/) · 120 tasks / 10 suites (reasoning, datasheet, selection, symbols, schematic, review, ECO, routing, board, debug). Pass = passes electrical checks (**ERC** = electrical rule check, **DRC** = design rule check).
+### PCB Artwork — PCBBench
+[PCBBench](https://pcbbench.org/) · 120 tasks / 10 suites (datasheet, selection, symbols, schematic, review, ECO, routing, board, debug) · Pass = clean **ERC + DRC**.
 
 | Model | Pass % | Passed | Cost/task | Cost/solved |
-|---|---|---|---|---|
-| Claude Opus 5.5 | 89.2 | 107 / 120 | $1.93 | $2.16 |
-| GPT-6 Astra | 86.7 | 104 / 120 | — | — |
-| GPT-6.1 Sol | 85.8 | 103 / 120 | — | — |
+|---|---:|---:|---:|---:|
+| **Claude Opus 5.5** | **89.2** | 107 / 120 | $1.93 | $2.16 |
+| **GPT-6 Astra** | **86.7** | 104 / 120 | — | — |
+| **GPT-6.1 Sol** | **85.8** | 103 / 120 | — | — |
 | Claude Sonnet 5.5 | 81.7 | 98 / 120 | $1.68 | $2.06 |
 | GPT-6 Sol | 80.8 | 97 / 120 | — | — |
 | GPT-5.6 Sol | 79.2 | 95 / 120 | — | — |
@@ -204,98 +125,176 @@ Hardware automation has three testable skills: **model the part**, **get the cir
 | Gemini 3.8 Flash · Antigravity High † | 70.3 | 83 / 118 † | $0.95 | $1.35 |
 | DeepSeek V4.1 Flash | 65.0 | 78 / 120 | $0.07 | $0.10 |
 
-<sub>† Partial public run — not directly comparable to full 120-task passes. Season 1 unpublished; these are pilot results.</sub>
+<sub>† Partial public run (118/120). Pilot results; always verify against the live source leaderboards.</sub>
 
-## Research Papers
+### Mechanical — CADAgentBench
+[CADAgentBench](https://cadagentbench.github.io/) · [PDF](https://arxiv.org/pdf/2612.06015) · 200 tasks: 100 *Reconstruction* (Mass + Visual match) + 100 *Design* (FEM-feasible load-bearing optimization).
 
-> **Title — Venue, Year** (authors omitted). Titles link to a PDF or DOI. Prefer the visual index? The **[paper table with TL;DR animations](https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html#papers)** explains each method in one loop.
+| Model | Overall % | Recon % | Mass | Visual | Feasible % | Reward | Time (min) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Gemini 4 Argon** | **75.0** | 89.0 | 0.918 | 0.916 | 61.0 | 1.082 | 60.9 |
+| **GPT-6.1 Sol** | **73.0** | 76.0 | 0.995 | 0.961 | 70.0 | 1.054 | 26.4 |
+| **Claude Opus 5.5** | **63.0** | 65.0 | 0.980 | 0.922 | 61.0 | 0.994 | 44.1 |
+| GPT-6.1 Terra | 62.0 | 62.0 | 0.930 | 0.886 | 62.0 | 0.738 | 21.6 |
+| Gemini 3.8 Flash | 51.0 | 47.0 | 0.759 | 0.755 | 55.0 | 0.619 | 53.3 |
+| DeepSeek V4.1 Flash | 34.0 | 20.0 | 0.211 | 0.210 | 48.0 | 0.509 | 67.8 |
+| Claude Sonnet 5.5 | 26.5 | 30.0 | 0.673 | 0.689 | 23.0 | 0.322 | 38.1 |
+| Qwen3.8-27B | 13.5 | 6.0 | 0.181 | 0.220 | 21.0 | 0.247 | 84.1 |
+| GLM-5.3-Flash | 11.0 | 11.0 | 0.208 | 0.263 | 11.0 | 0.124 | 81.5 |
+| Claude Haiku 4.5 | 0.5 | 1.0 | 0.100 | 0.139 | 0.0 | 0.000 | 22.7 |
 
-### CAD Representation & Generation (B-Rep)
+---
 
-- [BRepNet: A Topological Message Passing System for Solid Models](https://arxiv.org/pdf/2104.00706) — CVPR, 2021
-- [UV-Net: Learning from Boundary Representations](https://arxiv.org/pdf/2006.10211) — CVPR, 2021
-- [DeepCAD: A Deep Generative Network for Computer-Aided Design Models](https://arxiv.org/pdf/2105.09492) — ICCV, 2021
-- [SkexGen: Autoregressive Generation of CAD Construction Sequences with Disentangled Codebooks](https://arxiv.org/pdf/2207.04632) — ICML, 2022
-- [SolidGen: An Autoregressive Model for Direct B-rep Synthesis](https://arxiv.org/pdf/2203.13944) — TMLR, 2023
-- [Hierarchical Neural Coding for Controllable CAD Model Generation](https://arxiv.org/pdf/2307.00149) — ICML, 2023
-- [Point2CAD: Reverse Engineering CAD Models from 3D Point Clouds](https://arxiv.org/pdf/2312.04962) — CVPR, 2024
+## 🤖 AI Agents & MCP Servers
 
-### Text / Multimodal-to-CAD
+### Schematic & PCB MCP Servers
+- <img src="https://github.com/Seeed-Studio.png?size=40" width="16" valign="middle">&nbsp; [Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server) - MCP server for KiCad 9+ to analyze schematics, inspect PCBs, trace nets, and validate designs.
+- <img src="https://github.com/mixelpixx.png?size=40" width="16" valign="middle">&nbsp; [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) - Model Context Protocol server enabling LLMs to drive KiCad schematic capture, layout, routing, and audits.
 
-- [Text2CAD: Generating Sequential CAD Designs from Beginner-to-Expert Level Text Prompts](https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf) — NeurIPS, 2024
-- [FlexCAD: Unified and Versatile Controllable CAD Generation with Fine-tuned Large Language Models](https://arxiv.org/pdf/2411.05823) — ICLR, 2025
-- [CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward](https://arxiv.org/pdf/2505.19713) — NeurIPS, 2025
-- [CAD-Recode: Reverse Engineering CAD Code from Point Clouds](https://arxiv.org/pdf/2412.14042) — ICCV, 2025
-- [Img2CAD: Conditioned 3-D CAD Model Generation from Single Image with Structured Visual Geometry](https://arxiv.org/pdf/2410.03417) — IEEE TII, 2025
-- [CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation with MLLM](https://arxiv.org/pdf/2411.04954) — arXiv, 2024
+### Mechanical CAD (MCAD) MCP Servers
+- <img src="https://github.com/contextform.png?size=40" width="16" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
+- <img src="https://github.com/neka-nat.png?size=40" width="16" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.
+- <img src="https://github.com/shinobi81.png?size=40" width="16" valign="middle">&nbsp; [fusion360-mcp-server](https://github.com/shinobi81/fusion360-mcp-server) - Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM.
+- <img src="https://github.com/hedless.png?size=40" width="16" valign="middle">&nbsp; [onshape-mcp](https://github.com/hedless/onshape-mcp) - Onshape cloud CAD MCP server supporting parametric sketches, FeatureScript, assemblies, and STEP export.
+- <img src="https://github.com/sergiudanstan.png?size=40" width="16" valign="middle">&nbsp; [openscad-mcp](https://github.com/sergiudanstan/openscad-mcp) - OpenSCAD MCP server for generating, previewing, and exporting code-based 3D solids.
+- <img src="https://github.com/tanishqbhattad.png?size=40" width="16" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
+- <img src="https://github.com/soheil-mp.png?size=40" width="16" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
 
-### Chip Placement & Routing
+### Open-Source Agents & Generative CAD
+- <img src="https://github.com/amagine-ai.png?size=40" width="16" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
+- <img src="https://github.com/Adam-CAD.png?size=40" width="16" valign="middle">&nbsp; [CADAM](https://github.com/Adam-CAD/CADAM) - Open-source text-to-CAD web application by Adam for generating parametric 3D models.
+- <img src="https://github.com/ghbalf.png?size=40" width="16" valign="middle">&nbsp; [freecad-ai](https://github.com/ghbalf/freecad-ai) - AI assistant workbench embedded directly inside FreeCAD.
+- <img src="https://github.com/Pan-Chera.png?size=40" width="16" valign="middle">&nbsp; [Multi-Agent CAD (MAC)](https://github.com/Pan-Chera/Multi-Agent-CAD) - Decoupled multi-agent framework for iterative text-to-CAD generation.
+- <img src="https://github.com/mlightcad.png?size=40" width="16" valign="middle">&nbsp; [mlightcad/awesome-cad-agent](https://github.com/mlightcad/awesome-cad-agent) - Sister curated list focused on open-source CAD MCP servers and agent skills.
 
-- [A Graph Placement Methodology for Fast Chip Design](https://doi.org/10.1038/s41586-021-03544-w) — Nature, 2021
-- [MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning](https://arxiv.org/pdf/2211.13382) — NeurIPS, 2022
-- [ChiPFormer: Transferable Chip Placement via Offline Decision Transformer](https://arxiv.org/pdf/2306.14744) — ICML, 2023
-- [DREAMPlace: Deep Learning Toolkit-Enabled GPU Acceleration for Modern VLSI Placement](https://doi.org/10.1109/tcad.2020.3003843) — TCAD, 2020
-- [NCTU-GR 2.0: Multithreaded Collision-Aware Global Routing with Bounded-Length Maze Routing](https://doi.org/10.1109/tcad.2012.2235124) — TCAD, 2013
+---
 
-### Analog & Schematic Design
+## 🛠️ Open-Source CAD & EDA Stack
 
-- [AutoCkt: Deep Reinforcement Learning of Analog Circuit Designs](https://arxiv.org/pdf/2001.01808) — DATE, 2020
-- [ALIGN: A System for Automating Analog Layout](https://arxiv.org/pdf/2008.10682) — IEEE D&T, 2020
-- [AnalogCoder: Analog Circuit Design via Training-Free Code Generation](https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171) — AAAI, 2025
-- [Netlistify: Transforming Circuit Schematics into Netlists with Deep Learning](https://doi.org/10.1109/mlcad65511.2025.11189145) — MLCAD, 2025
-- [SINA: A Circuit Schematic Image-to-Netlist Generator Using Artificial Intelligence](https://arxiv.org/pdf/2601.22114) — DATE, 2026
+### ECAD — Schematics & Code-First PCB
+- <img src="https://github.com/atopile.png?size=40" width="16" valign="middle">&nbsp; [atopile](https://github.com/atopile/atopile) - Design circuit boards with code (`.ato`) — version control, constraint validation, and package reuse.
+- <img src="https://github.com/horizon-eda.png?size=40" width="16" valign="middle">&nbsp; [Horizon EDA](https://github.com/horizon-eda/horizon) - Open-source EDA suite with a clean, structured JSON pool data model.
+- <img src="https://github.com/KiCad.png?size=40" width="16" valign="middle">&nbsp; [KiCad](https://www.kicad.org/) - The open-source EDA standard; human-readable S-expression files + headless `kicad-cli` make it ideal for AI agents.
+- <img src="https://github.com/LibrePCB.png?size=40" width="16" valign="middle">&nbsp; [LibrePCB](https://github.com/LibrePCB/LibrePCB) - Cross-platform open-source EDA suite with self-contained, Git-friendly library management.
+- <img src="https://github.com/devbisme.png?size=40" width="16" valign="middle">&nbsp; [SKiDL](https://github.com/devbisme/skidl) - Python module to describe electronic circuits programmatically and export netlists/PCBs.
+- <img src="https://github.com/tscircuit.png?size=40" width="16" valign="middle">&nbsp; [tscircuit](https://github.com/tscircuit/tscircuit) - Build schematics and PCBs using TypeScript and React components.
 
-### Verilog / RTL & Hardware LLMs
+### PCB Artwork, Auto-Routing & Manufacturing CI
+- <img src="https://github.com/freerouting.png?size=40" width="16" valign="middle">&nbsp; [FreeRouting](https://github.com/freerouting/freerouting) - Open-source automatic PCB router supporting Specctra DSN/SES workflows.
+- <img src="https://github.com/openscopeproject.png?size=40" width="16" valign="middle">&nbsp; [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) - Generates interactive visual assembly & BOM pages for KiCad, EasyEDA, Eagle, and Allegro.
+- <img src="https://github.com/INTI-CMNB.png?size=40" width="16" valign="middle">&nbsp; [KiBot](https://github.com/INTI-CMNB/KiBot) - Headless CI automation for KiCad: generates Gerbers, drills, BOMs, 3D renders, and DRC/ERC reports.
+- <img src="https://github.com/curtacircuitos.png?size=40" width="16" valign="middle">&nbsp; [pcb-tools](https://github.com/curtacircuitos/pcb-tools) - Python library for parsing and rendering Gerber and Excellon manufacturing files.
 
-- [Benchmarking Large Language Models for Automated Verilog RTL Code Generation](https://arxiv.org/pdf/2212.11140) — DATE, 2023
-- [ChipNeMo: Domain-Adapted LLMs for Chip Design](https://arxiv.org/pdf/2311.00176) — arXiv, 2023
-- [VeriGen: A Large Language Model for Verilog Code Generation](https://arxiv.org/pdf/2308.00708) — TODAES, 2024
-- [RTLCoder: Fully Open-Source and Efficient LLM-Assisted RTL Code Generation Technique](https://doi.org/10.1109/tcad.2024.3483089) — TCAD, 2024
-- [ChatEDA: A Large Language Model Powered Autonomous Agent for EDA](https://arxiv.org/pdf/2308.10204) — TCAD, 2024
-- [BetterV: Controlled Verilog Generation with Discriminative Guidance](https://raw.githubusercontent.com/mlresearch/v235/main/assets/pei24e/pei24e.pdf) — ICML, 2024
-- [RTLFixer: Automatically Fixing RTL Syntax Errors with Large Language Model](https://dl.acm.org/doi/pdf/10.1145/3649329.3657353?download=true) — DAC, 2024
-- [AutoChip: Automating HDL Generation Using LLM Feedback](https://arxiv.org/pdf/2311.04887) — arXiv, 2023
+### Mechanical CAD (MCAD) — Scriptable & Code-First
+- <img src="https://github.com/gumyr.png?size=40" width="16" valign="middle">&nbsp; [build123d](https://github.com/gumyr/build123d) - Pythonic, context-managed B-Rep CAD library built on OpenCASCADE.
+- <img src="https://github.com/CadQuery.png?size=40" width="16" valign="middle">&nbsp; [CadQuery](https://github.com/CadQuery/cadquery) - Popular Python parametric CAD scripting framework widely used as an LLM code-generation target.
+- <img src="https://github.com/FreeCAD.png?size=40" width="16" valign="middle">&nbsp; [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Open-source parametric 3D modeler with full Python API and headless execution mode.
+- <img src="https://github.com/openscad.png?size=40" width="16" valign="middle">&nbsp; [OpenSCAD](https://github.com/openscad/openscad) - Declarative CSG solid modeler for programmers and text-to-CAD pipelines.
+- <img src="https://github.com/KittyCAD.png?size=40" width="16" valign="middle">&nbsp; [Zoo Modeling App (KCL)](https://github.com/KittyCAD/modeling-app) - Open-source code-first CAD app powered by the KittyCAD Language (KCL).
 
-### Surveys
+---
 
-- [Machine Learning for Electronic Design Automation: A Survey](https://arxiv.org/pdf/2102.03357) — TODAES, 2021
-- [A Survey of Research in Large Language Models for Electronic Design Automation](https://doi.org/10.1145/3715324) — TODAES, 2025
+## 🧪 Verification & Simulation (Closing the Agent Loop)
 
-### PCB-Specific
+Agents without physics or rule feedback hallucinate unmanufacturable boards and broken parts. These headless tools close the loop:
 
-- [FanoutNet: A Neuralized PCB Fanout Automation Method Using Deep Reinforcement Learning](https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802) — AAAI, 2023
-- [Security-Oriented Printed-Circuit-Board Routing with Deep Reinforcement Learning](https://doi.org/10.1016/j.vlsi.2025.102602) — Integration, 2025
-- [PCB-QA: A Task-Specific Question Answering Framework for Text-Centric Chip Datasheet Queries in PCB Design](https://dl.acm.org/doi/pdf/10.1145/3811922) — TODAES, 2026
+- **[KiCad CLI (`kicad-cli`)](https://docs.kicad.org/master/en/cli/cli.html)** - Headless ERC, DRC, BOM export, Gerber/drill generation, and SVG/3D rendering for automated agent checks.
+- **[ngspice](https://ngspice.sourceforge.io/)** - Open-source mixed-level/mixed-signal SPICE circuit simulator for automated electrical verification.
+- **[PySpice](https://github.com/PySpice-org/PySpice)** - Python interface to ngspice/Xyce for programmatic circuit simulation inside agent loops.
+- **[CalculiX](https://www.calculix.de/)** - Open-source 3D structural finite element method (FEM) solver for mechanical stress/thermal checks.
+- **[Gmsh](https://gmsh.info/)** - Scriptable 3D finite element mesh generator bridging STEP geometry to FEM solvers.
 
-## Datasets & Benchmarks
+---
 
-- [ABC](https://deep-geometry.github.io/abc-dataset/) — CVPR, 2019
-- [Fusion 360 Gallery](https://github.com/AutodeskAILab/Fusion360GalleryDataset) — TOG, 2021
-- [DeepCAD dataset](https://github.com/ChrisWu1997/DeepCAD) — ICCV, 2021
-- [VerilogEval](https://github.com/NVlabs/verilog-eval) — DATE, 2023
-- [TechDatasheetQA](https://data.mendeley.com/) — Mendeley Data, 2026
-- [CADAgentBench](https://cadagentbench.github.io/) · [PDF](https://arxiv.org/pdf/2612.06015) — 2026
-- [EEBench](https://www.eebench.org/) — atopile
-- [PCBBench](https://pcbbench.org/) — ProtoFlow
+## 📦 File Formats & Plumbing
+
+### File Formats an Agent Must Read & Write
+
+| Domain | Format | Extensions | Notes |
+|---|---|---|---|
+| Schematic / PCB | **KiCad** | `.kicad_sch` `.kicad_pcb` `.kicad_sym` `.kicad_mod` | S-expression plain text; best format for LLM agents |
+| Schematic / PCB | **Altium** | `.SchDoc` `.PcbDoc` | Industry standard commercial EDA |
+| Schematic / PCB | **Eagle** | `.sch` `.brd` | XML-based (Autodesk Fusion Electronics) |
+| Circuit netlist | **SPICE** | `.cir` `.sp` `.spice` | Analog / mixed-signal simulation input |
+| PCB fabrication | **Gerber (RS-274X)** | `.gbr` `.gtl` `.gbl` `.gto` `.gbo` `.gts` `.gbs` | Copper, silkscreen, soldermask, paste layers |
+| PCB drilling | **Excellon** | `.drl` `.nc` `.xln` | NC drill and hole data |
+| PCB manufacturing | **IPC-2581 / ODB++** | `.xml` `.cvg` / `.tgz` | Unified CAM + BOM + netlist manufacturing handoff |
+| PCB ↔ MCAD | **IDF / IDX** | `.emn` `.emp` / `.idx` | Board outline, keepout & component height exchange |
+| 3D CAD exchange | **STEP** | `.step` `.stp` | ISO 10303; the de-facto neutral B-Rep CAD standard |
+| 3D CAD kernel | **Parasolid / IGES** | `.x_t` `.x_b` / `.igs` `.iges` | Commercial kernel & legacy neutral exchange |
+| 3D mesh / print | **3MF / STL / OBJ** | `.3mf` `.stl` `.obj` | Mesh outputs (3MF is the modern metadata-rich standard) |
+| 2D drawing | **DXF / DWG** | `.dxf` `.dwg` | 2D mechanical drawings and board outlines |
+| Sourcing | **BOM** | `.csv` `.xlsx` | Component list with MPN, footprint, quantity, DNP |
+
+### Datasheets, Component Libraries & Sourcing APIs
+Reading 100-page PDF datasheets and mapping pins/footprints without hallucination is where most hardware agents fail.
+
+- **[Digi-Key API](https://developer.digikey.com/)** - Programmatic component search, real-time stock, pricing, and datasheet URLs.
+- **[IPC-2581 Consortium](https://www.ipc2581.com/)** - Open XML standard unifying PCB fabrication, assembly, BOM, and netlist data.
+- **[KiCad Official Libraries](https://gitlab.com/kicad/libraries)** - Canonical open-source schematic symbols (`kicad-symbols`) and PCB footprints (`kicad-footprints`).
+- **[Mouser API](https://www.mouser.com/api-hub/)** - Distributor API for automated BOM pricing, lifecycle status, and datasheets.
+- **[Octopart](https://octopart.com/)** - Aggregated component search, pricing, availability, and datasheets across distributors.
+- **[SnapMagic (SnapEDA)](https://www.snapeda.com/)** - Verified schematic symbols, PCB footprints, and 3D STEP models for millions of parts.
+- **[Ultra Librarian](https://www.ultralibrarian.com/)** - Manufacturer-verified CAD models, symbols, and footprints.
+
+---
+
+## 📄 Research Papers
+
+> Prefer a visual overview? Open the **[Interactive Paper Table with Method TL;DR Animations →](https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html#papers)**
+
+### PCB & Schematic Automation
+- [AnalogCoder: Analog Circuit Design via Training-Free Code Generation](https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171) — **AAAI, 2025** · Training-free LLM pipeline generating SPICE-verified analog circuits with feedback loops.
+- [FanoutNet: Neuralized PCB Fanout Automation Using Deep RL](https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802) — **AAAI, 2023** · Automates BGA/dense-pin PCB fanout routing with deep reinforcement learning.
+- [Netlistify: Transforming Circuit Schematics into Netlists with Deep Learning](https://doi.org/10.1109/mlcad65511.2025.11189145) — **MLCAD, 2025** · Extracts structured electrical netlists directly from schematic images.
+- [PCB-QA: Task-Specific QA for Chip Datasheet Queries in PCB Design](https://dl.acm.org/doi/pdf/10.1145/3811922) — **TODAES, 2026** · Domain-tuned QA framework for pinout, electrical spec, and datasheet reasoning.
+- [Security-Oriented PCB Routing with Deep Reinforcement Learning](https://doi.org/10.1016/j.vlsi.2025.102602) — **Integration, 2025** · RL-based PCB trace routing optimizing signal/security constraints.
+- [SINA: Circuit Schematic Image-to-Netlist Generator Using AI](https://arxiv.org/pdf/2601.22114) — **DATE, 2026** · End-to-end AI pipeline converting schematic drawings into machine-readable netlists.
+
+### Text & Multimodal-to-CAD (MCAD)
+- [CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward](https://arxiv.org/pdf/2505.19713) — **NeurIPS, 2025** · Combines CoT reasoning and geometric execution rewards to generate valid CAD code.
+- [CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation](https://arxiv.org/pdf/2411.04954) — **arXiv, 2024** · Unified MLLM generating parametric CAD from text, images, and point clouds.
+- [CAD-Recode: Reverse Engineering CAD Code from Point Clouds](https://arxiv.org/pdf/2412.14042) — **ICCV, 2025** · Translates 3D point clouds directly into editable CadQuery Python programs.
+- [FlexCAD: Controllable CAD Generation with Fine-tuned LLMs](https://arxiv.org/pdf/2411.05823) — **ICLR, 2025** · Hierarchy-aware LLM fine-tuning for partial and full CAD model generation.
+- [Img2CAD: Single-Image 3D CAD Generation with Structured Visual Geometry](https://arxiv.org/pdf/2410.03417) — **IEEE TII, 2025** · Recovers editable parametric CAD structures from a single 2D image.
+- [Text2CAD: Sequential CAD Designs from Beginner-to-Expert Prompts](https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf) — **NeurIPS, 2024** · Large-scale dataset and transformer for multi-level natural language to CAD sequences.
+
+### CAD Representation & B-Rep Foundations
+- [BRepNet: Topological Message Passing for Solid Models](https://arxiv.org/pdf/2104.00706) — **CVPR, 2021** · Direct convolution over B-Rep coedges, faces, and vertices.
+- [DeepCAD: Deep Generative Network for CAD Models](https://arxiv.org/pdf/2105.09492) — **ICCV, 2021** · Pioneering sequence-based generative model and dataset for sketch-and-extrude CAD.
+- [Point2CAD: Reverse Engineering CAD Models from 3D Point Clouds](https://arxiv.org/pdf/2312.04962) — **CVPR, 2024** · Hybrid neural-analytic reconstruction of B-Rep solids from raw scans.
+- [SkexGen: Autoregressive CAD Generation with Disentangled Codebooks](https://arxiv.org/pdf/2207.04632) — **ICML, 2022** · Separates topology and geometry codebooks for diverse, controllable CAD synthesis.
+- [SolidGen: Autoregressive Model for Direct B-Rep Synthesis](https://arxiv.org/pdf/2203.13944) — **TMLR, 2023** · Generates B-Rep vertices, edges, and faces directly via pointer networks.
+- [UV-Net: Learning from Boundary Representations](https://arxiv.org/pdf/2006.10211) — **CVPR, 2021** · Represents B-Rep faces/edges as regular UV-grids for graph neural networks.
+
+### Datasets & Evaluation Suites
+- [ABC Dataset](https://deep-geometry.github.io/abc-dataset/) — **CVPR, 2019** · 1M+ real-world B-Rep CAD models with analytic surfaces.
+- [CADAgentBench](https://cadagentbench.github.io/) · [PDF](https://arxiv.org/pdf/2612.06015) — **2026** · 200-task mechanical reconstruction & FEM-verified design benchmark.
+- [DeepCAD Dataset](https://github.com/ChrisWu1997/DeepCAD) — **ICCV, 2021** · 178K parametric sketch-and-extrude CAD sequences.
+- [EEBench](https://www.eebench.org/) — **atopile** · Physics-graded electrical engineering benchmark for LLMs.
+- [Fusion 360 Gallery](https://github.com/AutodeskAILab/Fusion360GalleryDataset) — **TOG, 2021** · Parametric modeling sequences, assemblies, and segmentation benchmarks.
+- [PCBBench](https://pcbbench.org/) — **ProtoFlow** · 120-task, 10-suite end-to-end PCB engineering & ERC/DRC benchmark.
+
+---
 
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
-- Tools: `- [Name](url) - Short, factual description.`
-- Papers: `- Title — Venue, Year` (**no authors**), venue abbreviations, mark `arXiv` for preprints.
-- Must be **real, working, and relevant** to automating hardware design.
-- No spam or pure self-promotion. One line per entry.
-- Open a PR with a clear title and the section you're adding to.
+- **Startups / Funding updates**: Include a verifiable public source (TechCrunch, official blog, Press Release) in your PR description.
+- **Tools / MCPs**: Must be real, runnable, and relevant to **MCAD, Schematic, or PCB Artwork**.
+- **No duplicates, no hype**: One factual line per entry, alphabetical within each section.
 
 ## License
 
 [![CC0](https://licensebuttons.net/p/zero/1.0/88x31.png)](https://creativecommons.org/publicdomain/zero/1.0/)
 
-To the extent possible under law, this list is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ---
 
-<p align="center">
-  Built with care by <a href="https://pando.co.kr">PANDO.AI</a> · Automating hardware design with AI.
-</p>
+<div align="center">
+  <img src="assets/logo.png" alt="PANDO.AI" width="140"><br>
+  <b>Curated by <a href="https://www.pandoai.net/">PANDO.AI</a></b> — Automating end-to-end Schematic &amp; PCB Artwork design with AI.<br>
+  <sub>Building hardware? <a href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Request Early Access (chan@pandoai.net)</a> · <a href="https://www.pandoai.net/">pandoai.net</a> · Star this repo to track the Hardware AI landscape.</sub>
+</div>

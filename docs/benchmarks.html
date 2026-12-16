@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Awesome CAD Agents — Leaderboards & Papers</title>
-<meta name="description" content="How good are AI agents at hardware design? Sortable leaderboards for mechanical, circuit and PCB; plus a paper table with method-grounded TL;DR animations.">
+<title>Awesome CAD Agents — Hardware AI Leaderboards &amp; Paper TL;DRs | PANDO.AI</title>
+<meta name="description" content="How good are AI agents at hardware design? Live sortable leaderboards for PCB artwork, circuits, and mechanical CAD — curated by PANDO.AI.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hardware AI Leaderboards — PCB, Circuit &amp; Mechanical CAD | PANDO.AI">
+<meta property="og:description" content="Compare frontier AI models on PCBBench, EEBench, and CADAgentBench, plus interactive method animations for top hardware AI papers.">
+<meta property="og:url" content="https://pando-ai-labs.github.io/awesome-cad-agent/benchmarks.html">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --bg:#f7f8fa; --panel:#fff; --ink:#141821; --muted:#5b6472; --line:#e4e8ee;
@@ -20,10 +25,23 @@
   body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
   a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
   .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-  header.hero{padding:44px 0 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(31,86,148,.06),transparent)}
+  /* top brand bar */
+  .topbar{background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
+  .brand:hover{text-decoration:none}
+  .brand img{width:22px;height:22px;border-radius:5px;object-fit:contain}
+  .brand .tag{font-size:11px;font-weight:600;color:var(--muted);padding:2px 7px;border:1px solid var(--line);border-radius:999px}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:background .15s,border-color .15s}
+  .btn:hover{background:rgba(31,86,148,.07);border-color:var(--accent);text-decoration:none}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(1.08);background:var(--accent);color:#fff}
+  /* hero */
+  header.hero{padding:38px 0 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(31,86,148,.06),transparent)}
   .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(31,86,148,.10);padding:4px 10px;border-radius:999px}
   h1{font-size:clamp(24px,4vw,36px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.02em}
-  .sub{color:var(--muted);max-width:720px;margin:0}
+  .sub{color:var(--muted);max-width:740px;margin:0}
   .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--muted)}
   nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
   nav.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
@@ -62,6 +80,13 @@
   td .num{position:relative;z-index:1}
   .pill{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(184,80,24,.13);color:var(--amber);margin-left:6px}
   .note{font-size:12px;color:var(--muted);margin:10px 3px 0}
+  /* PANDO.AI CTA banner */
+  .cta-banner{margin:44px 0;padding:26px 28px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(31,86,148,.09),rgba(22,121,76,.06));box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+  .cta-copy{max-width:660px}
+  .cta-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .cta-banner h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em}
+  .cta-banner p{margin:0;color:var(--muted);font-size:14px}
+  .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
   /* papers */
   .ptable td{white-space:normal;vertical-align:middle}
   .ptable th:first-child,.ptable td:first-child{width:34px;color:var(--muted)}
@@ -70,6 +95,9 @@
   .pvenue{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;text-align:right;white-space:nowrap}
   .tldr{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-weight:700;font-size:12px;padding:4px 9px;border-radius:8px;white-space:nowrap}
   .tldr:hover{background:rgba(31,86,148,.08);border-color:var(--accent)}
+  /* footer */
+  footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
+  footer.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
   /* modal */
   .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,12,18,.55);backdrop-filter:blur(3px)}
   .modal[hidden]{display:none}
@@ -85,7 +113,7 @@
   .mstage{background:linear-gradient(180deg,rgba(31,86,148,.05),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .anim-svg{display:block;width:100%;height:auto}
   .mhint{margin:10px 18px 16px;font-size:11.5px;color:var(--muted)}
-  @media (max-width:640px){.metrics{grid-template-columns:1fr 1fr}.mhead h3{font-size:15px}}
+  @media (max-width:640px){.metrics{grid-template-columns:1fr 1fr}.mhead h3{font-size:15px}.brand .tag{display:none}}
   /* scene player */
   .sc-svg .sc-cap{font-size:10px;fill:var(--ink);text-anchor:middle;font-weight:600}
   .sc-node{opacity:.34;transition:opacity .35s ease}
@@ -101,21 +129,73 @@
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="https://www.pandoai.net/" target="_blank" rel="noopener">
+      <img src="https://raw.githubusercontent.com/pando-ai-labs/awesome-cad-agent/main/assets/logo-icon.png" alt="PANDO.AI">
+      <span>PANDO.AI</span>
+      <span class="tag">Hardware AI Benchmarks</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="https://github.com/pando-ai-labs/awesome-cad-agent" target="_blank" rel="noopener">★ GitHub Repo</a>
+      <a class="btn btn-primary" href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Early Access →</a>
+    </div>
+  </div>
+</div>
+
 <header class="hero"><div class="wrap">
-  <span class="kicker">Awesome CAD Agents</span>
-  <h1>Leaderboards &amp; paper TL;DRs</h1>
-  <p class="sub">Can AI agents design hardware? Compare models on <b>mechanical</b>, <b>circuit</b> and <b>PCB</b> benchmarks — then tap any paper's <b>TL;DR</b> to watch its method.</p>
-  <div class="meta"><span>Data <b>2026-12-14</b></span><span>Sources: CADAgentBench · EEBench · PCBBench</span><span><a href="https://github.com/pando-ai-labs/awesome-cad-agent">← repo</a></span></div>
+  <span class="kicker">Awesome CAD Agents · Curated by PANDO.AI</span>
+  <h1>Hardware AI Leaderboards &amp; Paper TL;DRs</h1>
+  <p class="sub">How good are AI agents at real hardware design? Compare frontier models across <b>PCB artwork</b>, <b>circuits</b>, and <b>mechanical CAD</b> — then tap any paper's <b>TL;DR</b> to watch its method.</p>
+  <div class="meta"><span>Snapshot <b>2026-12-14</b></span><span>Sources: PCBBench · EEBench · CADAgentBench</span><span><a href="https://github.com/pando-ai-labs/awesome-cad-agent">Full Market Map &amp; MCP List →</a></span></div>
 </div></header>
 
 <nav class="tabs"><div class="wrap">
-  <a href="#benchmarks">Benchmarks</a>
-  <a href="#mech">Mechanical</a><a href="#ee">Circuit</a><a href="#pcb">PCB &amp; Routing</a>
-  <a href="#papers">Papers</a>
+  <a href="#pcb">PCB Artwork</a>
+  <a href="#ee">Circuit &amp; Schematic</a>
+  <a href="#mech">Mechanical CAD</a>
+  <a href="#papers">Paper TL;DRs</a>
 </div></nav>
 
 <main class="wrap">
   <div id="benchmarks"></div>
+
+  <section class="bench" id="pcb">
+    <div class="bh"><h2>PCB Artwork &amp; Routing</h2></div>
+    <p class="src"><a href="https://pcbbench.org/">PCBBench</a> · 120 tasks / 10 suites · <a href="https://pcbbench.org/methodology">Method</a></p>
+    <div class="metrics">
+      <div class="mcard"><div class="k">10 suites</div><div class="d">Reason 24 · Datasheet 12 · Select 12 · Library 12 · Schematic 12 · Review 16 · ECO 8 · <b>Routing 12</b> · Board 6 · Debug 6.</div></div>
+      <div class="mcard"><div class="k">Pass rate</div><div class="d">Tasks passing ERC/DRC electrical checks.</div></div>
+      <div class="mcard"><div class="k">Cost</div><div class="d">Per task and per solved task (USD).</div></div>
+    </div>
+    <div class="tablecard"><div class="scroll"><table id="t-pcb"><thead><tr>
+      <th data-key="model">Model</th>
+      <th class="sortable" data-key="rate">Pass % <span class="ind"></span></th>
+      <th class="sortable" data-key="passed">Passed <span class="ind"></span></th>
+      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
+      <th class="sortable" data-key="solved">Cost/solved <span class="ind"></span></th>
+    </tr></thead><tbody></tbody></table></div></div>
+    <p class="note">† partial run. Season 1 not published (pilot).</p>
+  </section>
+
+  <section class="bench" id="ee">
+    <div class="bh"><h2>Circuit &amp; Schematic (EE)</h2></div>
+    <p class="src"><a href="https://www.eebench.org/">EEBench</a> by atopile · 13 physics-graded questions · <a href="https://www.eebench.org/methodology.html">Method</a></p>
+    <div class="metrics">
+      <div class="mcard"><div class="k">Score %</div><div class="d">Correct answers graded against circuit physics.</div></div>
+      <div class="mcard"><div class="k">Cost / task</div><div class="d">List-price equivalent per attempt (USD).</div></div>
+      <div class="mcard"><div class="k">Time / tokens</div><div class="d">Minutes per attempt; total output tokens.</div></div>
+    </div>
+    <div class="tablecard"><div class="scroll"><table id="t-ee"><thead><tr>
+      <th data-key="model">Model</th>
+      <th class="sortable" data-key="score">Score % <span class="ind"></span></th>
+      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
+      <th class="sortable" data-key="time">Time <span class="ind"></span></th>
+      <th class="sortable" data-key="tokens">Tokens <span class="ind"></span></th>
+    </tr></thead><tbody></tbody></table></div></div>
+    <p class="note">Value: GPT-6.1 Sol — 63.6% at $0.30/task.</p>
+  </section>
 
   <section class="bench" id="mech">
     <div class="bh"><h2>Mechanical CAD</h2></div>
@@ -139,41 +219,17 @@
     <p class="note">† text-only, Design only. Cost not published for most (—).</p>
   </section>
 
-  <section class="bench" id="ee">
-    <div class="bh"><h2>Circuit &amp; EE</h2></div>
-    <p class="src"><a href="https://www.eebench.org/">EEBench</a> by atopile · 13 physics-graded questions · <a href="https://www.eebench.org/methodology.html">Method</a></p>
-    <div class="metrics">
-      <div class="mcard"><div class="k">Score %</div><div class="d">Correct answers graded against circuit physics.</div></div>
-      <div class="mcard"><div class="k">Cost / task</div><div class="d">List-price equivalent per attempt (USD).</div></div>
-      <div class="mcard"><div class="k">Time / tokens</div><div class="d">Minutes per attempt; total output tokens.</div></div>
+  <div class="cta-banner">
+    <div class="cta-copy">
+      <div class="cta-eyebrow">Built by PANDO.AI</div>
+      <h3>Autonomous End-to-End Schematic &amp; PCB Artwork Agents</h3>
+      <p>Public benchmarks prove raw LLMs still break on datasheet pin mapping, netlist integrity, and DRC-clean routing. At <b>PANDO.AI</b>, we're engineering closed-loop hardware agents that design, verify, and ship real boards — starting with Schematics &amp; PCB Artwork (MCAD on roadmap).</p>
     </div>
-    <div class="tablecard"><div class="scroll"><table id="t-ee"><thead><tr>
-      <th data-key="model">Model</th>
-      <th class="sortable" data-key="score">Score % <span class="ind"></span></th>
-      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
-      <th class="sortable" data-key="time">Time <span class="ind"></span></th>
-      <th class="sortable" data-key="tokens">Tokens <span class="ind"></span></th>
-    </tr></thead><tbody></tbody></table></div></div>
-    <p class="note">Value: GPT-6.1 Sol — 63.6% at $0.30/task.</p>
-  </section>
-
-  <section class="bench" id="pcb">
-    <div class="bh"><h2>PCB Design &amp; Routing</h2></div>
-    <p class="src"><a href="https://pcbbench.org/">PCBBench</a> · 120 tasks / 10 suites · <a href="https://pcbbench.org/methodology">Method</a></p>
-    <div class="metrics">
-      <div class="mcard"><div class="k">10 suites</div><div class="d">Reason 24 · Datasheet 12 · Select 12 · Library 12 · Schematic 12 · Review 16 · ECO 8 · <b>Routing 12</b> · Board 6 · Debug 6.</div></div>
-      <div class="mcard"><div class="k">Pass rate</div><div class="d">Tasks passing ERC/DRC electrical checks.</div></div>
-      <div class="mcard"><div class="k">Cost</div><div class="d">Per task and per solved task (USD).</div></div>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Join Early Access →</a>
+      <a class="btn" href="https://github.com/pando-ai-labs/awesome-cad-agent" target="_blank" rel="noopener">Explore Market Map</a>
     </div>
-    <div class="tablecard"><div class="scroll"><table id="t-pcb"><thead><tr>
-      <th data-key="model">Model</th>
-      <th class="sortable" data-key="rate">Pass % <span class="ind"></span></th>
-      <th class="sortable" data-key="passed">Passed <span class="ind"></span></th>
-      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
-      <th class="sortable" data-key="solved">Cost/solved <span class="ind"></span></th>
-    </tr></thead><tbody></tbody></table></div></div>
-    <p class="note">† partial run. Season 1 not published (pilot).</p>
-  </section>
+  </div>
 
   <section class="bench" id="papers">
     <div class="bh"><h2>Papers — tap TL;DR to watch</h2></div>
@@ -183,6 +239,13 @@
     </tr></thead><tbody id="papers-body"></tbody></table></div></div>
   </section>
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>Maintained by <a href="https://www.pandoai.net/" target="_blank" rel="noopener"><b>PANDO.AI</b></a> · Contact: <a href="mailto:chan@pandoai.net">chan@pandoai.net</a> · Open-source under CC0 1.0</div>
+    <div><a href="https://github.com/pando-ai-labs/awesome-cad-agent/issues/new?template=add-resource.md" target="_blank" rel="noopener">Submit a benchmark or paper →</a></div>
+  </div>
+</footer>
 
 <div id="modal" class="modal" hidden>
   <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mtitle">
@@ -286,85 +349,47 @@ function buildTable(id,rows,cfg){
   draw();
 }
 
-/* ---------- papers ---------- */
+/* ---------- papers (focused on PCB, Schematic, and MCAD) ---------- */
 const PAPERS=[
- ["CAD Representation","BRepNet: Topological Message Passing for Solid Models","https://arxiv.org/pdf/2104.00706","CVPR",2021],
- ["CAD Representation","UV-Net: Learning from Boundary Representations","https://arxiv.org/pdf/2006.10211","CVPR",2021],
- ["CAD Representation","DeepCAD: Generative Network for CAD Models","https://arxiv.org/pdf/2105.09492","ICCV",2021],
- ["CAD Representation","SkexGen: Autoregressive CAD Construction Sequences","https://arxiv.org/pdf/2207.04632","ICML",2022],
- ["CAD Representation","SolidGen: Autoregressive Model for Direct B-rep Synthesis","https://arxiv.org/pdf/2203.13944","TMLR",2023],
- ["CAD Representation","Hierarchical Neural Coding for Controllable CAD Generation","https://arxiv.org/pdf/2307.00149","ICML",2023],
- ["CAD Representation","Point2CAD: Reverse Engineering CAD from Point Clouds","https://arxiv.org/pdf/2312.04962","CVPR",2024],
+ ["PCB & Schematic","AnalogCoder: Analog Design via Code Generation","https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171","AAAI",2025],
+ ["PCB & Schematic","Netlistify: Schematics → Netlists","https://doi.org/10.1109/mlcad65511.2025.11189145","MLCAD",2025],
+ ["PCB & Schematic","SINA: Schematic Image → Netlist","https://arxiv.org/pdf/2601.22114","DATE",2026],
+ ["PCB & Schematic","FanoutNet: Neuralized PCB Fanout Automation","https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802","AAAI",2023],
+ ["PCB & Schematic","Security-Oriented PCB Routing with Deep RL","https://doi.org/10.1016/j.vlsi.2025.102602","Integration",2025],
+ ["PCB & Schematic","PCB-QA: Datasheet QA for PCB Design","https://dl.acm.org/doi/pdf/10.1145/3811922","TODAES",2026],
  ["Text / Multimodal→CAD","Text2CAD: Sequential CAD from Text Prompts","https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf","NeurIPS",2024],
  ["Text / Multimodal→CAD","FlexCAD: Controllable CAD Generation with LLMs","https://arxiv.org/pdf/2411.05823","ICLR",2025],
  ["Text / Multimodal→CAD","CAD-Coder: Text-to-CAD with Chain-of-Thought","https://arxiv.org/pdf/2505.19713","NeurIPS",2025],
  ["Text / Multimodal→CAD","CAD-Recode: Reverse-Engineering CAD Code from Points","https://arxiv.org/pdf/2412.14042","ICCV",2025],
  ["Text / Multimodal→CAD","Img2CAD: Single Image → 3D CAD","https://arxiv.org/pdf/2410.03417","IEEE TII",2025],
  ["Text / Multimodal→CAD","CAD-MLLM: Multimodality-Conditioned CAD","https://arxiv.org/pdf/2411.04954","arXiv",2024],
- ["Chip Placement & Routing","A Graph Placement Methodology for Fast Chip Design","https://doi.org/10.1038/s41586-021-03544-w","Nature",2021],
- ["Chip Placement & Routing","MaskPlace: Reinforced Visual Placement","https://arxiv.org/pdf/2211.13382","NeurIPS",2022],
- ["Chip Placement & Routing","ChiPFormer: Transferable Placement via Decision Transformer","https://arxiv.org/pdf/2306.14744","ICML",2023],
- ["Chip Placement & Routing","DREAMPlace: GPU Analytic Placement","https://doi.org/10.1109/tcad.2020.3003843","TCAD",2020],
- ["Chip Placement & Routing","NCTU-GR 2.0: Collision-Aware Global Routing","https://doi.org/10.1109/tcad.2012.2235124","TCAD",2013],
- ["Analog & Schematic","AutoCkt: RL for Analog Circuit Design","https://arxiv.org/pdf/2001.01808","DATE",2020],
- ["Analog & Schematic","ALIGN: Automated Analog Layout","https://arxiv.org/pdf/2008.10682","IEEE D&T",2020],
- ["Analog & Schematic","AnalogCoder: Analog Design via Code Generation","https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171","AAAI",2025],
- ["Analog & Schematic","Netlistify: Schematics → Netlists","https://doi.org/10.1109/mlcad65511.2025.11189145","MLCAD",2025],
- ["Analog & Schematic","SINA: Schematic Image → Netlist","https://arxiv.org/pdf/2601.22114","DATE",2026],
- ["Verilog / RTL","Benchmarking LLMs for Verilog RTL Generation","https://arxiv.org/pdf/2212.11140","DATE",2023],
- ["Verilog / RTL","ChipNeMo: Domain-Adapted LLMs for Chip Design","https://arxiv.org/pdf/2311.00176","arXiv",2023],
- ["Verilog / RTL","VeriGen: LLM for Verilog Generation","https://arxiv.org/pdf/2308.00708","TODAES",2024],
- ["Verilog / RTL","RTLCoder: Open LLM-Assisted RTL Generation","https://doi.org/10.1109/tcad.2024.3483089","TCAD",2024],
- ["Verilog / RTL","ChatEDA: LLM Agent for EDA","https://arxiv.org/pdf/2308.10204","TCAD",2024],
- ["Verilog / RTL","BetterV: Controlled Verilog Generation","https://raw.githubusercontent.com/mlresearch/v235/main/assets/pei24e/pei24e.pdf","ICML",2024],
- ["Verilog / RTL","RTLFixer: Fixing RTL Syntax Errors with LLMs","https://dl.acm.org/doi/pdf/10.1145/3649329.3657353?download=true","DAC",2024],
- ["Verilog / RTL","AutoChip: HDL Generation with LLM Feedback","https://arxiv.org/pdf/2311.04887","arXiv",2023],
- ["Surveys","Machine Learning for EDA: A Survey","https://arxiv.org/pdf/2102.03357","TODAES",2021],
- ["Surveys","LLMs for EDA: A Survey","https://doi.org/10.1145/3715324","TODAES",2025],
- ["PCB-Specific","FanoutNet: Neuralized PCB Fanout Automation","https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802","AAAI",2023],
- ["PCB-Specific","Security-Oriented PCB Routing with Deep RL","https://doi.org/10.1016/j.vlsi.2025.102602","Integration",2025],
- ["PCB-Specific","PCB-QA: Datasheet QA for PCB Design","https://dl.acm.org/doi/pdf/10.1145/3811922","TODAES",2026]
+ ["CAD Representation","BRepNet: Topological Message Passing for Solid Models","https://arxiv.org/pdf/2104.00706","CVPR",2021],
+ ["CAD Representation","UV-Net: Learning from Boundary Representations","https://arxiv.org/pdf/2006.10211","CVPR",2021],
+ ["CAD Representation","DeepCAD: Generative Network for CAD Models","https://arxiv.org/pdf/2105.09492","ICCV",2021],
+ ["CAD Representation","SkexGen: Autoregressive CAD Construction Sequences","https://arxiv.org/pdf/2207.04632","ICML",2022],
+ ["CAD Representation","SolidGen: Autoregressive Model for Direct B-rep Synthesis","https://arxiv.org/pdf/2203.13944","TMLR",2023],
+ ["CAD Representation","Point2CAD: Reverse Engineering CAD from Point Clouds","https://arxiv.org/pdf/2312.04962","CVPR",2024]
 ];
 
-/* Each scene is authored from that paper's Method section (abstract when paywalled).
-   nodes: [label, id, x, y, kind]  edges: [fromId, toId]  steps: [caption, [active ids]]  models: grounded vendors */
 const SCENES=[
- {n:[["Face","f",60,40,"data"],["Edge","ed",60,100,"data"],["Loop","lo",150,40,"data"],["Coedge","co",150,100,"data"],["Vertex","v",250,70,"data"]],e:[["f","ed"],["f","lo"],["lo","co"],["ed","co"],["co","v"]],s:[["B-rep: faces, edges, loops, coedges, vertices",["f","ed","lo","co","v"]],["Coedges link faces to edges",["co"]],["Message passing over the topology",["f","ed","lo","co","v"]]],m:[],g:"method"},
- {n:[["B-rep","b",55,70,"data"],["UV-grid","u",130,40,"data"],["Face graph","g",130,105,"data"],["GNN + CNN","nn",210,70,"proc"],["Embedding","em",280,70,"out"]],e:[["b","u"],["b","g"],["u","nn"],["g","nn"],["nn","em"]],s:[["Sample a UV-grid on each face",["b","u"]],["Build a face-adjacency graph",["g"]],["One embedding per solid",["nn","em"]]],m:[],g:"method"},
- {n:[["Commands","c",55,70,"in"],["Transformer enc","te",140,42,"proc"],["Latent","z",215,42,"data"],["Transformer dec","td",140,112,"proc"],["New solid","out",265,112,"out"]],e:[["c","te"],["te","z"],["z","td"],["td","out"]],s:[["CAD = sketch + extrude commands",["c"]],["Transformer autoencoder",["te","z"]],["Sample latent → new commands",["td","out"]]],m:[],g:"method"},
- {n:[["Two codebooks","cb",70,55,"data"],["Topology code","t",70,112,"data"],["Geometry code","g",160,55,"data"],["Decoder","dec",235,82,"proc"],["Sequence","seq",290,82,"out"]],e:[["cb","t"],["cb","g"],["t","dec"],["g","dec"],["dec","seq"]],s:[["Disentangle topology vs geometry",["cb","t","g"]],["One codebook per factor",["t","g"]],["Autoregressive construction",["dec","seq"]]],m:[],g:"method"},
- {n:[["Faces","f",60,45,"data"],["Edges","ed",130,45,"data"],["Vertices","v",200,45,"data"],["Pointer net","p",135,108,"proc"],["B-rep","br",265,78,"out"]],e:[["f","ed"],["ed","v"],["ed","p"],["p","v"],["v","br"]],s:[["Predict faces, then edges, then vertices",["f","ed","v"]],["Pointer net reuses vertices",["p"]],["Assemble a B-rep directly",["br"]]],m:[],g:"method"},
- {n:[["Model code","m",60,50,"data"],["Part code","p",140,50,"data"],["Sketch code","sk",220,50,"data"],["LLM","llm",140,112,"proc"],["CAD","cad",265,112,"out"]],e:[["m","p"],["p","sk"],["llm","m"],["llm","p"],["llm","sk"],["sk","cad"]],s:[["Codes: model→part→sketch",["m","p","sk"]],["LLM picks the level to edit",["llm"]],["Only that level changes",["cad"]]],m:[],g:"method"},
- {n:[["Point cloud","pc",55,70,"in"],["Face clusters","cl",128,42,"data"],["Surfaces","su",128,108,"data"],["B-rep","br",215,75,"out"]],e:[["pc","cl"],["pc","su"],["cl","br"],["su","br"]],s:[["Split points into face clusters",["pc","cl"]],["Fit primitives and splines",["su"]],["Assemble the B-rep",["br"]]],m:[],g:"method"},
+ {n:[["Prompt","p",52,55,"in"],["LLM","llm",122,76,"proc"],["Python code","c",198,42,"data"],["Simulator","sim",198,110,"proc"],["Feedback","f",278,76,"data"]],e:[["p","llm"],["llm","c"],["c","sim"],["sim","f"],["f","llm"]],s:[["LLM writes analog code",["p","llm"]],["Simulate the circuit",["c","sim"]],["Feedback loop, no training",["f"]]],m:["openai"],g:"abstract"},
+ {n:[["Schematic img","img",52,70,"in"],["Detector","d",122,70,"proc"],["Symbols","sym",194,42,"data"],["Wires","w",194,108,"data"],["Netlist","nl",280,76,"out"]],e:[["img","d"],["d","sym"],["d","w"],["sym","nl"],["w","nl"]],s:[["Detect components and wires",["img","d"]],["Read symbols and labels",["sym","w"]],["Emit a SPICE netlist",["nl"]]],m:[],g:"abstract"},
+ {n:[["Schematic","img",52,70,"in"],["OCR","ocr",108,42,"proc"],["VLM GPT-4o","vlm",108,108,"proc"],["Text","t",188,42,"data"],["Netlist","nl",272,76,"out"]],e:[["img","ocr"],["img","vlm"],["ocr","t"],["t","vlm"],["vlm","nl"]],s:[["OCR extracts the text",["img","ocr","t"]],["VLM assigns refs and values",["vlm"]],["Generate a SPICE netlist",["nl"]]],m:["openai"],g:"method"},
+ {n:[["Pins + nets","p",55,55,"in"],["Board state","s",128,76,"data"],["RL agent","a",205,55,"proc"],["Fanout","f",280,96,"out"]],e:[["p","s"],["s","a"],["a","f"]],s:[["Pins and nets to fan out",["p"]],["RL routes from board state",["s","a"]],["Fanout eases later routing",["f"]]],m:[],g:"abstract"},
+ {n:[["Board","b",55,55,"in"],["Threats","t",128,42,"data"],["RL router","r",176,100,"proc"],["Traces","tr",252,74,"out"]],e:[["b","t"],["b","r"],["t","r"],["r","tr"]],s:[["Security constraints",["b","t"]],["RL routes the traces",["r"]],["Meet security and rules",["tr"]]],m:[],g:"summary"},
+ {n:[["Datasheets","d",55,55,"in"],["Retriever","r",128,76,"proc"],["LLM","l",202,55,"proc"],["Answer","a",278,84,"out"]],e:[["d","r"],["r","l"],["l","a"]],s:[["Datasheets are ingested",["d","r"]],["RAG retrieves evidence",["r","l"]],["Cited answer",["a"]]],m:[],g:"abstract"},
  {n:[["Text prompt","t",55,42,"in"],["Annotated CAD","a",55,110,"data"],["Transformer","tr",150,76,"proc"],["Command seq","cs",245,76,"out"]],e:[["t","a"],["t","tr"],["a","tr"],["tr","cs"]],s:[["Annotate CAD models with text",["t","a"]],["Transformer maps text→commands",["tr"]],["Beginner-to-expert prompts",["cs"]]],m:[],g:"method"},
  {n:[["CAD + mask","cm",65,70,"in"],["Tokenizer","tk",140,40,"proc"],["Fine-tuned LLM","llm",140,105,"proc"],["New CAD","nc",240,70,"out"]],e:[["cm","tk"],["tk","llm"],["llm","nc"]],s:[["Mask the part to change",["cm"]],["LLM rewrites its tokens",["tk","llm"]],["Only masked part changes",["nc"]]],m:[],g:"method"},
  {n:[["Text","t",52,42,"in"],["Chain-of-thought","cot",120,82,"proc"],["CadQuery code","code",205,42,"data"],["Render+reward","r",272,98,"out"]],e:[["t","cot"],["cot","code"],["code","r"]],s:[["Reason step by step",["t","cot"]],["Emit runnable CadQuery",["code"]],["Execute and score geometry",["r"]]],m:[],g:"method"},
  {n:[["Point cloud","pc",55,70,"in"],["Projector","pj",118,70,"proc"],["Code LLM","llm",196,42,"proc"],["CadQuery","cq",196,108,"data"],["Solid","sld",280,75,"out"]],e:[["pc","pj"],["pj","llm"],["llm","cq"],["cq","sld"]],s:[["Points → tokens",["pc","pj"]],["LLM writes CAD code",["llm","cq"]],["Run code → solid",["sld"]]],m:[],g:"method"},
  {n:[["Image","img",55,70,"in"],["SVG wireframe","w",132,42,"data"],["CAD params","pr",132,108,"data"],["Editable CAD","cad",228,75,"out"]],e:[["img","w"],["img","pr"],["w","cad"],["pr","cad"]],s:[["Structured visual geometry",["img","w"]],["Vectorized wireframe + params",["pr"]],["Editable parametric CAD",["cad"]]],m:[],g:"method"},
  {n:[["Text","t",52,36,"in"],["Image","i",52,80,"in"],["Points","p",52,120,"in"],["MLLM","m",148,82,"proc"],["Commands","c",228,82,"data"],["CAD","cad",292,82,"out"]],e:[["t","m"],["i","m"],["p","m"],["m","c"],["c","cad"]],s:[["Any modality is a condition",["t","i","p"]],["MLLM fuses them",["m"]],["Emit CAD commands",["c","cad"]]],m:[],g:"method"},
- {n:[["Netlist graph","g",58,70,"in"],["GNN","g2",130,70,"proc"],["RL policy","p",200,42,"proc"],["Placement","pl",200,108,"out"],["Wirelength","w",280,70,"data"]],e:[["g","g2"],["g2","p"],["p","pl"],["pl","w"]],s:[["Chip = graph of cells and nets",["g","g2"]],["GNN + RL policy picks a cell",["p"]],["Place to cut wirelength",["pl","w"]]],m:[],g:"summary"},
- {n:[["Board canvas","c",58,70,"in"],["CNN encoder","e",132,42,"proc"],["Policy","p",205,70,"proc"],["Painted mask","m",282,100,"out"]],e:[["c","e"],["e","p"],["p","m"]],s:[["View placement as a picture",["c"]],["Conv encoder-decoder policy",["e","p"]],["Paint cells onto the mask",["m"]]],m:[],g:"method"},
- {n:[["Offline runs","r",60,55,"data"],["Decision Trans.","dt",152,76,"proc"],["Policy","p",228,42,"proc"],["New placement","np",228,110,"out"]],e:[["r","dt"],["dt","p"],["p","np"]],s:[["Collect offline placements",["r"]],["Decision Transformer learns",["dt"]],["Transfer to new chips",["p","np"]]],m:[],g:"method"},
- {n:[["Netlist","n",55,55,"in"],["Analytic solver","s",125,76,"proc"],["GPU kernels","k",205,42,"proc"],["Placement","pl",205,110,"out"],["~40x faster","f",288,76,"data"]],e:[["n","s"],["s","k"],["k","pl"],["pl","f"]],s:[["Analytic placement = training",["n","s"]],["Wirelength + density kernels",["k"]],["GPU speedup, same quality",["pl","f"]]],m:[],g:"abstract"},
- {n:[["Routing grid","g",55,55,"in"],["Maze routing","m",125,76,"proc"],["BLMR","b",198,42,"proc"],["Steiner tree","t",198,110,"data"],["Routes","r",282,76,"out"]],e:[["g","m"],["m","b"],["b","t"],["t","r"]],s:[["Global routing grid",["g"]],["Bounded-length maze routing",["m","b"]],["Threads + Steiner tree",["t","r"]]],m:[],g:"abstract"},
- {n:[["Specs","sp",55,48,"in"],["Device sizes","d",122,76,"proc"],["Simulator","sim",200,76,"proc"],["Spec met","ok",278,48,"out"],["RL agent","rl",160,118,"data"]],e:[["sp","rl"],["rl","d"],["d","sim"],["sim","ok"],["sim","rl"]],s:[["Target: gain, power, bandwidth",["sp"]],["RL picks device sizes",["rl","d"]],["Simulate until specs are met",["sim","ok"]]],m:[],g:"method"},
- {n:[["Netlist","n",52,70,"in"],["Primitives","p",122,40,"data"],["Placer","pl",192,40,"proc"],["Router","rt",192,108,"proc"],["GDSII","g",282,72,"out"]],e:[["n","p"],["p","pl"],["p","rt"],["pl","g"],["rt","g"]],s:[["Unannotated netlist + PDK",["n"]],["Generate primitive cells",["p"]],["Place, route → GDSII",["pl","rt","g"]]],m:[],g:"method"},
- {n:[["Prompt","p",52,55,"in"],["LLM","llm",122,76,"proc"],["Python code","c",198,42,"data"],["Simulator","sim",198,110,"proc"],["Feedback","f",278,76,"data"]],e:[["p","llm"],["llm","c"],["c","sim"],["sim","f"],["f","llm"]],s:[["LLM writes analog code",["p","llm"]],["Simulate the circuit",["c","sim"]],["Feedback loop, no training",["f"]]],m:["openai"],g:"abstract"},
- {n:[["Schematic img","img",52,70,"in"],["Detector","d",122,70,"proc"],["Symbols","sym",194,42,"data"],["Wires","w",194,108,"data"],["Netlist","nl",280,76,"out"]],e:[["img","d"],["d","sym"],["d","w"],["sym","nl"],["w","nl"]],s:[["Detect components and wires",["img","d"]],["Read symbols and labels",["sym","w"]],["Emit a SPICE netlist",["nl"]]],m:[],g:"abstract"},
- {n:[["Schematic","img",52,70,"in"],["OCR","ocr",108,42,"proc"],["VLM GPT-4o","vlm",108,108,"proc"],["Text","t",188,42,"data"],["Netlist","nl",272,76,"out"]],e:[["img","ocr"],["img","vlm"],["ocr","t"],["t","vlm"],["vlm","nl"]],s:[["OCR extracts the text",["img","ocr","t"]],["VLM assigns refs and values",["vlm"]],["Generate a SPICE netlist",["nl"]]],m:["openai"],g:"method"},
- {n:[["Spec","s",52,55,"in"],["LLM","llm",122,76,"proc"],["Verilog","v",198,42,"data"],["Simulator","sim",198,110,"proc"],["pass@k","k",282,76,"out"]],e:[["s","llm"],["llm","v"],["v","sim"],["sim","k"]],s:[["Natural-language spec",["s"]],["LLM writes Verilog",["llm","v"]],["Simulate and score pass@k",["sim","k"]]],m:["openai"],g:"method"},
- {n:[["LLaMA2 base","b",55,55,"data"],["Domain adapt","a",132,76,"proc"],["Design","d",208,38,"out"],["EDA scripts","e",208,80,"out"],["Docs","doc",285,118,"out"]],e:[["b","a"],["a","d"],["a","e"],["a","doc"]],s:[["Start from LLaMA2",["b"]],["Adapt on chip corpora",["a"]],["Design, scripts, docs",["d","e","doc"]]],m:[],g:"method"},
- {n:[["Verilog corpus","c",60,55,"data"],["Fine-tune","ft",135,76,"proc"],["Open LLM","m",212,55,"out"],["Modules","mod",282,100,"out"]],e:[["c","ft"],["ft","m"],["m","mod"]],s:[["Curate a Verilog corpus",["c"]],["Fine-tune an open LLM",["ft","m"]],["Generate Verilog modules",["mod"]]],m:[],g:"method"},
- {n:[["Instructions","i",55,55,"data"],["Dataset","d",125,76,"proc"],["Open LLM","m",202,55,"proc"],["Verilog","v",278,96,"out"]],e:[["i","d"],["d","m"],["m","v"]],s:[["Build an instruction dataset",["i","d"]],["Fine-tune an open model",["m"]],["Synthesizable RTL output",["v"]]],m:[],g:"abstract"},
- {n:[["User task","t",50,50,"in"],["LLM agent","a",125,76,"proc"],["EDA tools","e",205,42,"data"],["Result","r",205,110,"out"]],e:[["t","a"],["a","e"],["e","a"],["a","r"]],s:[["Parse the user task",["t"]],["Agent calls EDA tools",["a","e"]],["Return the finished flow",["r"]]],m:[],g:"method"},
- {n:[["Spec","s",50,50,"in"],["Generator","g",122,76,"proc"],["Verilog","v",198,42,"data"],["Discriminator","d",198,110,"proc"],["Better","b",280,76,"out"]],e:[["s","g"],["g","v"],["v","d"],["d","g"],["d","b"]],s:[["Generator drafts Verilog",["s","g","v"]],["Discriminator scores the AIG",["d"]],["Steer toward smaller code",["b"]]],m:[],g:"method"},
- {n:[["Broken Verilog","b",55,55,"in"],["Compiler","c",122,76,"proc"],["RAG fixes","r",194,42,"data"],["ReAct loop","a",194,110,"proc"],["Fixed","f",280,76,"out"]],e:[["b","c"],["c","r"],["r","a"],["a","c"],["a","f"]],s:[["Compile error",["b","c"]],["Retrieve similar fixes",["r"]],["ReAct loop repairs code",["a","f"]]],m:[],g:"abstract"},
- {n:[["Prompt","p",50,55,"in"],["LLM","llm",122,76,"proc"],["Verilog","v",198,42,"data"],["Compiler","c",198,110,"proc"],["Feedback","f",278,76,"data"]],e:[["p","llm"],["llm","v"],["v","c"],["c","f"],["f","llm"]],s:[["Generate HDL",["p","llm","v"]],["Compile and test",["c"]],["Feed errors back",["f"]]],m:["openai"],g:"method"},
- {n:[["RTL","r",55,50,"data"],["Placement","p",125,76,"proc"],["Routing","ro",202,50,"proc"],["Signoff","s",280,78,"out"]],e:[["r","p"],["p","ro"],["ro","s"]],s:[["ML across the EDA flow",["r"]],["Placement, routing, signoff",["p","ro"]],["Survey of techniques",["s"]]],m:[],g:"method"},
- {n:[["LLMs","l",55,55,"data"],["EDA stages","e",132,76,"proc"],["Customization","c",208,50,"proc"],["Open problems","o",282,84,"out"]],e:[["l","e"],["e","c"],["c","o"]],s:[["LLMs across EDA",["l","e"]],["Model size and tuning",["c"]],["Survey + open problems",["o"]]],m:[],g:"abstract"},
- {n:[["Pins + nets","p",55,55,"in"],["Board state","s",128,76,"data"],["RL agent","a",205,55,"proc"],["Fanout","f",280,96,"out"]],e:[["p","s"],["s","a"],["a","f"]],s:[["Pins and nets to fan out",["p"]],["RL routes from board state",["s","a"]],["Fanout eases later routing",["f"]]],m:[],g:"abstract"},
- {n:[["Board","b",55,55,"in"],["Threats","t",128,42,"data"],["RL router","r",176,100,"proc"],["Traces","tr",252,74,"out"]],e:[["b","t"],["b","r"],["t","r"],["r","tr"]],s:[["Security constraints",["b","t"]],["RL routes the traces",["r"]],["Meet security and rules",["tr"]]],m:[],g:"summary"},
- {n:[["Datasheets","d",55,55,"in"],["Retriever","r",128,76,"proc"],["LLM","l",202,55,"proc"],["Answer","a",278,84,"out"]],e:[["d","r"],["r","l"],["l","a"]],s:[["Datasheets are ingested",["d","r"]],["RAG retrieves evidence",["r","l"]],["Cited answer",["a"]]],m:[],g:"abstract"}
+ {n:[["Face","f",60,40,"data"],["Edge","ed",60,100,"data"],["Loop","lo",150,40,"data"],["Coedge","co",150,100,"data"],["Vertex","v",250,70,"data"]],e:[["f","ed"],["f","lo"],["lo","co"],["ed","co"],["co","v"]],s:[["B-rep: faces, edges, loops, coedges, vertices",["f","ed","lo","co","v"]],["Coedges link faces to edges",["co"]],["Message passing over the topology",["f","ed","lo","co","v"]]],m:[],g:"method"},
+ {n:[["B-rep","b",55,70,"data"],["UV-grid","u",130,40,"data"],["Face graph","g",130,105,"data"],["GNN + CNN","nn",210,70,"proc"],["Embedding","em",280,70,"out"]],e:[["b","u"],["b","g"],["u","nn"],["g","nn"],["nn","em"]],s:[["Sample a UV-grid on each face",["b","u"]],["Build a face-adjacency graph",["g"]],["One embedding per solid",["nn","em"]]],m:[],g:"method"},
+ {n:[["Commands","c",55,70,"in"],["Transformer enc","te",140,42,"proc"],["Latent","z",215,42,"data"],["Transformer dec","td",140,112,"proc"],["New solid","out",265,112,"out"]],e:[["c","te"],["te","z"],["z","td"],["td","out"]],s:[["CAD = sketch + extrude commands",["c"]],["Transformer autoencoder",["te","z"]],["Sample latent → new commands",["td","out"]]],m:[],g:"method"},
+ {n:[["Two codebooks","cb",70,55,"data"],["Topology code","t",70,112,"data"],["Geometry code","g",160,55,"data"],["Decoder","dec",235,82,"proc"],["Sequence","seq",290,82,"out"]],e:[["cb","t"],["cb","g"],["t","dec"],["g","dec"],["dec","seq"]],s:[["Disentangle topology vs geometry",["cb","t","g"]],["One codebook per factor",["t","g"]],["Autoregressive construction",["dec","seq"]]],m:[],g:"method"},
+ {n:[["Faces","f",60,45,"data"],["Edges","ed",130,45,"data"],["Vertices","v",200,45,"data"],["Pointer net","p",135,108,"proc"],["B-rep","br",265,78,"out"]],e:[["f","ed"],["ed","v"],["ed","p"],["p","v"],["v","br"]],s:[["Predict faces, then edges, then vertices",["f","ed","v"]],["Pointer net reuses vertices",["p"]],["Assemble a B-rep directly",["br"]]],m:[],g:"method"},
+ {n:[["Point cloud","pc",55,70,"in"],["Face clusters","cl",128,42,"data"],["Surfaces","su",128,108,"data"],["B-rep","br",215,75,"out"]],e:[["pc","cl"],["pc","su"],["cl","br"],["su","br"]],s:[["Split points into face clusters",["pc","cl"]],["Fit primitives and splines",["su"]],["Assemble the B-rep",["br"]]],m:[],g:"method"}
 ];
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -454,15 +479,15 @@ document.getElementById("mx").addEventListener("click",closeModal);
 document.getElementById("modal").addEventListener("click",function(e){ if(e.target.id==="modal") closeModal(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
 
-buildTable("t-mech",MECH,{initial:"overall",cols:[
- {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},{key:"mass",digits:3},
- {key:"visual",digits:3},{key:"feasible",digits:1},{key:"reward",digits:3},{key:"time",digits:1},{key:"cost",money:true}
+buildTable("t-pcb",PCB,{initial:"rate",cols:[
+ {key:"model"},{key:"rate",bar:true,max:100,digits:1},{key:"passed"},{key:"cost",money:true},{key:"solved",money:true}
 ]});
 buildTable("t-ee",EE,{initial:"score",cols:[
  {key:"model"},{key:"score",bar:true,max:100,digits:1},{key:"cost",money:true},{key:"time",digits:1},{key:"tokens",digits:0}
 ]});
-buildTable("t-pcb",PCB,{initial:"rate",cols:[
- {key:"model"},{key:"rate",bar:true,max:100,digits:1},{key:"passed"},{key:"cost",money:true},{key:"solved",money:true}
+buildTable("t-mech",MECH,{initial:"overall",cols:[
+ {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},{key:"mass",digits:3},
+ {key:"visual",digits:3},{key:"feasible",digits:1},{key:"reward",digits:3},{key:"time",digits:1},{key:"cost",money:true}
 ]});
 renderPapers();
 </script>

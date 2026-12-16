@@ -1,51 +1,52 @@
 # Contributing to Awesome CAD Agents
 
-Thanks for helping! This list exists to point people at **real, runnable tools and the research behind them** for automating hardware design (MCAD, schematics, PCB layout).
+Thanks for helping keep this list sharp and accurate! This repository tracks **AI agents, funded startups, MCP servers, benchmarks, and open-source tools** automating physical hardware design: **Schematics (ECAD), PCB Artwork, and Mechanical CAD (MCAD)**.
 
 ## Sections
 
-- **Software & Tools**: MCAD · ECAD & PCB (EDA) · PCB Automation & Manufacturing · Text-to-CAD / Generative · AI Agents & MCP Servers · Chip Design
-- **File Formats & Extensions** (table)
-- **BOM (Bill of Materials)**
-- **Datasheets & Component Data**
-- **Research Papers**: CAD Representation · Text/Multimodal-to-CAD · Chip Placement & Routing · Analog & Schematic · Verilog/RTL · Surveys · PCB-Specific
-- **Datasets & Benchmarks**
+- **Funded AI Hardware & CAD Startups**: ECAD (Schematics & PCB Artwork) · MCAD
+- **Live Benchmarks**: EEBench · PCBBench · CADAgentBench
+- **AI Agents & MCP Servers**: Schematic & PCB MCPs · MCAD MCPs · Open-Source Agents & Generative CAD
+- **Open-Source CAD & EDA Stack**: ECAD · PCB Artwork & CI · Mechanical CAD
+- **Verification & Simulation**: Headless ERC/DRC, SPICE, and FEM solvers
+- **File Formats & Plumbing**: File formats table · Datasheets, component libraries & sourcing APIs
+- **Research Papers & Datasets**: PCB & Schematic · Text/Multimodal-to-CAD · B-Rep Foundations · Datasets
 
-## Entry formats
+## Entry Formats
 
-**Tools / projects:**
+**Tools / MCP servers:**
 
 ```markdown
-- [Name](https://link) - One short, factual sentence (no hype, no emoji).
+- <img src="https://github.com/<org>.png?size=40" width="16" valign="middle">&nbsp; [Name](https://link) - One short, factual sentence (no hype, no emoji).
 ```
+
+**Funded startups (table row):**
+
+- Must include a **verifiable public source** (TechCrunch, press release, official blog) in the PR description for funding round and amount.
+- Clearly mark domain coverage (`✅` Core · `⚠️` Partial · `❌` Not covered · `🗓️` Roadmap).
 
 **Papers:**
 
 ```markdown
-- Paper Title — Venue, Year
+- [Paper Title](https://pdf-or-doi-url) — **Venue, Year** · One-line method takeaway.
 ```
 
-- **Authors are intentionally omitted.**
-- Prefer journals and conferences (CVPR, ICCV, ICML, NeurIPS, ICLR, DAC, DATE, ICCAD, AAAI, TCAD, TODAES, Nature, etc.).
-- Mark preprints explicitly: `— arXiv, 2024`.
-- One paper per line; do not paste BibTeX.
+- Authors are intentionally omitted for scannability.
+- Prefer peer-reviewed venues (CVPR, ICCV, ICML, NeurIPS, ICLR, DATE, MLCAD, AAAI, TODAES, TMLR, etc.); mark preprints as `arXiv`.
 
-## What does NOT belong here
+## What Does NOT Belong Here
 
-- Dead projects (no activity in 12+ months, or archived)
-- Pure marketing pages, or paid-only products without a free tier or open source
-- Papers unrelated to automating hardware design (or with no verifiable venue/year)
-- Duplicate entries
+- Dead or archived repositories (no activity in 12+ months unless foundational)
+- Silicon / VLSI / Verilog / RTL-only tools (out of scope — we focus on board-level & mechanical hardware)
+- Unverified funding rumors or pure marketing hype
+- Duplicate entries across sections
 
-## Quality bar
+## Quality Bar
 
-- Every link must work and point to the canonical source.
-- Descriptions: one line, factual, no superlatives like "best" or "revolutionary".
-- Keep entries roughly alphabetical within a section when possible.
-- One PR can add several entries, but keep them related.
+- Every link must resolve to the canonical source (checked automatically by GitHub Actions).
+- Keep entries alphabetical within each list section.
+- Keep descriptions factual and concise — no superlatives like "best" or "revolutionary".
 
-## Reporting issues
+## Reporting Issues
 
-Found a broken link, stale entry, or a wrong venue/year? Open an issue with the section name and the entry.
-
-Thanks for keeping this list useful.
+Found a broken link, outdated funding round, new benchmark score, or missing MCP server? Open an issue or PR with the section name and source link.
