@@ -27,10 +27,10 @@
   .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
   /* top brand bar */
   .topbar{background:var(--panel);border-bottom:1px solid var(--line)}
-  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:54px}
-  .brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:14.5px;letter-spacing:-.01em}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15.5px;letter-spacing:-.01em}
   .brand:hover{text-decoration:none}
-  .brand img{width:22px;height:22px;border-radius:5px;object-fit:contain}
+  .brand img{width:32px;height:32px;border-radius:6px;object-fit:contain}
   .brand .tag{font-size:11px;font-weight:600;color:var(--muted);padding:2px 7px;border:1px solid var(--line);border-radius:999px}
   .top-actions{display:flex;align-items:center;gap:8px}
   .btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:7px 13px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--panel);transition:background .15s,border-color .15s}
@@ -68,8 +68,8 @@
   tbody tr.top td{background:var(--best)}
   tbody tr:last-child td{border-bottom:0}
   .model{font-weight:600;display:flex;align-items:center;gap:7px}
-  .lg{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;letter-spacing:-.02em}
-  .lg-logo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:20px;height:20px}
+  .lg{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;color:#fff;font-size:12px;font-weight:800;flex:0 0 auto;letter-spacing:-.02em}
+  .lg-logo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:24px;height:24px}
   .lg-logo svg{width:100%;height:100%;display:block}
   .lg-openai{color:var(--ink)}
   .mmodels-inline{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
@@ -273,9 +273,9 @@ const PROVIDERS = {
   Qwen:["Q","#6B4FBB"], "Z.ai":["Z","#1F8A70"], Mistral:["Mi","#FA520F"]
 };
 function badge(p){
-  if(p === "OpenAI") return logo("openai", 16);
-  if(p === "Anthropic") return logo("anthropic", 16);
-  if(p === "Google") return logo("google", 16);
+  if(p === "OpenAI") return logo("openai", 22);
+  if(p === "Anthropic") return logo("anthropic", 22);
+  if(p === "Google") return logo("google", 22);
   const m = PROVIDERS[p];
   return m ? '<span class="lg" style="background:' + m[1] + '">' + m[0] + '</span>' : "";
 }

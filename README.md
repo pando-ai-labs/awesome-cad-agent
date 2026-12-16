@@ -15,7 +15,7 @@
 </p>
 
 <p>
-  <img src="assets/logo-icon.png" alt="PANDO.AI" width="18" valign="middle">&nbsp;
+  <img src="assets/logo-icon.png" alt="PANDO.AI" width="26" valign="middle">&nbsp;
   Curated by <a href="https://www.pandoai.net/"><b>PANDO.AI</b></a> — building autonomous end-to-end <b>Schematic &amp; PCB Artwork</b> agents <i>(MCAD on roadmap)</i>.
 </p>
 
@@ -62,24 +62,24 @@ Over **$200M+** has flowed into AI-native hardware design startups. Notice the s
 
 | Company | Schematic | PCB Artwork | MCAD | Funding (Latest Round) | Notable Investors | Core Approach |
 |---|:---:|:---:|:---:|---|---|---|
-| <img src="https://www.google.com/s2/favicons?domain=flux.ai&sz=64" width="18" valign="middle">&nbsp; **[Flux.ai](https://www.flux.ai)** | ✅ | ✅ | ❌ | **~$49M** *(Series B, 2026)* | 8VC, Bain Capital Ventures, Outsiders Fund | Browser-based ECAD with AI Hardware Engineer copilot |
-| <img src="https://www.google.com/s2/favicons?domain=quilter.ai&sz=64" width="18" valign="middle">&nbsp; **[Quilter](https://www.quilter.ai)** | ❌ | ✅ | ❌ | **$40M** *($25M Series B, Oct 2025)* | Index Ventures, Benchmark, Coatue, Lip-Bu Tan | Physics-driven RL for autonomous PCB layout & routing |
-| <img src="https://www.google.com/s2/favicons?domain=circuitmind.io&sz=64" width="18" valign="middle">&nbsp; **[Circuit Mind](https://www.circuitmind.io)** | ✅ | ❌ | ❌ | **$33.4M** *($18.5M Series A, 2026)* | Norwest, IQT, Entrepreneurs First | AI electronics architecture, part selection & schematic generation |
-| <img src="https://www.google.com/s2/favicons?domain=celus.io&sz=64" width="18" valign="middle">&nbsp; **[CELUS](https://www.celus.io)** | ✅ | ⚠️ | ❌ | **~$28.8M** *(€25M Series A)* | Earlybird, Speedinvest | AI block-based schematic & BOM automation platform |
-| <img src="https://www.google.com/s2/favicons?domain=diode.computer&sz=64" width="18" valign="middle">&nbsp; **[Diode Computers](https://www.diode.computer)** | ✅ | ✅ | ❌ | **$14M+** *($11.4M Series A, Jul 2025)* | a16z, YC S24, BoxGroup | Code-driven AI PCB design & manufacturing automation |
-| <img src="https://www.google.com/s2/favicons?domain=jitx.com&sz=64" width="18" valign="middle">&nbsp; **[JITX](https://www.jitx.com)** | ✅ | ✅ | ❌ | **~$12.2M** *($12M Series A)* | Sequoia Capital, YC | Software-defined electronics via programmatic PCB language |
-| <img src="https://www.google.com/s2/favicons?domain=atopile.io&sz=64" width="18" valign="middle">&nbsp; **[atopile](https://atopile.io)** | ✅ | ⚠️ | ❌ | **~$500K** *(YC)* | Y Combinator, Offline Ventures | Open-source code-first circuit design language (`.ato`) |
-| <img src="https://www.google.com/s2/favicons?domain=tscircuit.com&sz=64" width="18" valign="middle">&nbsp; **[tscircuit](https://tscircuit.com)** | ✅ | ⚠️ | ❌ | **Seed** *(Undisclosed)* | Boost VC | Open-source TypeScript/React electronics & PCB toolchain |
-| <img src="assets/logo-icon.png" width="18" valign="middle">&nbsp; **[PANDO.AI](https://www.pandoai.net/)** | ✅ | ✅ | 🗓️ | **Building** *(Maintainer)* | — | Autonomous end-to-end Schematic & PCB Artwork agents *(MCAD on roadmap)* |
+| <img src="https://www.google.com/s2/favicons?domain=flux.ai&sz=64" width="26" valign="middle">&nbsp; **[Flux.ai](https://www.flux.ai)** | ✅ | ✅ | ❌ | **~$49M** *(Series B, 2026)* | 8VC, Bain Capital Ventures, Outsiders Fund | Browser-based ECAD with AI Hardware Engineer copilot |
+| <img src="https://www.google.com/s2/favicons?domain=quilter.ai&sz=64" width="26" valign="middle">&nbsp; **[Quilter](https://www.quilter.ai)** | ❌ | ✅ | ❌ | **$40M** *($25M Series B, Oct 2025)* | Index Ventures, Benchmark, Coatue, Lip-Bu Tan | Physics-driven RL for autonomous PCB layout & routing |
+| <img src="https://www.google.com/s2/favicons?domain=circuitmind.io&sz=64" width="26" valign="middle">&nbsp; **[Circuit Mind](https://www.circuitmind.io)** | ✅ | ❌ | ❌ | **$33.4M** *($18.5M Series A, 2026)* | Norwest, IQT, Entrepreneurs First | AI electronics architecture, part selection & schematic generation |
+| <img src="https://www.google.com/s2/favicons?domain=celus.io&sz=64" width="26" valign="middle">&nbsp; **[CELUS](https://www.celus.io)** | ✅ | ⚠️ | ❌ | **~$28.8M** *(€25M Series A)* | Earlybird, Speedinvest | AI block-based schematic & BOM automation platform |
+| <img src="https://www.google.com/s2/favicons?domain=diode.computer&sz=64" width="26" valign="middle">&nbsp; **[Diode Computers](https://www.diode.computer)** | ✅ | ✅ | ❌ | **$14M+** *($11.4M Series A, Jul 2025)* | a16z, YC S24, BoxGroup | Code-driven AI PCB design & manufacturing automation |
+| <img src="https://www.google.com/s2/favicons?domain=jitx.com&sz=64" width="26" valign="middle">&nbsp; **[JITX](https://www.jitx.com)** | ✅ | ✅ | ❌ | **~$12.2M** *($12M Series A)* | Sequoia Capital, YC | Software-defined electronics via programmatic PCB language |
+| <img src="https://www.google.com/s2/favicons?domain=atopile.io&sz=64" width="26" valign="middle">&nbsp; **[atopile](https://atopile.io)** | ✅ | ⚠️ | ❌ | **~$500K** *(YC)* | Y Combinator, Offline Ventures | Open-source code-first circuit design language (`.ato`) |
+| <img src="https://www.google.com/s2/favicons?domain=tscircuit.com&sz=64" width="26" valign="middle">&nbsp; **[tscircuit](https://tscircuit.com)** | ✅ | ⚠️ | ❌ | **Seed** *(Undisclosed)* | Boost VC | Open-source TypeScript/React electronics & PCB toolchain |
+| <img src="assets/logo-icon.png" width="26" valign="middle">&nbsp; **[PANDO.AI](https://www.pandoai.net/)** | ✅ | ✅ | 🗓️ | **Building** *(Maintainer)* | — | Autonomous end-to-end Schematic & PCB Artwork agents *(MCAD on roadmap)* |
 
 ### MCAD — Mechanical CAD
 
 | Company | Schematic | PCB Artwork | MCAD | Funding (Latest Round) | Notable Investors | Core Approach |
 |---|:---:|:---:|:---:|---|---|---|
-| <img src="https://www.google.com/s2/favicons?domain=getleo.ai&sz=64" width="18" valign="middle">&nbsp; **[Leo AI](https://www.getleo.ai)** | ❌ | ❌ | ✅ | **$9.7M** *(Seed, Sep 2025)* | Flint Capital, Bertrand Sicot (ex-SolidWorks CEO) | Large Mechanical Model (LMM) copilot for 3D CAD |
-| <img src="https://www.google.com/s2/favicons?domain=zoo.dev&sz=64" width="18" valign="middle">&nbsp; **[Zoo (KittyCAD)](https://zoo.dev)** | ❌ | ❌ | ✅ | **~$5M+** *(Seed)* | Sequoia Capital, Embedded Ventures | Cloud CAD geometry engine, KCL language & Text-to-CAD API |
-| <img src="https://www.google.com/s2/favicons?domain=adam.new&sz=64" width="18" valign="middle">&nbsp; **[Adam](https://adam.new)** | ❌ | ❌ | ✅ | **$4.1M** *(Seed, YC W25)* | TQ Ventures, 468 Capital, Guillermo Rauch | Text-to-CAD parametric 3D modeling ([CADAM](https://github.com/Adam-CAD/CADAM)) |
-| <img src="https://www.google.com/s2/favicons?domain=mecagent.com&sz=64" width="18" valign="middle">&nbsp; **[MecAgent](https://www.mecagent.com)** | ❌ | ❌ | ✅ | **$3M** *(Seed)* | Kima Ventures | AI copilot embedded inside mechanical CAD workflows |
+| <img src="https://www.google.com/s2/favicons?domain=getleo.ai&sz=64" width="26" valign="middle">&nbsp; **[Leo AI](https://www.getleo.ai)** | ❌ | ❌ | ✅ | **$9.7M** *(Seed, Sep 2025)* | Flint Capital, Bertrand Sicot (ex-SolidWorks CEO) | Large Mechanical Model (LMM) copilot for 3D CAD |
+| <img src="https://www.google.com/s2/favicons?domain=zoo.dev&sz=64" width="26" valign="middle">&nbsp; **[Zoo (KittyCAD)](https://zoo.dev)** | ❌ | ❌ | ✅ | **~$5M+** *(Seed)* | Sequoia Capital, Embedded Ventures | Cloud CAD geometry engine, KCL language & Text-to-CAD API |
+| <img src="https://www.google.com/s2/favicons?domain=adam.new&sz=64" width="26" valign="middle">&nbsp; **[Adam](https://adam.new)** | ❌ | ❌ | ✅ | **$4.1M** *(Seed, YC W25)* | TQ Ventures, 468 Capital, Guillermo Rauch | Text-to-CAD parametric 3D modeling ([CADAM](https://github.com/Adam-CAD/CADAM)) |
+| <img src="https://www.google.com/s2/favicons?domain=mecagent.com&sz=64" width="26" valign="middle">&nbsp; **[MecAgent](https://www.mecagent.com)** | ❌ | ❌ | ✅ | **$3M** *(Seed)* | Kima Ventures | AI copilot embedded inside mechanical CAD workflows |
 
 <sub>Legend: ✅ Core focus · ⚠️ Partial / assisted · ❌ Not covered · 🗓️ On roadmap. Funding figures reflect publicly announced rounds; PRs welcome for corrections or updates.</sub>
 
@@ -148,49 +148,49 @@ Hardware agents must pass **three distinct physical tests**: model a solid part 
 ## 🤖 AI Agents & MCP Servers
 
 ### Schematic & PCB MCP Servers
-- <img src="https://github.com/Seeed-Studio.png?size=40" width="16" valign="middle">&nbsp; [Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server) - MCP server for KiCad 9+ to analyze schematics, inspect PCBs, trace nets, and validate designs.
-- <img src="https://github.com/mixelpixx.png?size=40" width="16" valign="middle">&nbsp; [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) - Model Context Protocol server enabling LLMs to drive KiCad schematic capture, layout, routing, and audits.
+- <img src="https://github.com/Seeed-Studio.png?size=40" width="22" valign="middle">&nbsp; [Seeed-Studio/kicad-mcp-server](https://github.com/Seeed-Studio/kicad-mcp-server) - MCP server for KiCad 9+ to analyze schematics, inspect PCBs, trace nets, and validate designs.
+- <img src="https://github.com/mixelpixx.png?size=40" width="22" valign="middle">&nbsp; [KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) - Model Context Protocol server enabling LLMs to drive KiCad schematic capture, layout, routing, and audits.
 
 ### Mechanical CAD (MCAD) MCP Servers
-- <img src="https://github.com/contextform.png?size=40" width="16" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
-- <img src="https://github.com/neka-nat.png?size=40" width="16" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.
-- <img src="https://github.com/shinobi81.png?size=40" width="16" valign="middle">&nbsp; [fusion360-mcp-server](https://github.com/shinobi81/fusion360-mcp-server) - Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM.
-- <img src="https://github.com/hedless.png?size=40" width="16" valign="middle">&nbsp; [onshape-mcp](https://github.com/hedless/onshape-mcp) - Onshape cloud CAD MCP server supporting parametric sketches, FeatureScript, assemblies, and STEP export.
-- <img src="https://github.com/sergiudanstan.png?size=40" width="16" valign="middle">&nbsp; [openscad-mcp](https://github.com/sergiudanstan/openscad-mcp) - OpenSCAD MCP server for generating, previewing, and exporting code-based 3D solids.
-- <img src="https://github.com/tanishqbhattad.png?size=40" width="16" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
-- <img src="https://github.com/soheil-mp.png?size=40" width="16" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
+- <img src="https://github.com/contextform.png?size=40" width="22" valign="middle">&nbsp; [contextform/freecad-mcp](https://github.com/contextform/freecad-mcp) - Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration.
+- <img src="https://github.com/neka-nat.png?size=40" width="22" valign="middle">&nbsp; [neka-nat/freecad-mcp](https://github.com/neka-nat/freecad-mcp) - Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor.
+- <img src="https://github.com/shinobi81.png?size=40" width="22" valign="middle">&nbsp; [fusion360-mcp-server](https://github.com/shinobi81/fusion360-mcp-server) - Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM.
+- <img src="https://github.com/hedless.png?size=40" width="22" valign="middle">&nbsp; [onshape-mcp](https://github.com/hedless/onshape-mcp) - Onshape cloud CAD MCP server supporting parametric sketches, FeatureScript, assemblies, and STEP export.
+- <img src="https://github.com/sergiudanstan.png?size=40" width="22" valign="middle">&nbsp; [openscad-mcp](https://github.com/sergiudanstan/openscad-mcp) - OpenSCAD MCP server for generating, previewing, and exporting code-based 3D solids.
+- <img src="https://github.com/tanishqbhattad.png?size=40" width="22" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
+- <img src="https://github.com/soheil-mp.png?size=40" width="22" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
 
 ### Open-Source Agents & Generative CAD
-- <img src="https://github.com/amagine-ai.png?size=40" width="16" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
-- <img src="https://github.com/Adam-CAD.png?size=40" width="16" valign="middle">&nbsp; [CADAM](https://github.com/Adam-CAD/CADAM) - Open-source text-to-CAD web application by Adam for generating parametric 3D models.
-- <img src="https://github.com/ghbalf.png?size=40" width="16" valign="middle">&nbsp; [freecad-ai](https://github.com/ghbalf/freecad-ai) - AI assistant workbench embedded directly inside FreeCAD.
-- <img src="https://github.com/Pan-Chera.png?size=40" width="16" valign="middle">&nbsp; [Multi-Agent CAD (MAC)](https://github.com/Pan-Chera/Multi-Agent-CAD) - Decoupled multi-agent framework for iterative text-to-CAD generation.
-- <img src="https://github.com/mlightcad.png?size=40" width="16" valign="middle">&nbsp; [mlightcad/awesome-cad-agent](https://github.com/mlightcad/awesome-cad-agent) - Sister curated list focused on open-source CAD MCP servers and agent skills.
+- <img src="https://github.com/amagine-ai.png?size=40" width="22" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
+- <img src="https://github.com/Adam-CAD.png?size=40" width="22" valign="middle">&nbsp; [CADAM](https://github.com/Adam-CAD/CADAM) - Open-source text-to-CAD web application by Adam for generating parametric 3D models.
+- <img src="https://github.com/ghbalf.png?size=40" width="22" valign="middle">&nbsp; [freecad-ai](https://github.com/ghbalf/freecad-ai) - AI assistant workbench embedded directly inside FreeCAD.
+- <img src="https://github.com/Pan-Chera.png?size=40" width="22" valign="middle">&nbsp; [Multi-Agent CAD (MAC)](https://github.com/Pan-Chera/Multi-Agent-CAD) - Decoupled multi-agent framework for iterative text-to-CAD generation.
+- <img src="https://github.com/mlightcad.png?size=40" width="22" valign="middle">&nbsp; [mlightcad/awesome-cad-agent](https://github.com/mlightcad/awesome-cad-agent) - Sister curated list focused on open-source CAD MCP servers and agent skills.
 
 ---
 
 ## 🛠️ Open-Source CAD & EDA Stack
 
 ### ECAD — Schematics & Code-First PCB
-- <img src="https://github.com/atopile.png?size=40" width="16" valign="middle">&nbsp; [atopile](https://github.com/atopile/atopile) - Design circuit boards with code (`.ato`) — version control, constraint validation, and package reuse.
-- <img src="https://github.com/horizon-eda.png?size=40" width="16" valign="middle">&nbsp; [Horizon EDA](https://github.com/horizon-eda/horizon) - Open-source EDA suite with a clean, structured JSON pool data model.
-- <img src="https://github.com/KiCad.png?size=40" width="16" valign="middle">&nbsp; [KiCad](https://www.kicad.org/) - The open-source EDA standard; human-readable S-expression files + headless `kicad-cli` make it ideal for AI agents.
-- <img src="https://github.com/LibrePCB.png?size=40" width="16" valign="middle">&nbsp; [LibrePCB](https://github.com/LibrePCB/LibrePCB) - Cross-platform open-source EDA suite with self-contained, Git-friendly library management.
-- <img src="https://github.com/devbisme.png?size=40" width="16" valign="middle">&nbsp; [SKiDL](https://github.com/devbisme/skidl) - Python module to describe electronic circuits programmatically and export netlists/PCBs.
-- <img src="https://github.com/tscircuit.png?size=40" width="16" valign="middle">&nbsp; [tscircuit](https://github.com/tscircuit/tscircuit) - Build schematics and PCBs using TypeScript and React components.
+- <img src="https://github.com/atopile.png?size=40" width="22" valign="middle">&nbsp; [atopile](https://github.com/atopile/atopile) - Design circuit boards with code (`.ato`) — version control, constraint validation, and package reuse.
+- <img src="https://github.com/horizon-eda.png?size=40" width="22" valign="middle">&nbsp; [Horizon EDA](https://github.com/horizon-eda/horizon) - Open-source EDA suite with a clean, structured JSON pool data model.
+- <img src="https://github.com/KiCad.png?size=40" width="22" valign="middle">&nbsp; [KiCad](https://www.kicad.org/) - The open-source EDA standard; human-readable S-expression files + headless `kicad-cli` make it ideal for AI agents.
+- <img src="https://github.com/LibrePCB.png?size=40" width="22" valign="middle">&nbsp; [LibrePCB](https://github.com/LibrePCB/LibrePCB) - Cross-platform open-source EDA suite with self-contained, Git-friendly library management.
+- <img src="https://github.com/devbisme.png?size=40" width="22" valign="middle">&nbsp; [SKiDL](https://github.com/devbisme/skidl) - Python module to describe electronic circuits programmatically and export netlists/PCBs.
+- <img src="https://github.com/tscircuit.png?size=40" width="22" valign="middle">&nbsp; [tscircuit](https://github.com/tscircuit/tscircuit) - Build schematics and PCBs using TypeScript and React components.
 
 ### PCB Artwork, Auto-Routing & Manufacturing CI
-- <img src="https://github.com/freerouting.png?size=40" width="16" valign="middle">&nbsp; [FreeRouting](https://github.com/freerouting/freerouting) - Open-source automatic PCB router supporting Specctra DSN/SES workflows.
-- <img src="https://github.com/openscopeproject.png?size=40" width="16" valign="middle">&nbsp; [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) - Generates interactive visual assembly & BOM pages for KiCad, EasyEDA, Eagle, and Allegro.
-- <img src="https://github.com/INTI-CMNB.png?size=40" width="16" valign="middle">&nbsp; [KiBot](https://github.com/INTI-CMNB/KiBot) - Headless CI automation for KiCad: generates Gerbers, drills, BOMs, 3D renders, and DRC/ERC reports.
-- <img src="https://github.com/curtacircuitos.png?size=40" width="16" valign="middle">&nbsp; [pcb-tools](https://github.com/curtacircuitos/pcb-tools) - Python library for parsing and rendering Gerber and Excellon manufacturing files.
+- <img src="https://github.com/freerouting.png?size=40" width="22" valign="middle">&nbsp; [FreeRouting](https://github.com/freerouting/freerouting) - Open-source automatic PCB router supporting Specctra DSN/SES workflows.
+- <img src="https://github.com/openscopeproject.png?size=40" width="22" valign="middle">&nbsp; [InteractiveHtmlBom](https://github.com/openscopeproject/InteractiveHtmlBom) - Generates interactive visual assembly & BOM pages for KiCad, EasyEDA, Eagle, and Allegro.
+- <img src="https://github.com/INTI-CMNB.png?size=40" width="22" valign="middle">&nbsp; [KiBot](https://github.com/INTI-CMNB/KiBot) - Headless CI automation for KiCad: generates Gerbers, drills, BOMs, 3D renders, and DRC/ERC reports.
+- <img src="https://github.com/curtacircuitos.png?size=40" width="22" valign="middle">&nbsp; [pcb-tools](https://github.com/curtacircuitos/pcb-tools) - Python library for parsing and rendering Gerber and Excellon manufacturing files.
 
 ### Mechanical CAD (MCAD) — Scriptable & Code-First
-- <img src="https://github.com/gumyr.png?size=40" width="16" valign="middle">&nbsp; [build123d](https://github.com/gumyr/build123d) - Pythonic, context-managed B-Rep CAD library built on OpenCASCADE.
-- <img src="https://github.com/CadQuery.png?size=40" width="16" valign="middle">&nbsp; [CadQuery](https://github.com/CadQuery/cadquery) - Popular Python parametric CAD scripting framework widely used as an LLM code-generation target.
-- <img src="https://github.com/FreeCAD.png?size=40" width="16" valign="middle">&nbsp; [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Open-source parametric 3D modeler with full Python API and headless execution mode.
-- <img src="https://github.com/openscad.png?size=40" width="16" valign="middle">&nbsp; [OpenSCAD](https://github.com/openscad/openscad) - Declarative CSG solid modeler for programmers and text-to-CAD pipelines.
-- <img src="https://github.com/KittyCAD.png?size=40" width="16" valign="middle">&nbsp; [Zoo Modeling App (KCL)](https://github.com/KittyCAD/modeling-app) - Open-source code-first CAD app powered by the KittyCAD Language (KCL).
+- <img src="https://github.com/gumyr.png?size=40" width="22" valign="middle">&nbsp; [build123d](https://github.com/gumyr/build123d) - Pythonic, context-managed B-Rep CAD library built on OpenCASCADE.
+- <img src="https://github.com/CadQuery.png?size=40" width="22" valign="middle">&nbsp; [CadQuery](https://github.com/CadQuery/cadquery) - Popular Python parametric CAD scripting framework widely used as an LLM code-generation target.
+- <img src="https://github.com/FreeCAD.png?size=40" width="22" valign="middle">&nbsp; [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Open-source parametric 3D modeler with full Python API and headless execution mode.
+- <img src="https://github.com/openscad.png?size=40" width="22" valign="middle">&nbsp; [OpenSCAD](https://github.com/openscad/openscad) - Declarative CSG solid modeler for programmers and text-to-CAD pipelines.
+- <img src="https://github.com/KittyCAD.png?size=40" width="22" valign="middle">&nbsp; [Zoo Modeling App (KCL)](https://github.com/KittyCAD/modeling-app) - Open-source code-first CAD app powered by the KittyCAD Language (KCL).
 
 ---
 
@@ -294,7 +294,7 @@ Dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publi
 ---
 
 <div align="center">
-  <img src="assets/logo.png" alt="PANDO.AI" width="140"><br>
+  <img src="assets/logo.png" alt="PANDO.AI" width="240"><br>
   <b>Curated by <a href="https://www.pandoai.net/">PANDO.AI</a></b> — Automating end-to-end Schematic &amp; PCB Artwork design with AI.<br>
   <sub>Building hardware? <a href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Request Early Access (chan@pandoai.net)</a> · <a href="https://www.pandoai.net/">pandoai.net</a> · Star this repo to track the Hardware AI landscape.</sub>
 </div>
