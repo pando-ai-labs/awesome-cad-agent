@@ -3,297 +3,474 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Awesome CAD Agents — Benchmark Leaderboards</title>
-<meta name="description" content="How well do AI agents design hardware today? Live-curated results from CADAgentBench (mechanical), EEBench (circuits) and PCBBench (PCB design & routing).">
+<title>Awesome CAD Agents — Leaderboards & Papers</title>
+<meta name="description" content="How good are AI agents at hardware design? Sortable leaderboards for mechanical, circuit and PCB; plus a paper table with one-tap TL;DR animations explaining each method.">
 <style>
   :root{
-    --bg:#f7f8fa; --panel:#ffffff; --ink:#141821; --muted:#5b6472; --line:#e4e8ee;
+    --bg:#f7f8fa; --panel:#fff; --ink:#141821; --muted:#5b6472; --line:#e4e8ee;
     --accent:#1f5694; --accent-2:#16794c; --amber:#b85018; --best:#eef4fb;
-    --bar:#cfe0f4; --bar-2:#d6efe3; --shadow:0 1px 2px rgba(20,24,33,.05),0 8px 24px rgba(20,24,33,.06);
-    --radius:14px;
+    --bar:#cfe0f4; --bar2:#d6efe3; --shadow:0 1px 2px rgba(20,24,33,.05),0 8px 24px rgba(20,24,33,.06);
   }
   @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1117; --panel:#151b23; --ink:#e8edf3; --muted:#9aa6b5; --line:#242c38;
-      --accent:#6aa9e9; --accent-2:#4cc38a; --amber:#e08a4b; --best:#16202c;
-      --bar:#27435f; --bar-2:#203a2e; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-    }
+    :root{--bg:#0d1117;--panel:#151b23;--ink:#e8edf3;--muted:#9aa6b5;--line:#242c38;
+      --accent:#6aa9e9;--accent-2:#4cc38a;--amber:#e08a4b;--best:#16202c;--bar:#27435f;--bar2:#203a2e;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);}
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-  header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line);
-    background:linear-gradient(180deg,rgba(31,86,148,.06),transparent)}
-  .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
-    background:rgba(31,86,148,.10);padding:5px 10px;border-radius:999px}
-  h1{font-size:clamp(26px,4.2vw,40px);line-height:1.15;margin:16px 0 10px;letter-spacing:-.02em}
-  .sub{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:760px;margin:0}
-  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:13.5px;color:var(--muted)}
-  .meta b{color:var(--ink)}
-  main{padding:10px 0 40px}
-  .bench{margin:44px 0}
-  .bench-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
-  .bench h2{font-size:clamp(20px,2.6vw,26px);margin:0;letter-spacing:-.01em}
-  .tag-ko{font-size:13px;font-weight:600;color:var(--accent-2)}
-  .src{font-size:13.5px;color:var(--muted);margin:2px 0 16px}
-  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 18px}
-  .mcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
-  .mcard .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em;text-transform:uppercase}
-  .mcard .d{font-size:13.5px;color:var(--muted);margin-top:4px}
-  .tablecard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
-  th,td{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
-  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
-  thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;
-    background:var(--panel);cursor:pointer;user-select:none;position:sticky;top:0;z-index:2}
-  thead th:first-child{z-index:3}
-  th.sortable:hover{color:var(--accent)}
-  th .ind{font-size:10px;opacity:.6;margin-left:4px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+  header.hero{padding:44px 0 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(31,86,148,.06),transparent)}
+  .kicker{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:rgba(31,86,148,.10);padding:4px 10px;border-radius:999px}
+  h1{font-size:clamp(24px,4vw,36px);line-height:1.12;margin:14px 0 8px;letter-spacing:-.02em}
+  .sub{color:var(--muted);max-width:720px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--muted)}
+  nav.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto}
+  nav.tabs a{font-size:13.5px;font-weight:600;color:var(--muted);padding:6px 10px;border-radius:8px;white-space:nowrap}
+  nav.tabs a:hover{background:rgba(31,86,148,.08);color:var(--accent);text-decoration:none}
+  main{padding:8px 0 40px}
+  section.bench{margin:40px 0}
+  .bh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  section h2{font-size:clamp(19px,2.5vw,24px);margin:0;letter-spacing:-.01em}
+  .src{font-size:13px;color:var(--muted);margin:2px 0 14px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:0 0 14px}
+  .mcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;box-shadow:var(--shadow)}
+  .mcard .k{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.03em;text-transform:uppercase}
+  .mcard .d{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .tablecard{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13.5px}
+  th,td{padding:9px 11px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
+  th.sortable{cursor:pointer;user-select:none} th.sortable:hover{color:var(--accent)}
+  th .ind{font-size:9px;opacity:.6;margin-left:3px}
   tbody tr:hover td{background:rgba(31,86,148,.04)}
-  tbody tr:hover td:first-child{background:rgba(31,86,148,.04)}
   tbody tr.top td{background:var(--best)}
-  tbody tr.top td:first-child{background:var(--best)}
   tbody tr:last-child td{border-bottom:0}
-  .model{font-weight:600}
-  .sub2{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:1px}
+  .model{font-weight:600;display:flex;align-items:center;gap:7px}
+  .lg{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff;font-size:11px;font-weight:800;flex:0 0 auto;letter-spacing:-.02em}
+  .sub2{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
   .cellbar{position:relative;font-variant-numeric:tabular-nums}
-  .cellbar .bar{position:absolute;right:0;top:50%;transform:translateY(-50%);height:22px;border-radius:5px;background:var(--bar);z-index:-1}
-  .cellbar.green .bar{background:var(--bar-2)}
-  td .num{position:relative;z-index:1;padding:0 2px}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-2);margin-right:6px;vertical-align:middle}
-  .pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(184,80,24,.12);color:var(--amber);margin-left:6px}
-  .note{font-size:12.5px;color:var(--muted);margin:12px 4px 0}
-  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted);margin-top:12px}
-  footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);font-size:13px}
-  footer a{color:var(--accent)}
-  @media (max-width:640px){
-    th,td{padding:10px 9px}
-    .metrics{grid-template-columns:1fr 1fr}
-  }
+  .cellbar .bar{position:absolute;right:0;top:50%;transform:translateY(-50%);height:20px;border-radius:5px;background:var(--bar);z-index:0}
+  .cellbar.green .bar{background:var(--bar2)}
+  td .num{position:relative;z-index:1}
+  .pill{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;background:rgba(184,80,24,.13);color:var(--amber);margin-left:6px}
+  .note{font-size:12px;color:var(--muted);margin:10px 3px 0}
+  /* papers */
+  .ptable td{white-space:normal;vertical-align:middle}
+  .ptable th:first-child,.ptable td:first-child{width:34px;color:var(--muted)}
+  .ptable .cat td{background:rgba(31,86,148,.05);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);padding:8px 11px}
+  .ptitle a{font-weight:600}
+  .pvenue{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;text-align:right;white-space:nowrap}
+  .tldr{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-weight:700;font-size:12px;padding:4px 9px;border-radius:8px;white-space:nowrap}
+  .tldr:hover{background:rgba(31,86,148,.08);border-color:var(--accent)}
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,12,18,.55);backdrop-filter:blur(3px)}
+  .modal[hidden]{display:none}
+  .mcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+  .mhead{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 8px}
+  .mhead h3{margin:0;font-size:17px;line-height:1.3;flex:1}
+  .mvenue{font-size:11.5px;font-weight:700;color:var(--accent);background:rgba(31,86,148,.1);padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .mx{cursor:pointer;border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:0 4px}
+  .midea{margin:2px 18px 12px;color:var(--muted);font-size:13.5px}
+  .mstage{background:linear-gradient(180deg,rgba(31,86,148,.05),transparent);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .anim-svg{display:block;width:100%;height:auto}
+  .mhint{margin:10px 18px 16px;font-size:11.5px;color:var(--muted)}
+  @media (max-width:640px){.metrics{grid-template-columns:1fr 1fr}.mhead h3{font-size:15px}}
+  /* ===== animation primitives ===== */
+  @keyframes drawline{to{stroke-dashoffset:0}}
+  @keyframes flow{to{stroke-dashoffset:-18}}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+  @keyframes blip{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}
+  @keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+  @keyframes rise{0%{transform:scaleY(.05)}100%{transform:scaleY(1)}}
+  @keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @keyframes hop{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-18px)}}
+  .adraw{stroke-dasharray:260;stroke-dashoffset:260;animation:drawline 2.6s ease-in-out infinite}
+  .aflow{stroke-dasharray:6 6;animation:flow 1.1s linear infinite}
+  .apulse{animation:pulse 1.6s ease-in-out infinite}
+  .apop{transform-box:fill-box;transform-origin:center;animation:pop 2.4s ease-in-out infinite}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <span class="kicker">Awesome CAD Agents · Benchmarks</span>
-    <h1>How good are AI agents at hardware design today?</h1>
-    <p class="sub">Public leaderboard results for the three capabilities that hardware automation needs: <b>mechanical design</b> (기구설계), <b>circuit design</b> (회로설계) and <b>PCB design &amp; routing</b> (아트웍·배선). Sort any column to compare.</p>
-    <div class="meta">
-      <span>Data as of <b>2026-12-14</b></span>
-      <span>Sources: <b>CADAgentBench</b>, <b>EEBench</b>, <b>PCBBench</b></span>
-      <span>← back to the <a href="https://github.com/pando-ai-labs/awesome-cad-agent">Awesome CAD Agents list</a></span>
-    </div>
-  </div>
-</header>
+<header class="hero"><div class="wrap">
+  <span class="kicker">Awesome CAD Agents</span>
+  <h1>Leaderboards &amp; paper TL;DRs</h1>
+  <p class="sub">Can AI agents design hardware? Compare models on <b>mechanical</b>, <b>circuit</b> and <b>PCB</b> benchmarks — then tap any paper's <b>TL;DR</b> to watch the idea.</p>
+  <div class="meta"><span>Data <b>2026-12-14</b></span><span>Sources: CADAgentBench · EEBench · PCBBench</span><span><a href="https://github.com/pando-ai-labs/awesome-cad-agent">← repo</a></span></div>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#benchmarks">Benchmarks</a>
+  <a href="#mech">Mechanical</a><a href="#ee">Circuit</a><a href="#pcb">PCB &amp; Routing</a>
+  <a href="#papers">Papers</a>
+</div></nav>
 
 <main class="wrap">
+  <div id="benchmarks"></div>
 
-  <!-- ================= MECHANICAL ================= -->
-  <section class="bench" id="mechanical">
-    <div class="bench-head">
-      <h2>Mechanical CAD</h2><span class="tag-ko">기구설계</span>
-    </div>
-    <p class="src">Source: <a href="https://cadagentbench.github.io/" target="_blank" rel="noopener">CADAgentBench</a> — 200 tasks (100 Reconstruction + 100 Design). <a href="https://arxiv.org/abs/2612.06015" target="_blank" rel="noopener">Paper ↗</a></p>
+  <section class="bench" id="mech">
+    <div class="bh"><h2>Mechanical CAD</h2></div>
+    <p class="src"><a href="https://cadagentbench.github.io/">CADAgentBench</a> · 200 tasks (100 Reconstruction + 100 Design) · <a href="https://arxiv.org/pdf/2612.06015">PDF</a></p>
     <div class="metrics">
-      <div class="mcard"><div class="k">Reconstruction</div><div class="d">Rebuild a 3D solid from 2D drawings. Scored on exact <b>Mass</b> and rendered <b>Visual</b> match (0–1).</div></div>
-      <div class="mcard"><div class="k">Design</div><div class="d"><b>Feasible %</b> = passes FEM stress under visible + held-out overloads. <b>Reward</b> = lightweighting (mass efficiency).</div></div>
-      <div class="mcard"><div class="k">Overall</div><div class="d">Combined success across both tracks. Time = minutes per task.</div></div>
+      <div class="mcard"><div class="k">Mass / Visual</div><div class="d">Exact-mass and rendered-view match vs. reference (0–1).</div></div>
+      <div class="mcard"><div class="k">FEM feasible</div><div class="d">Passes stress checks under visible + held-out overloads.</div></div>
+      <div class="mcard"><div class="k">Reward</div><div class="d">Lightweighting score. Time = min/task.</div></div>
     </div>
-    <div class="tablecard"><div class="scroll">
-      <table id="t-mech">
-        <thead><tr>
-          <th data-key="model" data-type="str">Model</th>
-          <th class="sortable" data-key="overall">Overall % <span class="ind">↑</span></th>
-          <th class="sortable" data-key="solved">Recon solved % <span class="ind"></span></th>
-          <th class="sortable" data-key="mass">Mass <span class="ind"></span></th>
-          <th class="sortable" data-key="visual">Visual <span class="ind"></span></th>
-          <th class="sortable" data-key="feasible">Design feasible % <span class="ind"></span></th>
-          <th class="sortable" data-key="reward">Reward <span class="ind"></span></th>
-          <th class="sortable" data-key="time">Time (min) <span class="ind"></span></th>
-          <th class="sortable" data-key="cost">Cost / task <span class="ind"></span></th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div></div>
-    <div class="legend"><span>† text-only model, Design track only</span><span>Cost not published for most entries (—)</span></div>
+    <div class="tablecard"><div class="scroll"><table id="t-mech"><thead><tr>
+      <th data-key="model">Model</th>
+      <th class="sortable" data-key="overall">Overall % <span class="ind"></span></th>
+      <th class="sortable" data-key="solved">Recon % <span class="ind"></span></th>
+      <th class="sortable" data-key="mass">Mass <span class="ind"></span></th>
+      <th class="sortable" data-key="visual">Visual <span class="ind"></span></th>
+      <th class="sortable" data-key="feasible">Design % <span class="ind"></span></th>
+      <th class="sortable" data-key="reward">Reward <span class="ind"></span></th>
+      <th class="sortable" data-key="time">Time <span class="ind"></span></th>
+      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
+    </tr></thead><tbody></tbody></table></div></div>
+    <p class="note">† text-only, Design only. Cost not published for most (—).</p>
   </section>
 
-  <!-- ================= CIRCUIT ================= -->
-  <section class="bench" id="circuit">
-    <div class="bench-head">
-      <h2>Circuit &amp; Electrical Engineering</h2><span class="tag-ko">회로설계</span>
-    </div>
-    <p class="src">Source: <a href="https://www.eebench.org/" target="_blank" rel="noopener">EEBench</a> by atopile — 13 physics-graded EE questions. <a href="https://www.eebench.org/methodology.html" target="_blank" rel="noopener">Methodology ↗</a></p>
+  <section class="bench" id="ee">
+    <div class="bh"><h2>Circuit &amp; EE</h2></div>
+    <p class="src"><a href="https://www.eebench.org/">EEBench</a> by atopile · 13 physics-graded questions · <a href="https://www.eebench.org/methodology.html">Method</a></p>
     <div class="metrics">
-      <div class="mcard"><div class="k">Score %</div><div class="d">Share of the 13 questions answered correctly, graded against circuit physics.</div></div>
-      <div class="mcard"><div class="k">Cost / task</div><div class="d">API list-price equivalent of one attempt (USD).</div></div>
-      <div class="mcard"><div class="k">Time / task</div><div class="d">Wall-clock minutes per attempt. Output tokens = total generated.</div></div>
+      <div class="mcard"><div class="k">Score %</div><div class="d">Correct answers graded against circuit physics.</div></div>
+      <div class="mcard"><div class="k">Cost / task</div><div class="d">List-price equivalent per attempt (USD).</div></div>
+      <div class="mcard"><div class="k">Time / tokens</div><div class="d">Minutes per attempt; total output tokens.</div></div>
     </div>
-    <div class="tablecard"><div class="scroll">
-      <table id="t-ee">
-        <thead><tr>
-          <th data-key="model" data-type="str">Model</th>
-          <th class="sortable" data-key="score">Score % <span class="ind">↑</span></th>
-          <th class="sortable" data-key="cost">Cost / task <span class="ind"></span></th>
-          <th class="sortable" data-key="time">Time (min) <span class="ind"></span></th>
-          <th class="sortable" data-key="tokens">Output tokens <span class="ind"></span></th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div></div>
-    <div class="note">Value pick: <b>GPT-6.1 Sol</b> reaches 63.6% at $0.30/task — ~1/7 of the top model's cost.</div>
+    <div class="tablecard"><div class="scroll"><table id="t-ee"><thead><tr>
+      <th data-key="model">Model</th>
+      <th class="sortable" data-key="score">Score % <span class="ind"></span></th>
+      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
+      <th class="sortable" data-key="time">Time <span class="ind"></span></th>
+      <th class="sortable" data-key="tokens">Tokens <span class="ind"></span></th>
+    </tr></thead><tbody></tbody></table></div></div>
+    <p class="note">Value: GPT-6.1 Sol — 63.6% at $0.30/task.</p>
   </section>
 
-  <!-- ================= PCB ================= -->
   <section class="bench" id="pcb">
-    <div class="bench-head">
-      <h2>PCB Design &amp; Routing</h2><span class="tag-ko">아트웍·배선</span>
-    </div>
-    <p class="src">Source: <a href="https://pcbbench.org/" target="_blank" rel="noopener">PCBBench</a> — 120 tasks across 10 suites. <a href="https://pcbbench.org/methodology" target="_blank" rel="noopener">Methodology ↗</a></p>
+    <div class="bh"><h2>PCB Design &amp; Routing</h2></div>
+    <p class="src"><a href="https://pcbbench.org/">PCBBench</a> · 120 tasks / 10 suites · <a href="https://pcbbench.org/methodology">Method</a></p>
     <div class="metrics">
-      <div class="mcard"><div class="k">10 suites</div><div class="d">Reasoning (24) · Datasheet (12) · Selection (12) · Symbols/footprints (12) · Schematic (12) · Review (16) · ECO (8) · <b>Placement &amp; routing (12)</b> · End-to-end board (6) · Debug (6).</div></div>
-      <div class="mcard"><div class="k">Pass rate</div><div class="d">Tasks passing electrical checks (ERC = 회로 규칙, DRC = 기판 설계 규칙).</div></div>
-      <div class="mcard"><div class="k">Cost</div><div class="d">Per task and per <b>solved</b> task (USD, list-price equivalent).</div></div>
+      <div class="mcard"><div class="k">10 suites</div><div class="d">Reason 24 · Datasheet 12 · Select 12 · Library 12 · Schematic 12 · Review 16 · ECO 8 · <b>Routing 12</b> · Board 6 · Debug 6.</div></div>
+      <div class="mcard"><div class="k">Pass rate</div><div class="d">Tasks passing ERC/DRC electrical checks.</div></div>
+      <div class="mcard"><div class="k">Cost</div><div class="d">Per task and per solved task (USD).</div></div>
     </div>
-    <div class="tablecard"><div class="scroll">
-      <table id="t-pcb">
-        <thead><tr>
-          <th data-key="model" data-type="str">Model</th>
-          <th class="sortable" data-key="rate">Pass rate % <span class="ind">↑</span></th>
-          <th class="sortable" data-key="passed">Tasks passed <span class="ind"></span></th>
-          <th class="sortable" data-key="cost">Cost / task <span class="ind"></span></th>
-          <th class="sortable" data-key="solved">Cost / solved <span class="ind"></span></th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
-    </div></div>
-    <div class="legend"><span>† partial public run — not directly comparable to full 120-task passes</span><span>Season 1 rankings not published; pilot results.</span></div>
+    <div class="tablecard"><div class="scroll"><table id="t-pcb"><thead><tr>
+      <th data-key="model">Model</th>
+      <th class="sortable" data-key="rate">Pass % <span class="ind"></span></th>
+      <th class="sortable" data-key="passed">Passed <span class="ind"></span></th>
+      <th class="sortable" data-key="cost">Cost/task <span class="ind"></span></th>
+      <th class="sortable" data-key="solved">Cost/solved <span class="ind"></span></th>
+    </tr></thead><tbody></tbody></table></div></div>
+    <p class="note">† partial run. Season 1 not published (pilot).</p>
   </section>
 
+  <section class="bench" id="papers">
+    <div class="bh"><h2>Papers — tap TL;DR to watch</h2></div>
+    <p class="src">Venue abbreviations: CVPR · ICCV · ICML · NeurIPS · ICLR · TMLR · DATE · MLCAD · AAAI · DAC · TCAD · TODAES · TII · D&amp;T · TOG. Titles open a PDF/DOI.</p>
+    <div class="tablecard"><div class="scroll"><table class="ptable"><thead><tr>
+      <th>#</th><th style="text-align:left">Paper</th><th style="text-align:right">Venue</th><th>TL;DR</th>
+    </tr></thead><tbody id="papers-body"></tbody></table></div></div>
+  </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    Curated for the <a href="https://github.com/pando-ai-labs/awesome-cad-agent">Awesome CAD Agents</a> list by <a href="https://pando.co.kr">PANDO.AI</a>.
-    Numbers are copied from each public leaderboard on 2026-12-14; always check the source for the latest.
+<div id="modal" class="modal" hidden>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <div class="mhead"><h3 id="mtitle"></h3><span class="mvenue" id="mvenue"></span><button class="mx" id="mx" aria-label="Close">×</button></div>
+    <p class="midea" id="midea"></p>
+    <div class="mstage" id="mstage"></div>
+    <p class="mhint">Looping schematic of the idea — not the exact architecture.</p>
   </div>
-</footer>
+</div>
 
 <script>
-const MECH = [
-  {model:"Gemini 4 Argon",    provider:"Google",    overall:75.0, solved:89.0, mass:0.918, visual:0.916, feasible:61.0, reward:1.082, time:60.9, cost:"—"},
-  {model:"GPT-6.1 Sol",       provider:"OpenAI",    overall:73.0, solved:76.0, mass:0.995, visual:0.961, feasible:70.0, reward:1.054, time:26.4, cost:"—"},
-  {model:"Claude Opus 5.5",   provider:"Anthropic", overall:63.0, solved:65.0, mass:0.980, visual:0.922, feasible:61.0, reward:0.994, time:44.1, cost:"—"},
-  {model:"GPT-6.1 Terra",     provider:"OpenAI",    overall:62.0, solved:62.0, mass:0.930, visual:0.886, feasible:62.0, reward:0.738, time:21.6, cost:"$0.38"},
-  {model:"Gemini 3.8 Flash",  provider:"Google",    overall:51.0, solved:47.0, mass:0.759, visual:0.755, feasible:55.0, reward:0.619, time:53.3, cost:"—"},
-  {model:"DeepSeek V4.1 Flash",provider:"DeepSeek", overall:34.0, solved:20.0, mass:0.211, visual:0.210, feasible:48.0, reward:0.509, time:67.8, cost:"—"},
-  {model:"Claude Sonnet 5.5", provider:"Anthropic", overall:26.5, solved:30.0, mass:0.673, visual:0.689, feasible:23.0, reward:0.322, time:38.1, cost:"—"},
-  {model:"Qwen3.8-27B",       provider:"Qwen",      overall:13.5, solved:6.0,  mass:0.181, visual:0.220, feasible:21.0, reward:0.247, time:84.1, cost:"—"},
-  {model:"GLM-5.3-Flash",     provider:"Z.ai",      overall:11.0, solved:11.0, mass:0.208, visual:0.263, feasible:11.0, reward:0.124, time:81.5, cost:"—"},
-  {model:"Claude Haiku 4.5",  provider:"Anthropic", overall:0.5,  solved:1.0,  mass:0.100, visual:0.139, feasible:0.0,  reward:0.000, time:22.7, cost:"—"},
-  {model:"DeepSeek V4-Pro †", provider:"DeepSeek", overall:null, solved:null, mass:null,  visual:null, feasible:21.0, reward:0.225, time:90.8, cost:"—", textOnly:true},
+const PROVIDERS = {
+  Google:["G","#4285F4"], OpenAI:["O","#10A37F"], Anthropic:["A","#D97757"],
+  Meta:["M","#0866FF"], xAI:["x","#111827"], DeepSeek:["D","#4D6BFE"],
+  Qwen:["Q","#6B4FBB"], "Z.ai":["Z","#1F8A70"], Mistral:["Mi","#FA520F"]
+};
+function badge(p){ const m=PROVIDERS[p]; return m?`<span class="lg" style="background:${m[1]}">${m[0]}</span>`:""; }
+
+const MECH=[
+ {model:"Gemini 4 Argon",provider:"Google",overall:75.0,solved:89.0,mass:.918,visual:.916,feasible:61.0,reward:1.082,time:60.9,cost:"—"},
+ {model:"GPT-6.1 Sol",provider:"OpenAI",overall:73.0,solved:76.0,mass:.995,visual:.961,feasible:70.0,reward:1.054,time:26.4,cost:"—"},
+ {model:"Claude Opus 5.5",provider:"Anthropic",overall:63.0,solved:65.0,mass:.980,visual:.922,feasible:61.0,reward:.994,time:44.1,cost:"—"},
+ {model:"GPT-6.1 Terra",provider:"OpenAI",overall:62.0,solved:62.0,mass:.930,visual:.886,feasible:62.0,reward:.738,time:21.6,cost:"$0.38"},
+ {model:"Gemini 3.8 Flash",provider:"Google",overall:51.0,solved:47.0,mass:.759,visual:.755,feasible:55.0,reward:.619,time:53.3,cost:"—"},
+ {model:"DeepSeek V4.1 Flash",provider:"DeepSeek",overall:34.0,solved:20.0,mass:.211,visual:.210,feasible:48.0,reward:.509,time:67.8,cost:"—"},
+ {model:"Claude Sonnet 5.5",provider:"Anthropic",overall:26.5,solved:30.0,mass:.673,visual:.689,feasible:23.0,reward:.322,time:38.1,cost:"—"},
+ {model:"Qwen3.8-27B",provider:"Qwen",overall:13.5,solved:6.0,mass:.181,visual:.220,feasible:21.0,reward:.247,time:84.1,cost:"—"},
+ {model:"GLM-5.3-Flash",provider:"Z.ai",overall:11.0,solved:11.0,mass:.208,visual:.263,feasible:11.0,reward:.124,time:81.5,cost:"—"},
+ {model:"Claude Haiku 4.5",provider:"Anthropic",overall:.5,solved:1.0,mass:.100,visual:.139,feasible:0.0,reward:0.0,time:22.7,cost:"—"},
+ {model:"DeepSeek V4-Pro †",provider:"DeepSeek",overall:null,solved:null,mass:null,visual:null,feasible:21.0,reward:.225,time:90.8,cost:"—",textOnly:true}
 ];
-const EE = [
-  {model:"Gemini 4 Carbon",   provider:"Google",    score:83.9, cost:6.11, time:49.8, tokens:124587},
-  {model:"Gemini 4 Neon",     provider:"Google",    score:79.2, cost:2.02, time:11.3, tokens:64820},
-  {model:"Claude Fable 5.2",  provider:"Anthropic", score:77.3, cost:8.87, time:29.5, tokens:139765},
-  {model:"Claude Opus 5.5",   provider:"Anthropic", score:75.0, cost:2.37, time:13.4, tokens:65077},
-  {model:"GPT-6.2 Astra",     provider:"OpenAI",    score:74.6, cost:2.31, time:9.3,  tokens:21271},
-  {model:"GPT-6.3 Astra",     provider:"OpenAI",    score:73.4, cost:1.99, time:4.9,  tokens:13575},
-  {model:"Gemini 4 Hydrogen", provider:"Google",    score:69.8, cost:1.92, time:9.6,  tokens:71280},
-  {model:"GPT-6 Astra",       provider:"OpenAI",    score:69.3, cost:0.83, time:1.8,  tokens:5967},
-  {model:"Claude Opus 5.5 (high)", provider:"Anthropic", score:68.9, cost:0.65, time:4.1, tokens:20320},
-  {model:"Claude Sonnet 5.5", provider:"Anthropic", score:67.2, cost:0.83, time:7.6,  tokens:44780},
-  {model:"GPT-6.1 Sol",       provider:"OpenAI",    score:63.6, cost:0.30, time:5.3,  tokens:17181, value:true},
+const EE=[
+ {model:"Gemini 4 Carbon",provider:"Google",score:83.9,cost:6.11,time:49.8,tokens:124587},
+ {model:"Gemini 4 Neon",provider:"Google",score:79.2,cost:2.02,time:11.3,tokens:64820},
+ {model:"Claude Fable 5.2",provider:"Anthropic",score:77.3,cost:8.87,time:29.5,tokens:139765},
+ {model:"Claude Opus 5.5",provider:"Anthropic",score:75.0,cost:2.37,time:13.4,tokens:65077},
+ {model:"GPT-6.2 Astra",provider:"OpenAI",score:74.6,cost:2.31,time:9.3,tokens:21271},
+ {model:"GPT-6.3 Astra",provider:"OpenAI",score:73.4,cost:1.99,time:4.9,tokens:13575},
+ {model:"Gemini 4 Hydrogen",provider:"Google",score:69.8,cost:1.92,time:9.6,tokens:71280},
+ {model:"GPT-6 Astra",provider:"OpenAI",score:69.3,cost:.83,time:1.8,tokens:5967},
+ {model:"Claude Opus 5.5 (high)",provider:"Anthropic",score:68.9,cost:.65,time:4.1,tokens:20320},
+ {model:"Claude Sonnet 5.5",provider:"Anthropic",score:67.2,cost:.83,time:7.6,tokens:44780},
+ {model:"GPT-6.1 Sol",provider:"OpenAI",score:63.6,cost:.30,time:5.3,tokens:17181}
 ];
-const PCB = [
-  {model:"Claude Opus 5.5",   provider:"Anthropic", rate:89.2, passed:"107 / 120", cost:1.93, solved:2.16},
-  {model:"GPT-6 Astra",       provider:"OpenAI",    rate:86.7, passed:"104 / 120", cost:null, solved:null},
-  {model:"GPT-6.1 Sol",       provider:"OpenAI",    rate:85.8, passed:"103 / 120", cost:null, solved:null},
-  {model:"Claude Sonnet 5.5", provider:"Anthropic", rate:81.7, passed:"98 / 120",  cost:1.68, solved:2.06},
-  {model:"GPT-6 Sol",         provider:"OpenAI",    rate:80.8, passed:"97 / 120",  cost:null, solved:null},
-  {model:"GPT-5.6 Sol",       provider:"OpenAI",    rate:79.2, passed:"95 / 120",  cost:null, solved:null},
-  {model:"GPT-6.1 Terra",     provider:"OpenAI",    rate:75.8, passed:"91 / 120",  cost:null, solved:null},
-  {model:"GPT-6 Luna",        provider:"OpenAI",    rate:72.5, passed:"87 / 120",  cost:null, solved:null},
-  {model:"Gemini 3.8 Flash · Antigravity High †", provider:"Google", rate:70.3, passed:"83 / 118", cost:0.95, solved:1.35, partial:true},
-  {model:"DeepSeek V4.1 Flash",provider:"DeepSeek", rate:65.0, passed:"78 / 120",  cost:0.07, solved:0.10},
+const PCB=[
+ {model:"Claude Opus 5.5",provider:"Anthropic",rate:89.2,passed:"107 / 120",cost:1.93,solved:2.16},
+ {model:"GPT-6 Astra",provider:"OpenAI",rate:86.7,passed:"104 / 120",cost:null,solved:null},
+ {model:"GPT-6.1 Sol",provider:"OpenAI",rate:85.8,passed:"103 / 120",cost:null,solved:null},
+ {model:"Claude Sonnet 5.5",provider:"Anthropic",rate:81.7,passed:"98 / 120",cost:1.68,solved:2.06},
+ {model:"GPT-6 Sol",provider:"OpenAI",rate:80.8,passed:"97 / 120",cost:null,solved:null},
+ {model:"GPT-5.6 Sol",provider:"OpenAI",rate:79.2,passed:"95 / 120",cost:null,solved:null},
+ {model:"GPT-6.1 Terra",provider:"OpenAI",rate:75.8,passed:"91 / 120",cost:null,solved:null},
+ {model:"GPT-6 Luna",provider:"OpenAI",rate:72.5,passed:"87 / 120",cost:null,solved:null},
+ {model:"Gemini 3.8 Flash · Antigravity High †",provider:"Google",rate:70.3,passed:"83 / 118",cost:.95,solved:1.35,partial:true},
+ {model:"DeepSeek V4.1 Flash",provider:"DeepSeek",rate:65.0,passed:"78 / 120",cost:.07,solved:.10}
 ];
 
-const fmt = (v,d=1)=> v==null ? "—" : (typeof v==="number" ? (d===0 ? v.toLocaleString("en-US") : v.toFixed(d)) : v);
+const fmt=(v,d=1)=>v==null?"—":(typeof v==="number"?(d===0?v.toLocaleString("en-US"):v.toFixed(d)):v);
 
-function buildTable(tableId, rows, cfg){
-  const table = document.getElementById(tableId);
-  const tbody = table.querySelector("tbody");
-  let sortKey = cfg.initialSort, asc = false;
-
-  function rowHtml(r, idx){
-    const top = idx === 0;
-    const cells = cfg.cols.map(c=>{
+function buildTable(id,rows,cfg){
+  const table=document.getElementById(id), tbody=table.querySelector("tbody");
+  let sortKey=cfg.initial, asc=false;
+  function row(r,idx){
+    const top=idx===0;
+    const cells=cfg.cols.map(c=>{
       if(c.key==="model"){
-        const plus = r.textOnly ? '<span class="pill">text-only</span>' : (r.partial ? '<span class="pill">partial</span>' : "");
-        return `<td><span class="model">${r.model}</span>${plus}<span class="sub2">${r.provider||""}</span></td>`;
+        const plus=r.textOnly?'<span class="pill">text-only</span>':(r.partial?'<span class="pill">partial</span>':"");
+        return `<td><span class="model">${badge(r.provider)}${r.model}${plus}</span><span class="sub2">${r.provider||""}</span></td>`;
       }
-      const val = r[c.key];
-      let cls = c.bar ? "cellbar" : "";
-      if(c.green) cls += " green";
-      let bar = "";
-      if(c.bar && typeof val === "number" && c.max){
-        const pct = Math.max(0, Math.min(100, (val/c.max)*100))*0.92;
-        bar = `<span class="bar" style="width:${pct.toFixed(1)}%"></span>`;
-      }
-      const digits = c.digits==null?1:c.digits;
-      let shown;
-      if(c.money && typeof val === "number") shown = "$"+val.toFixed(2);
-      else shown = fmt(val,digits);
+      const val=r[c.key]; let cls=c.bar?"cellbar":""; if(c.green)cls+=" green"; let bar="";
+      if(c.bar&&typeof val==="number"&&c.max){const pct=Math.max(0,Math.min(100,val/c.max*100))*.92;bar=`<span class="bar" style="width:${pct.toFixed(1)}%"></span>`;}
+      let shown; if(c.money&&typeof val==="number")shown="$"+val.toFixed(2); else shown=fmt(val,c.digits==null?1:c.digits);
       return `<td class="${cls}">${bar}<span class="num">${shown}</span></td>`;
     }).join("");
-    return `<tr class="${top?'top':''}">${cells}</tr>`;
+    return `<tr class="${top?"top":""}">${cells}</tr>`;
   }
-
   function draw(){
-    let data = rows.slice();
-    if(sortKey){
-      data.sort((a,b)=>{
-        const va=a[sortKey], vb=b[sortKey];
-        if(va==null && vb==null) return 0;
-        if(va==null) return 1;
-        if(vb==null) return -1;
-        if(typeof va==="number") return asc? va-vb : vb-va;
-        return asc? String(va).localeCompare(vb): String(vb).localeCompare(va);
-      });
-    }
-    tbody.innerHTML = data.map((r,i)=>rowHtml(r,i)).join("");
-    table.querySelectorAll("thead th .ind").forEach(el=>el.textContent="");
-    const th = table.querySelector(`thead th[data-key="${sortKey}"] .ind`);
-    if(th) th.textContent = asc ? "▲" : "▼";
+    let data=rows.slice();
+    if(sortKey)data.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return asc?x-y:y-x;});
+    tbody.innerHTML=data.map(row).join("");
+    table.querySelectorAll("th .ind").forEach(e=>e.textContent="");
+    const th=table.querySelector(`thead th[data-key="${sortKey}"] .ind`); if(th)th.textContent=asc?"▲":"▼";
   }
-
-  table.querySelectorAll("thead th.sortable").forEach(th=>{
-    th.addEventListener("click",()=>{
-      const k = th.dataset.key;
-      if(sortKey===k){ asc=!asc; } else { sortKey=k; asc=false; }
-      draw();
-    });
-  });
+  table.querySelectorAll("th.sortable").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.key;if(sortKey===k)asc=!asc;else{sortKey=k;asc=false;}draw();}));
   draw();
 }
 
-buildTable("t-mech", MECH, {initialSort:"overall", cols:[
-  {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},
-  {key:"mass",digits:3},{key:"visual",digits:3},{key:"feasible",digits:1,green:true},
-  {key:"reward",digits:3},{key:"time",digits:1},{key:"cost",money:true}
+/* ---------- papers ---------- */
+const PAPERS=[
+ // cat, title, url, venue, year, arch, idea
+ ["CAD Representation","BRepNet: Topological Message Passing for Solid Models","https://arxiv.org/pdf/2104.00706","CVPR",2021,"graph","Messages flow face↔edge↔vertex over the B-rep."],
+ ["CAD Representation","UV-Net: Learning from Boundary Representations","https://arxiv.org/pdf/2006.10211","CVPR",2021,"graph","UV-grid patches + graph net encode surfaces."],
+ ["CAD Representation","DeepCAD: Generative Network for CAD Models","https://arxiv.org/pdf/2105.09492","ICCV",2021,"seq","Autoregressively emit CAD command sequences."],
+ ["CAD Representation","SkexGen: Autoregressive CAD Construction Sequences","https://arxiv.org/pdf/2207.04632","ICML",2022,"seq","Disentangled codebooks drive construction order."],
+ ["CAD Representation","SolidGen: Autoregressive Model for Direct B-rep Synthesis","https://arxiv.org/pdf/2203.13944","TMLR",2023,"seq","Build faces and edges directly, step by step."],
+ ["CAD Representation","Hierarchical Neural Coding for Controllable CAD Generation","https://arxiv.org/pdf/2307.00149","ICML",2023,"graph","Hierarchical codes control what gets generated."],
+ ["CAD Representation","Point2CAD: Reverse Engineering CAD from Point Clouds","https://arxiv.org/pdf/2312.04962","CVPR",2024,"points","Points → fitted surfaces → parametric B-rep."],
+ ["Text / Multimodal→CAD","Text2CAD: Sequential CAD from Text Prompts","https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf","NeurIPS",2024,"seq","Text becomes a stream of CAD commands."],
+ ["Text / Multimodal→CAD","FlexCAD: Controllable CAD Generation with LLMs","https://arxiv.org/pdf/2411.05823","ICLR",2025,"seq","An LLM writes commands you can steer."],
+ ["Text / Multimodal→CAD","CAD-Coder: Text-to-CAD with Chain-of-Thought","https://arxiv.org/pdf/2505.19713","NeurIPS",2025,"codegen","Reason, then output runnable CAD code."],
+ ["Text / Multimodal→CAD","CAD-Recode: Reverse-Engineering CAD Code from Points","https://arxiv.org/pdf/2412.14042","ICCV",2025,"points","Points → Python CAD code, executed."],
+ ["Text / Multimodal→CAD","Img2CAD: Single Image → 3D CAD","https://arxiv.org/pdf/2410.03417","IEEE TII",2025,"image","One photo is lifted into a 3D solid."],
+ ["Text / Multimodal→CAD","CAD-MLLM: Multimodality-Conditioned CAD","https://arxiv.org/pdf/2411.04954","arXiv",2024,"image","Text, image or points all map to CAD."],
+ ["Chip Placement & Routing","A Graph Placement Methodology for Fast Chip Design","https://doi.org/10.1038/s41586-021-03544-w","Nature",2021,"place","RL moves cells to cut wirelength."],
+ ["Chip Placement & Routing","MaskPlace: Reinforced Visual Placement","https://arxiv.org/pdf/2211.13382","NeurIPS",2022,"place","Place cells by painting a visual mask."],
+ ["Chip Placement & Routing","ChiPFormer: Transferable Placement via Decision Transformer","https://arxiv.org/pdf/2306.14744","ICML",2023,"place","Offline trajectories transfer placement skill."],
+ ["Chip Placement & Routing","DREAMPlace: GPU Analytic Placement","https://doi.org/10.1109/tcad.2020.3003843","TCAD",2020,"place","Gradient/GPU solver spreads cells fast."],
+ ["Chip Placement & Routing","NCTU-GR 2.0: Collision-Aware Global Routing","https://doi.org/10.1109/tcad.2012.2235124","TCAD",2013,"route","Threaded maze routing avoids collisions."],
+ ["Analog & Schematic","AutoCkt: RL for Analog Circuit Design","https://arxiv.org/pdf/2001.01808","DATE",2020,"analog","RL tunes component values to hit specs."],
+ ["Analog & Schematic","ALIGN: Automated Analog Layout","https://arxiv.org/pdf/2008.10682","IEEE D&T",2020,"analog","Blocks are placed and wired automatically."],
+ ["Analog & Schematic","AnalogCoder: Analog Design via Code Generation","https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171","AAAI",2025,"codegen","LLM writes and simulates analog code."],
+ ["Analog & Schematic","Netlistify: Schematics → Netlists","https://doi.org/10.1109/mlcad65511.2025.11189145","MLCAD",2025,"sch2net","Read a schematic image, extract the netlist."],
+ ["Analog & Schematic","SINA: Schematic Image → Netlist","https://arxiv.org/pdf/2601.22114","DATE",2026,"sch2net","Vision model parses symbols into a netlist."],
+ ["Verilog / RTL","Benchmarking LLMs for Verilog RTL Generation","https://arxiv.org/pdf/2212.11140","DATE",2023,"codegen","Text → Verilog, graded by simulation."],
+ ["Verilog / RTL","ChipNeMo: Domain-Adapted LLMs for Chip Design","https://arxiv.org/pdf/2311.00176","arXiv",2023,"codegen","Chip-tuned LLM writes design + EDA scripts."],
+ ["Verilog / RTL","VeriGen: LLM for Verilog Generation","https://arxiv.org/pdf/2308.00708","TODAES",2024,"codegen","Fine-tuned model drafts Verilog from spec."],
+ ["Verilog / RTL","RTLCoder: Open LLM-Assisted RTL Generation","https://doi.org/10.1109/tcad.2024.3483089","TCAD",2024,"codegen","Open model generates synthesizable RTL."],
+ ["Verilog / RTL","ChatEDA: LLM Agent for EDA","https://arxiv.org/pdf/2308.10204","TCAD",2024,"codegen","An agent calls EDA tools to finish the flow."],
+ ["Verilog / RTL","BetterV: Controlled Verilog Generation","https://raw.githubusercontent.com/mlresearch/v235/main/assets/pei24e/pei24e.pdf","ICML",2024,"codegen","Discriminator steers better Verilog."],
+ ["Verilog / RTL","RTLFixer: Fixing RTL Syntax Errors with LLMs","https://dl.acm.org/doi/pdf/10.1145/3649329.3657353?download=true","DAC",2024,"codegen","Compiler errors feed back to auto-fix RTL."],
+ ["Verilog / RTL","AutoChip: HDL Generation with LLM Feedback","https://arxiv.org/pdf/2311.04887","arXiv",2023,"codegen","Generate HDL, compile, repair, repeat."],
+ ["Surveys","Machine Learning for EDA: A Survey","https://arxiv.org/pdf/2102.03357","TODAES",2021,"survey","Map of ML techniques across the EDA flow."],
+ ["Surveys","LLMs for EDA: A Survey","https://doi.org/10.1145/3715324","TODAES",2025,"survey","Map of LLM uses across EDA."],
+ ["PCB-Specific","FanoutNet: Neuralized PCB Fanout Automation","https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802","AAAI",2023,"route","RL routes PCB fanouts around pins."],
+ ["PCB-Specific","Security-Oriented PCB Routing with Deep RL","https://doi.org/10.1016/j.vlsi.2025.102602","Integration",2025,"route","RL routes traces to meet security goals."],
+ ["PCB-Specific","PCB-QA: Datasheet QA for PCB Design","https://dl.acm.org/doi/pdf/10.1145/3811922","TODAES",2026,"doc","Ask a datasheet, get a cited answer."]
+];
+
+function renderPapers(){
+  const body=document.getElementById("papers-body"); let html=""; let cat=""; let n=0;
+  PAPERS.forEach((p,i)=>{
+    const [c,title,url,venue,year,arch,idea]=p;
+    if(c!==cat){cat=c;html+=`<tr class="cat"><td colspan="4">${c}</td></tr>`;}
+    n++;
+    html+=`<tr><td>${n}</td>
+      <td class="ptitle"><a href="${url}" target="_blank" rel="noopener">${title}</a></td>
+      <td class="pvenue">${venue} '${String(year).slice(2)}</td>
+      <td><button class="tldr" data-i="${i}">TL;DR</button></td></tr>`;
+  });
+  body.innerHTML=html;
+  body.querySelectorAll(".tldr").forEach(b=>b.addEventListener("click",()=>openModal(+b.dataset.i)));
+}
+
+/* ---------- animations (one looping schematic per method archetype) ---------- */
+const A={
+graph:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g stroke="var(--accent)" stroke-opacity=".35" stroke-width="1.4" class="aflow">
+    <line x1="52" y1="40" x2="158" y2="30"/><line x1="52" y1="90" x2="158" y2="70"/>
+    <line x1="52" y1="140" x2="158" y2="110"/><line x1="52" y1="90" x2="158" y2="150"/>
+    <line x1="162" y1="30" x2="268" y2="55"/><line x1="162" y1="70" x2="268" y2="55"/>
+    <line x1="162" y1="110" x2="268" y2="125"/><line x1="162" y1="150" x2="268" y2="125"/>
+  </g>
+  <g fill="var(--accent)"><circle cx="52" cy="40" r="8"/><circle cx="52" cy="90" r="8"/><circle cx="52" cy="140" r="8"/></g>
+  <g fill="var(--accent-2)"><circle cx="160" cy="30" r="7"/><circle cx="160" cy="70" r="7"/><circle cx="160" cy="110" r="7"/><circle cx="160" cy="150" r="7"/></g>
+  <g fill="var(--amber)"><circle cx="270" cy="55" r="9"/><circle cx="270" cy="125" r="9"/></g>
+  <g fill="#fff"><circle class="apulse" cx="52" cy="40" r="3"/><circle class="apulse" style="animation-delay:.3s" cx="160" cy="70" r="3"/><circle class="apulse" style="animation-delay:.6s" cx="270" cy="125" r="3"/></g>
+  <text x="40" y="20" font-size="10" fill="var(--muted)">V</text><text x="152" y="18" font-size="10" fill="var(--muted)">E</text><text x="266" y="40" font-size="10" fill="var(--muted)">F</text>
+</svg>`,
+seq:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <path class="adraw" d="M36 150 L36 74 L92 74 L92 112 L150 112 L150 44 L212 44 L212 150 Z" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="var(--accent-2)">
+    <rect x="40" y="160" width="16" height="8" rx="2" class="apop"/>
+    <rect x="64" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:.25s"/>
+    <rect x="88" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:.5s"/>
+    <rect x="112" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:.75s"/>
+    <rect x="136" y="160" width="16" height="8" rx="2" class="apop" style="animation-delay:1s"/>
+  </g>
+  <text x="230" y="90" font-size="11" fill="var(--muted)">commands →</text><text x="230" y="106" font-size="11" fill="var(--muted)">shape</text>
+</svg>`,
+points:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g fill="var(--accent)" class="apulse">
+    <circle cx="40" cy="40" r="2.5"/><circle cx="70" cy="30" r="2.5"/><circle cx="55" cy="70" r="2.5"/><circle cx="95" cy="55" r="2.5"/><circle cx="80" cy="95" r="2.5"/><circle cx="45" cy="110" r="2.5"/><circle cx="110" cy="90" r="2.5"/><circle cx="120" cy="40" r="2.5"/>
+  </g>
+  <path class="adraw" d="M175 60 L245 60 L270 80 L270 140 L200 140 L175 120 Z M175 60 L175 120 M245 60 L245 120 L270 140" fill="none" stroke="var(--accent-2)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M128 88 H168" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
+  <text x="34" y="140" font-size="11" fill="var(--muted)">points</text><text x="214" y="52" font-size="11" fill="var(--muted)">B-rep</text>
+</svg>`,
+image:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g stroke="var(--accent)" stroke-width="2" fill="none">
+    <rect x="34" y="50" width="80" height="80"/>
+    <path d="M34 70 H114 M34 90 H114 M34 110 H114 M54 50 V130 M74 50 V130 M94 50 V130"/>
+  </g>
+  <path d="M126 92 H170" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
+  <g class="apop">
+    <path d="M238 52 L286 72 L238 92 L190 72 Z" fill="var(--bar2)" stroke="var(--accent-2)" stroke-width="2"/>
+    <path d="M190 72 V120 L238 140 V92 Z" fill="var(--bar)" stroke="var(--accent-2)" stroke-width="2"/>
+    <path d="M286 72 V120 L238 140 V92 Z" fill="var(--bar2)" stroke="var(--accent-2)" stroke-width="2"/>
+  </g>
+  <text x="40" y="44" font-size="11" fill="var(--muted)">2D image</text><text x="214" y="44" font-size="11" fill="var(--muted)">3D solid</text>
+</svg>`,
+place:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g stroke="var(--line)" stroke-width="1">
+    ${Array.from({length:7},(_,i)=>`<line x1="${24+i*36}" y1="30" x2="${24+i*36}" y2="150"/>`).join("")}
+    ${Array.from({length:5},(_,i)=>`<line x1="24" y1="${30+i*30}" x2="240" y2="${30+i*30}"/>`).join("")}
+  </g>
+  <rect x="30" y="36" width="24" height="18" rx="2" fill="var(--accent)" class="apop"/>
+  <rect x="102" y="96" width="30" height="20" rx="2" fill="var(--accent-2)" class="apop" style="animation-delay:.3s"/>
+  <rect x="174" y="66" width="26" height="18" rx="2" fill="var(--amber)" class="apop" style="animation-delay:.6s"/>
+  <rect x="66" y="126" width="22" height="16" rx="2" fill="var(--accent)" class="apop" style="animation-delay:.9s"/>
+  <g transform="translate(258,40)"><rect x="0" y="90" width="20" height="10" fill="var(--bar)"/><rect x="0" y="70" width="20" height="10" fill="var(--bar)"/><rect x="0" y="55" width="20" height="10" fill="var(--accent-2)"/><text x="0" y="112" font-size="9" fill="var(--muted)">reward</text></g>
+  <text x="40" y="22" font-size="11" fill="var(--muted)">place cells → lower wirelength</text>
+</svg>`,
+route:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <rect x="34" y="30" width="252" height="120" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <rect x="70" y="58" width="40" height="34" fill="var(--bar)" stroke="var(--muted)"/>
+  <rect x="150" y="86" width="46" height="40" fill="var(--bar2)" stroke="var(--muted)"/>
+  <g fill="var(--accent)"><rect x="46" y="44" width="10" height="10"/><rect x="264" y="126" width="10" height="10"/></g>
+  <path class="adraw" d="M56 49 H110 V108 H150 M196 106 H230 V131 H259" fill="none" stroke="var(--accent-2)" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="56" cy="49" r="3" fill="var(--amber)"/><circle cx="259" cy="131" r="3" fill="var(--amber)"/>
+  <text x="40" y="168" font-size="11" fill="var(--muted)">pin → pin, around obstacles</text>
+</svg>`,
+analog:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <path id="wire" d="M50 120 H110 V70 H160 V120 H220 V70 H270" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <rect x="110" y="58" width="50" height="24" fill="var(--bar)" stroke="var(--muted)"/>
+  <rect x="160" y="108" width="60" height="24" fill="var(--bar2)" stroke="var(--muted)"/>
+  <text x="124" y="74" font-size="10" fill="var(--ink)">R</text><text x="180" y="124" font-size="10" fill="var(--ink)">C</text>
+  <circle r="4" fill="var(--amber)"><animateMotion dur="3s" repeatCount="indefinite" path="M50 120 H110 V70 H160 V120 H220 V70 H270"/></circle>
+  <g transform="translate(240,30)"><rect x="0" y="0" width="54" height="8" fill="var(--line)"/><rect x="0" y="0" width="54" height="8" fill="var(--accent-2)" class="apop"/><text x="0" y="22" font-size="9" fill="var(--muted)">spec met</text></g>
+  <text x="46" y="150" font-size="11" fill="var(--muted)">tune values until specs pass</text>
+</svg>`,
+codegen:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g fill="var(--accent)">
+    <rect x="34" y="40" width="90" height="7" rx="3" class="apop"/>
+    <rect x="34" y="58" width="130" height="7" rx="3" class="apop" style="animation-delay:.2s"/>
+    <rect x="34" y="76" width="70" height="7" rx="3" class="apop" style="animation-delay:.4s"/>
+    <rect x="34" y="94" width="110" height="7" rx="3" class="apop" style="animation-delay:.6s"/>
+  </g>
+  <rect x="34" y="30" width="150" height="84" rx="6" fill="none" stroke="var(--line)" stroke-width="2"/>
+  <path d="M200 72 H236" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
+  <g class="apop" style="animation-delay:.8s"><circle cx="266" cy="72" r="18" fill="var(--accent-2)"/><path d="M257 72 l6 6 11 -13" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="34" y="22" font-size="11" fill="var(--muted)">prompt → code → test ✓</text>
+</svg>`,
+sch2net:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g stroke="var(--accent)" stroke-width="2" fill="none">
+    <path d="M40 60 H70 l8 -8 l8 16 l8 -16 l8 16 l8 -8 H140"/>
+    <path d="M40 60 V110 M40 110 H60"/>
+  </g>
+  <path d="M60 110 v8 M54 118 h12 M57 124 h6" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="140" cy="60" r="4" fill="var(--accent)"/><circle cx="40" cy="60" r="4" fill="var(--accent)"/>
+  <path d="M152 85 H188" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
+  <g fill="var(--accent-2)">
+    <rect x="200" y="54" width="90" height="6" rx="3" class="apop"/>
+    <rect x="200" y="72" width="76" height="6" rx="3" class="apop" style="animation-delay:.25s"/>
+    <rect x="200" y="90" width="84" height="6" rx="3" class="apop" style="animation-delay:.5s"/>
+    <rect x="200" y="108" width="64" height="6" rx="3" class="apop" style="animation-delay:.75s"/>
+  </g>
+  <text x="40" y="150" font-size="11" fill="var(--muted)">schematic</text><text x="210" y="150" font-size="11" fill="var(--muted)">netlist</text>
+</svg>`,
+survey:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <g stroke="var(--accent)" stroke-opacity=".35" stroke-width="1.4">
+    <line x1="160" y1="90" x2="70" y2="48"/><line x1="160" y1="90" x2="250" y2="48"/>
+    <line x1="160" y1="90" x2="70" y2="132"/><line x1="160" y1="90" x2="250" y2="132"/>
+    <line x1="160" y1="90" x2="160" y2="34"/>
+  </g>
+  <circle cx="160" cy="90" r="18" fill="var(--accent)" class="apulse"/>
+  <g fill="var(--accent-2)"><circle cx="70" cy="48" r="9"/><circle cx="250" cy="48" r="9"/><circle cx="70" cy="132" r="9"/><circle cx="250" cy="132" r="9"/><circle cx="160" cy="34" r="9"/></g>
+  <text x="46" y="166" font-size="11" fill="var(--muted)">topics mapped across the flow</text>
+</svg>`,
+doc:()=>`<svg viewBox="0 0 320 180" class="anim-svg">
+  <rect x="44" y="30" width="120" height="120" rx="6" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+  <g fill="var(--line)"><rect x="58" y="46" width="92" height="5" rx="2"/><rect x="58" y="60" width="80" height="5" rx="2"/><rect x="58" y="86" width="92" height="5" rx="2"/><rect x="58" y="100" width="70" height="5" rx="2"/><rect x="58" y="126" width="84" height="5" rx="2"/></g>
+  <rect x="58" y="82" width="92" height="14" fill="var(--amber)" opacity=".18" class="apulse"/>
+  <path d="M178 90 H210" stroke="var(--amber)" stroke-width="2" class="aflow" stroke-dasharray="5 5"/>
+  <g class="apop"><rect x="216" y="64" width="74" height="52" rx="8" fill="var(--accent-2)"/><path d="M228 84 h44 M228 96 h30" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+  <text x="44" y="168" font-size="11" fill="var(--muted)">datasheet → cited answer</text>
+</svg>`
+};
+
+function openModal(i){
+  const p=PAPERS[i]; const [c,title,url,venue,year,arch,idea]=p;
+  document.getElementById("mtitle").textContent=title;
+  document.getElementById("mvenue").textContent=`${venue} '${String(year).slice(2)}`;
+  document.getElementById("midea").textContent=idea;
+  document.getElementById("mstage").innerHTML=(A[arch]||A.graph)();
+  document.getElementById("modal").hidden=false;
+}
+function closeModal(){ document.getElementById("modal").hidden=true; }
+
+document.getElementById("mx").addEventListener("click",closeModal);
+document.getElementById("modal").addEventListener("click",e=>{ if(e.target.id==="modal")closeModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape")closeModal(); });
+
+buildTable("t-mech",MECH,{initial:"overall",cols:[
+ {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},{key:"mass",digits:3},
+ {key:"visual",digits:3},{key:"feasible",digits:1},{key:"reward",digits:3},{key:"time",digits:1},{key:"cost",money:true}
 ]});
-buildTable("t-ee", EE, {initialSort:"score", cols:[
-  {key:"model"},{key:"score",bar:true,max:100,digits:1},{key:"cost",money:true},{key:"time",digits:1},{key:"tokens",digits:0}
+buildTable("t-ee",EE,{initial:"score",cols:[
+ {key:"model"},{key:"score",bar:true,max:100,digits:1},{key:"cost",money:true},{key:"time",digits:1},{key:"tokens",digits:0}
 ]});
-buildTable("t-pcb", PCB, {initialSort:"rate", cols:[
-  {key:"model"},{key:"rate",bar:true,max:100,digits:1},{key:"passed"},{key:"cost",money:true},{key:"solved",money:true}
+buildTable("t-pcb",PCB,{initial:"rate",cols:[
+ {key:"model"},{key:"rate",bar:true,max:100,digits:1},{key:"passed"},{key:"cost",money:true},{key:"solved",money:true}
 ]});
+renderPapers();
 </script>
 </body>
 </html>
