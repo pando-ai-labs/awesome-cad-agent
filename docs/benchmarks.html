@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome CAD Agents — Benchmark Leaderboards</title>
+<meta name="description" content="How well do AI agents design hardware today? Live-curated results from CADAgentBench (mechanical), EEBench (circuits) and PCBBench (PCB design & routing).">
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#141821; --muted:#5b6472; --line:#e4e8ee;
+    --accent:#1f5694; --accent-2:#16794c; --amber:#b85018; --best:#eef4fb;
+    --bar:#cfe0f4; --bar-2:#d6efe3; --shadow:0 1px 2px rgba(20,24,33,.05),0 8px 24px rgba(20,24,33,.06);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1117; --panel:#151b23; --ink:#e8edf3; --muted:#9aa6b5; --line:#242c38;
+      --accent:#6aa9e9; --accent-2:#4cc38a; --amber:#e08a4b; --best:#16202c;
+      --bar:#27435f; --bar-2:#203a2e; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header.hero{padding:56px 0 28px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(31,86,148,.06),transparent)}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    background:rgba(31,86,148,.10);padding:5px 10px;border-radius:999px}
+  h1{font-size:clamp(26px,4.2vw,40px);line-height:1.15;margin:16px 0 10px;letter-spacing:-.02em}
+  .sub{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:760px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font-size:13.5px;color:var(--muted)}
+  .meta b{color:var(--ink)}
+  main{padding:10px 0 40px}
+  .bench{margin:44px 0}
+  .bench-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .bench h2{font-size:clamp(20px,2.6vw,26px);margin:0;letter-spacing:-.01em}
+  .tag-ko{font-size:13px;font-weight:600;color:var(--accent-2)}
+  .src{font-size:13.5px;color:var(--muted);margin:2px 0 16px}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 18px}
+  .mcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+  .mcard .k{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.02em;text-transform:uppercase}
+  .mcard .d{font-size:13.5px;color:var(--muted);margin-top:4px}
+  .tablecard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+  th,td{padding:11px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}
+  thead th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;
+    background:var(--panel);cursor:pointer;user-select:none;position:sticky;top:0;z-index:2}
+  thead th:first-child{z-index:3}
+  th.sortable:hover{color:var(--accent)}
+  th .ind{font-size:10px;opacity:.6;margin-left:4px}
+  tbody tr:hover td{background:rgba(31,86,148,.04)}
+  tbody tr:hover td:first-child{background:rgba(31,86,148,.04)}
+  tbody tr.top td{background:var(--best)}
+  tbody tr.top td:first-child{background:var(--best)}
+  tbody tr:last-child td{border-bottom:0}
+  .model{font-weight:600}
+  .sub2{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:1px}
+  .cellbar{position:relative;font-variant-numeric:tabular-nums}
+  .cellbar .bar{position:absolute;right:0;top:50%;transform:translateY(-50%);height:22px;border-radius:5px;background:var(--bar);z-index:-1}
+  .cellbar.green .bar{background:var(--bar-2)}
+  td .num{position:relative;z-index:1;padding:0 2px}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent-2);margin-right:6px;vertical-align:middle}
+  .pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(184,80,24,.12);color:var(--amber);margin-left:6px}
+  .note{font-size:12.5px;color:var(--muted);margin:12px 4px 0}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--muted);margin-top:12px}
+  footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);font-size:13px}
+  footer a{color:var(--accent)}
+  @media (max-width:640px){
+    th,td{padding:10px 9px}
+    .metrics{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">Awesome CAD Agents · Benchmarks</span>
+    <h1>How good are AI agents at hardware design today?</h1>
+    <p class="sub">Public leaderboard results for the three capabilities that hardware automation needs: <b>mechanical design</b> (기구설계), <b>circuit design</b> (회로설계) and <b>PCB design &amp; routing</b> (아트웍·배선). Sort any column to compare.</p>
+    <div class="meta">
+      <span>Data as of <b>2026-12-14</b></span>
+      <span>Sources: <b>CADAgentBench</b>, <b>EEBench</b>, <b>PCBBench</b></span>
+      <span>← back to the <a href="https://github.com/pando-ai-labs/awesome-cad-agent">Awesome CAD Agents list</a></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= MECHANICAL ================= -->
+  <section class="bench" id="mechanical">
+    <div class="bench-head">
+      <h2>Mechanical CAD</h2><span class="tag-ko">기구설계</span>
+    </div>
+    <p class="src">Source: <a href="https://cadagentbench.github.io/" target="_blank" rel="noopener">CADAgentBench</a> — 200 tasks (100 Reconstruction + 100 Design). <a href="https://arxiv.org/abs/2612.06015" target="_blank" rel="noopener">Paper ↗</a></p>
+    <div class="metrics">
+      <div class="mcard"><div class="k">Reconstruction</div><div class="d">Rebuild a 3D solid from 2D drawings. Scored on exact <b>Mass</b> and rendered <b>Visual</b> match (0–1).</div></div>
+      <div class="mcard"><div class="k">Design</div><div class="d"><b>Feasible %</b> = passes FEM stress under visible + held-out overloads. <b>Reward</b> = lightweighting (mass efficiency).</div></div>
+      <div class="mcard"><div class="k">Overall</div><div class="d">Combined success across both tracks. Time = minutes per task.</div></div>
+    </div>
+    <div class="tablecard"><div class="scroll">
+      <table id="t-mech">
+        <thead><tr>
+          <th data-key="model" data-type="str">Model</th>
+          <th class="sortable" data-key="overall">Overall % <span class="ind">↑</span></th>
+          <th class="sortable" data-key="solved">Recon solved % <span class="ind"></span></th>
+          <th class="sortable" data-key="mass">Mass <span class="ind"></span></th>
+          <th class="sortable" data-key="visual">Visual <span class="ind"></span></th>
+          <th class="sortable" data-key="feasible">Design feasible % <span class="ind"></span></th>
+          <th class="sortable" data-key="reward">Reward <span class="ind"></span></th>
+          <th class="sortable" data-key="time">Time (min) <span class="ind"></span></th>
+          <th class="sortable" data-key="cost">Cost / task <span class="ind"></span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div></div>
+    <div class="legend"><span>† text-only model, Design track only</span><span>Cost not published for most entries (—)</span></div>
+  </section>
+
+  <!-- ================= CIRCUIT ================= -->
+  <section class="bench" id="circuit">
+    <div class="bench-head">
+      <h2>Circuit &amp; Electrical Engineering</h2><span class="tag-ko">회로설계</span>
+    </div>
+    <p class="src">Source: <a href="https://www.eebench.org/" target="_blank" rel="noopener">EEBench</a> by atopile — 13 physics-graded EE questions. <a href="https://www.eebench.org/methodology.html" target="_blank" rel="noopener">Methodology ↗</a></p>
+    <div class="metrics">
+      <div class="mcard"><div class="k">Score %</div><div class="d">Share of the 13 questions answered correctly, graded against circuit physics.</div></div>
+      <div class="mcard"><div class="k">Cost / task</div><div class="d">API list-price equivalent of one attempt (USD).</div></div>
+      <div class="mcard"><div class="k">Time / task</div><div class="d">Wall-clock minutes per attempt. Output tokens = total generated.</div></div>
+    </div>
+    <div class="tablecard"><div class="scroll">
+      <table id="t-ee">
+        <thead><tr>
+          <th data-key="model" data-type="str">Model</th>
+          <th class="sortable" data-key="score">Score % <span class="ind">↑</span></th>
+          <th class="sortable" data-key="cost">Cost / task <span class="ind"></span></th>
+          <th class="sortable" data-key="time">Time (min) <span class="ind"></span></th>
+          <th class="sortable" data-key="tokens">Output tokens <span class="ind"></span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div></div>
+    <div class="note">Value pick: <b>GPT-6.1 Sol</b> reaches 63.6% at $0.30/task — ~1/7 of the top model's cost.</div>
+  </section>
+
+  <!-- ================= PCB ================= -->
+  <section class="bench" id="pcb">
+    <div class="bench-head">
+      <h2>PCB Design &amp; Routing</h2><span class="tag-ko">아트웍·배선</span>
+    </div>
+    <p class="src">Source: <a href="https://pcbbench.org/" target="_blank" rel="noopener">PCBBench</a> — 120 tasks across 10 suites. <a href="https://pcbbench.org/methodology" target="_blank" rel="noopener">Methodology ↗</a></p>
+    <div class="metrics">
+      <div class="mcard"><div class="k">10 suites</div><div class="d">Reasoning (24) · Datasheet (12) · Selection (12) · Symbols/footprints (12) · Schematic (12) · Review (16) · ECO (8) · <b>Placement &amp; routing (12)</b> · End-to-end board (6) · Debug (6).</div></div>
+      <div class="mcard"><div class="k">Pass rate</div><div class="d">Tasks passing electrical checks (ERC = 회로 규칙, DRC = 기판 설계 규칙).</div></div>
+      <div class="mcard"><div class="k">Cost</div><div class="d">Per task and per <b>solved</b> task (USD, list-price equivalent).</div></div>
+    </div>
+    <div class="tablecard"><div class="scroll">
+      <table id="t-pcb">
+        <thead><tr>
+          <th data-key="model" data-type="str">Model</th>
+          <th class="sortable" data-key="rate">Pass rate % <span class="ind">↑</span></th>
+          <th class="sortable" data-key="passed">Tasks passed <span class="ind"></span></th>
+          <th class="sortable" data-key="cost">Cost / task <span class="ind"></span></th>
+          <th class="sortable" data-key="solved">Cost / solved <span class="ind"></span></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div></div>
+    <div class="legend"><span>† partial public run — not directly comparable to full 120-task passes</span><span>Season 1 rankings not published; pilot results.</span></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Curated for the <a href="https://github.com/pando-ai-labs/awesome-cad-agent">Awesome CAD Agents</a> list by <a href="https://pando.co.kr">PANDO.AI</a>.
+    Numbers are copied from each public leaderboard on 2026-12-14; always check the source for the latest.
+  </div>
+</footer>
+
+<script>
+const MECH = [
+  {model:"Gemini 4 Argon",    provider:"Google",    overall:75.0, solved:89.0, mass:0.918, visual:0.916, feasible:61.0, reward:1.082, time:60.9, cost:"—"},
+  {model:"GPT-6.1 Sol",       provider:"OpenAI",    overall:73.0, solved:76.0, mass:0.995, visual:0.961, feasible:70.0, reward:1.054, time:26.4, cost:"—"},
+  {model:"Claude Opus 5.5",   provider:"Anthropic", overall:63.0, solved:65.0, mass:0.980, visual:0.922, feasible:61.0, reward:0.994, time:44.1, cost:"—"},
+  {model:"GPT-6.1 Terra",     provider:"OpenAI",    overall:62.0, solved:62.0, mass:0.930, visual:0.886, feasible:62.0, reward:0.738, time:21.6, cost:"$0.38"},
+  {model:"Gemini 3.8 Flash",  provider:"Google",    overall:51.0, solved:47.0, mass:0.759, visual:0.755, feasible:55.0, reward:0.619, time:53.3, cost:"—"},
+  {model:"DeepSeek V4.1 Flash",provider:"DeepSeek", overall:34.0, solved:20.0, mass:0.211, visual:0.210, feasible:48.0, reward:0.509, time:67.8, cost:"—"},
+  {model:"Claude Sonnet 5.5", provider:"Anthropic", overall:26.5, solved:30.0, mass:0.673, visual:0.689, feasible:23.0, reward:0.322, time:38.1, cost:"—"},
+  {model:"Qwen3.8-27B",       provider:"Qwen",      overall:13.5, solved:6.0,  mass:0.181, visual:0.220, feasible:21.0, reward:0.247, time:84.1, cost:"—"},
+  {model:"GLM-5.3-Flash",     provider:"Z.ai",      overall:11.0, solved:11.0, mass:0.208, visual:0.263, feasible:11.0, reward:0.124, time:81.5, cost:"—"},
+  {model:"Claude Haiku 4.5",  provider:"Anthropic", overall:0.5,  solved:1.0,  mass:0.100, visual:0.139, feasible:0.0,  reward:0.000, time:22.7, cost:"—"},
+  {model:"DeepSeek V4-Pro †", provider:"DeepSeek", overall:null, solved:null, mass:null,  visual:null, feasible:21.0, reward:0.225, time:90.8, cost:"—", textOnly:true},
+];
+const EE = [
+  {model:"Gemini 4 Carbon",   provider:"Google",    score:83.9, cost:6.11, time:49.8, tokens:124587},
+  {model:"Gemini 4 Neon",     provider:"Google",    score:79.2, cost:2.02, time:11.3, tokens:64820},
+  {model:"Claude Fable 5.2",  provider:"Anthropic", score:77.3, cost:8.87, time:29.5, tokens:139765},
+  {model:"Claude Opus 5.5",   provider:"Anthropic", score:75.0, cost:2.37, time:13.4, tokens:65077},
+  {model:"GPT-6.2 Astra",     provider:"OpenAI",    score:74.6, cost:2.31, time:9.3,  tokens:21271},
+  {model:"GPT-6.3 Astra",     provider:"OpenAI",    score:73.4, cost:1.99, time:4.9,  tokens:13575},
+  {model:"Gemini 4 Hydrogen", provider:"Google",    score:69.8, cost:1.92, time:9.6,  tokens:71280},
+  {model:"GPT-6 Astra",       provider:"OpenAI",    score:69.3, cost:0.83, time:1.8,  tokens:5967},
+  {model:"Claude Opus 5.5 (high)", provider:"Anthropic", score:68.9, cost:0.65, time:4.1, tokens:20320},
+  {model:"Claude Sonnet 5.5", provider:"Anthropic", score:67.2, cost:0.83, time:7.6,  tokens:44780},
+  {model:"GPT-6.1 Sol",       provider:"OpenAI",    score:63.6, cost:0.30, time:5.3,  tokens:17181, value:true},
+];
+const PCB = [
+  {model:"Claude Opus 5.5",   provider:"Anthropic", rate:89.2, passed:"107 / 120", cost:1.93, solved:2.16},
+  {model:"GPT-6 Astra",       provider:"OpenAI",    rate:86.7, passed:"104 / 120", cost:null, solved:null},
+  {model:"GPT-6.1 Sol",       provider:"OpenAI",    rate:85.8, passed:"103 / 120", cost:null, solved:null},
+  {model:"Claude Sonnet 5.5", provider:"Anthropic", rate:81.7, passed:"98 / 120",  cost:1.68, solved:2.06},
+  {model:"GPT-6 Sol",         provider:"OpenAI",    rate:80.8, passed:"97 / 120",  cost:null, solved:null},
+  {model:"GPT-5.6 Sol",       provider:"OpenAI",    rate:79.2, passed:"95 / 120",  cost:null, solved:null},
+  {model:"GPT-6.1 Terra",     provider:"OpenAI",    rate:75.8, passed:"91 / 120",  cost:null, solved:null},
+  {model:"GPT-6 Luna",        provider:"OpenAI",    rate:72.5, passed:"87 / 120",  cost:null, solved:null},
+  {model:"Gemini 3.8 Flash · Antigravity High †", provider:"Google", rate:70.3, passed:"83 / 118", cost:0.95, solved:1.35, partial:true},
+  {model:"DeepSeek V4.1 Flash",provider:"DeepSeek", rate:65.0, passed:"78 / 120",  cost:0.07, solved:0.10},
+];
+
+const fmt = (v,d=1)=> v==null ? "—" : (typeof v==="number" ? (d===0 ? v.toLocaleString("en-US") : v.toFixed(d)) : v);
+
+function buildTable(tableId, rows, cfg){
+  const table = document.getElementById(tableId);
+  const tbody = table.querySelector("tbody");
+  let sortKey = cfg.initialSort, asc = false;
+
+  function rowHtml(r, idx){
+    const top = idx === 0;
+    const cells = cfg.cols.map(c=>{
+      if(c.key==="model"){
+        const plus = r.textOnly ? '<span class="pill">text-only</span>' : (r.partial ? '<span class="pill">partial</span>' : "");
+        return `<td><span class="model">${r.model}</span>${plus}<span class="sub2">${r.provider||""}</span></td>`;
+      }
+      const val = r[c.key];
+      let cls = c.bar ? "cellbar" : "";
+      if(c.green) cls += " green";
+      let bar = "";
+      if(c.bar && typeof val === "number" && c.max){
+        const pct = Math.max(0, Math.min(100, (val/c.max)*100))*0.92;
+        bar = `<span class="bar" style="width:${pct.toFixed(1)}%"></span>`;
+      }
+      const digits = c.digits==null?1:c.digits;
+      let shown;
+      if(c.money && typeof val === "number") shown = "$"+val.toFixed(2);
+      else shown = fmt(val,digits);
+      return `<td class="${cls}">${bar}<span class="num">${shown}</span></td>`;
+    }).join("");
+    return `<tr class="${top?'top':''}">${cells}</tr>`;
+  }
+
+  function draw(){
+    let data = rows.slice();
+    if(sortKey){
+      data.sort((a,b)=>{
+        const va=a[sortKey], vb=b[sortKey];
+        if(va==null && vb==null) return 0;
+        if(va==null) return 1;
+        if(vb==null) return -1;
+        if(typeof va==="number") return asc? va-vb : vb-va;
+        return asc? String(va).localeCompare(vb): String(vb).localeCompare(va);
+      });
+    }
+    tbody.innerHTML = data.map((r,i)=>rowHtml(r,i)).join("");
+    table.querySelectorAll("thead th .ind").forEach(el=>el.textContent="");
+    const th = table.querySelector(`thead th[data-key="${sortKey}"] .ind`);
+    if(th) th.textContent = asc ? "▲" : "▼";
+  }
+
+  table.querySelectorAll("thead th.sortable").forEach(th=>{
+    th.addEventListener("click",()=>{
+      const k = th.dataset.key;
+      if(sortKey===k){ asc=!asc; } else { sortKey=k; asc=false; }
+      draw();
+    });
+  });
+  draw();
+}
+
+buildTable("t-mech", MECH, {initialSort:"overall", cols:[
+  {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},
+  {key:"mass",digits:3},{key:"visual",digits:3},{key:"feasible",digits:1,green:true},
+  {key:"reward",digits:3},{key:"time",digits:1},{key:"cost",money:true}
+]});
+buildTable("t-ee", EE, {initialSort:"score", cols:[
+  {key:"model"},{key:"score",bar:true,max:100,digits:1},{key:"cost",money:true},{key:"time",digits:1},{key:"tokens",digits:0}
+]});
+buildTable("t-pcb", PCB, {initialSort:"rate", cols:[
+  {key:"model"},{key:"rate",bar:true,max:100,digits:1},{key:"passed"},{key:"cost",money:true},{key:"solved",money:true}
+]});
+</script>
+</body>
+</html>
