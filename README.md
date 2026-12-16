@@ -6,7 +6,7 @@
 
 <p align="center">
   AI agents, MCP servers, models, and tools that automate <b>hardware design</b> —<br>
-  mechanical CAD (<i>기구설계</i>), schematics (<i>회로도설계</i>), and PCB artwork/layout (<i>아트웍설계</i>).
+  mechanical CAD, schematics, and PCB artwork/layout.
 </p>
 
 <p align="center">
