@@ -95,6 +95,23 @@
   .pvenue{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px;text-align:right;white-space:nowrap}
   .tldr{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-weight:700;font-size:12px;padding:4px 9px;border-radius:8px;white-space:nowrap}
   .tldr:hover{background:rgba(31,86,148,.08);border-color:var(--accent)}
+  /* filter bar & repos */
+  .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:0 0 14px}
+  .fpills{display:flex;flex-wrap:wrap;gap:6px}
+  .fpill{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;transition:all .15s}
+  .fpill:hover,.fpill.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .fsearch{border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13px;padding:6px 12px;border-radius:8px;min-width:210px}
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+  .rcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;transition:border-color .15s,transform .15s}
+  .rcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .rhead{display:flex;align-items:center;gap:10px}
+  .rhead img{width:26px;height:26px;border-radius:6px;object-fit:contain;flex:0 0 auto;background:#fff;border:1px solid var(--line)}
+  .rhead a{font-weight:700;font-size:14px;color:var(--ink)}
+  .rhead a:hover{color:var(--accent)}
+  .rtag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(31,86,148,.10);color:var(--accent);margin-left:auto;white-space:nowrap}
+  .rdesc{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
+  .mapcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow);overflow:hidden}
+  .mapcard img{display:block;width:100%;height:auto;border-radius:8px}
   /* footer */
   footer.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px}
   footer.foot .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -152,13 +169,26 @@
 </div></header>
 
 <nav class="tabs"><div class="wrap">
+  <a href="#companies">CAD Agent Company</a>
   <a href="#pcb">PCB Artwork</a>
   <a href="#ee">Circuit &amp; Schematic</a>
   <a href="#mech">Mechanical CAD</a>
+  <a href="#repos">GitHub Repos</a>
   <a href="#papers">Paper TL;DRs</a>
 </div></nav>
 
 <main class="wrap">
+  <section class="bench" id="companies">
+    <div class="bh"><h2>CAD Agent Company — Product Lifecycle Map</h2></div>
+    <p class="src">23+ AI-native hardware, CAD, CAE, and manufacturing startups mapped across the 5-stage product development lifecycle. Bubble size ∝ total publicly announced funding.</p>
+    <div class="mapcard">
+      <a href="https://raw.githubusercontent.com/pando-ai-labs/awesome-cad-agent/main/assets/cad-agent-company-map.svg" target="_blank" rel="noopener">
+        <img src="https://raw.githubusercontent.com/pando-ai-labs/awesome-cad-agent/main/assets/cad-agent-company-map.svg" alt="CAD Agent Company — Hardware Product Development Lifecycle Market Map">
+      </a>
+    </div>
+    <p class="note">Click figure to open full-resolution SVG. See full investor &amp; round breakdown in the <a href="https://github.com/pando-ai-labs/awesome-cad-agent#-cad-agent-company--market-map--funding" target="_blank" rel="noopener">GitHub README</a>.</p>
+  </section>
+
   <div id="benchmarks"></div>
 
   <section class="bench" id="pcb">
@@ -230,6 +260,24 @@
       <a class="btn" href="https://github.com/pando-ai-labs/awesome-cad-agent" target="_blank" rel="noopener">Explore Market Map</a>
     </div>
   </div>
+
+  <section class="bench" id="repos">
+    <div class="bh"><h2>GitHub Repos — Agents, MCP Servers &amp; Open-Source Stack</h2></div>
+    <p class="src">Filter runnable MCP servers, open-source hardware agents, code-first EDA/CAD frameworks, and verification tools.</p>
+    <div class="fbar">
+      <div class="fpills" id="repo-filters">
+        <button class="fpill active" data-cat="all">All</button>
+        <button class="fpill" data-cat="ECAD MCP">ECAD / PCB MCP</button>
+        <button class="fpill" data-cat="MCAD MCP">MCAD MCP</button>
+        <button class="fpill" data-cat="Agent">AI Agents</button>
+        <button class="fpill" data-cat="ECAD">Open ECAD / PCB</button>
+        <button class="fpill" data-cat="MCAD">Open MCAD</button>
+        <button class="fpill" data-cat="Verify">Verification</button>
+      </div>
+      <input id="repo-search" class="fsearch" type="search" placeholder="Search repos (e.g. KiCad, FreeCAD)...">
+    </div>
+    <div class="rgrid" id="repo-grid"></div>
+  </section>
 
   <section class="bench" id="papers">
     <div class="bh"><h2>Papers — tap TL;DR to watch</h2></div>
@@ -351,12 +399,18 @@ function buildTable(id,rows,cfg){
 
 /* ---------- papers (focused on PCB, Schematic, and MCAD) ---------- */
 const PAPERS=[
+ ["PCB & Schematic","PCBRouteAgent: Multimodal LLM PCB Routing Engineer","https://arxiv.org/pdf/2611.08175","arXiv",2026],
+ ["PCB & Schematic","pcbGPT: Automatic PCB Schematic Synthesis from Text","https://arxiv.org/pdf/2606.01188","arXiv",2026],
+ ["PCB & Schematic","PCBSchemaGen: Reward-Guided PCB Schematic Code Synthesis","https://arxiv.org/pdf/2602.00510","arXiv",2026],
  ["PCB & Schematic","AnalogCoder: Analog Design via Code Generation","https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171","AAAI",2025],
  ["PCB & Schematic","Netlistify: Schematics → Netlists","https://doi.org/10.1109/mlcad65511.2025.11189145","MLCAD",2025],
  ["PCB & Schematic","SINA: Schematic Image → Netlist","https://arxiv.org/pdf/2601.22114","DATE",2026],
  ["PCB & Schematic","FanoutNet: Neuralized PCB Fanout Automation","https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802","AAAI",2023],
  ["PCB & Schematic","Security-Oriented PCB Routing with Deep RL","https://doi.org/10.1016/j.vlsi.2025.102602","Integration",2025],
  ["PCB & Schematic","PCB-QA: Datasheet QA for PCB Design","https://dl.acm.org/doi/pdf/10.1145/3811922","TODAES",2026],
+ ["Text / Multimodal→CAD","ToolCAD: Tool-Using LLMs for Text-to-CAD with RL","https://arxiv.org/pdf/2604.07960","arXiv",2026],
+ ["Text / Multimodal→CAD","CAD-GPT: Spatial Reasoning MLLM for CAD Sequences","https://arxiv.org/pdf/2412.19663","AAAI",2025],
+ ["Text / Multimodal→CAD","CAD-Assistant: Tool-Augmented VLLMs as CAD Solvers","https://arxiv.org/pdf/2412.13810","arXiv",2024],
  ["Text / Multimodal→CAD","Text2CAD: Sequential CAD from Text Prompts","https://proceedings.neurips.cc/paper_files/paper/2024/file/0e5b96f97c1813bb75f6c28532c2ecc7-Paper-Conference.pdf","NeurIPS",2024],
  ["Text / Multimodal→CAD","FlexCAD: Controllable CAD Generation with LLMs","https://arxiv.org/pdf/2411.05823","ICLR",2025],
  ["Text / Multimodal→CAD","CAD-Coder: Text-to-CAD with Chain-of-Thought","https://arxiv.org/pdf/2505.19713","NeurIPS",2025],
@@ -372,12 +426,18 @@ const PAPERS=[
 ];
 
 const SCENES=[
+ {n:[["Board img","bi",52,55,"in"],["Global Planner","gp",132,42,"proc"],["KiCad Router","kr",212,102,"proc"],["Recovery","rc",212,42,"data"],["Routed PCB","out",285,72,"out"]],e:[["bi","gp"],["gp","kr"],["kr","rc"],["rc","gp"],["kr","out"]],s:[["Planner reads board topology & corridors",["bi","gp"]],["Executor drives KiCad native router",["kr"]],["Bounded local recovery → clean PCB",["rc","out"]]],m:[],g:"method"},
+ {n:[["Spec text","sp",52,55,"in"],["LLM + DSL","llm",130,42,"proc"],["Part Library","lib",130,108,"data"],["Validator","val",212,75,"proc"],["KiCad Sch","out",282,75,"out"]],e:[["sp","llm"],["lib","llm"],["llm","val"],["val","llm"],["val","out"]],s:[["Search real components & datasheets",["sp","lib"]],["Synthesize Python schematic DSL",["llm"]],["Validate & emit editable KiCad schematic",["val","out"]]],m:[],g:"method"},
+ {n:[["Datasheets","ds",52,55,"in"],["Schema Graph","sg",128,42,"data"],["Frozen LLM","llm",128,108,"proc"],["Reward Verifier","rv",212,75,"proc"],["Verified Sch","out",284,75,"out"]],e:[["ds","sg"],["sg","llm"],["llm","rv"],["rv","llm"],["rv","out"]],s:[["Extract pin constraints from datasheets",["ds","sg"]],["LLM generates schematic code",["llm"]],["Deterministic reward loop verifies topology",["rv","out"]]],m:[],g:"method"},
  {n:[["Prompt","p",52,55,"in"],["LLM","llm",122,76,"proc"],["Python code","c",198,42,"data"],["Simulator","sim",198,110,"proc"],["Feedback","f",278,76,"data"]],e:[["p","llm"],["llm","c"],["c","sim"],["sim","f"],["f","llm"]],s:[["LLM writes analog code",["p","llm"]],["Simulate the circuit",["c","sim"]],["Feedback loop, no training",["f"]]],m:["openai"],g:"abstract"},
  {n:[["Schematic img","img",52,70,"in"],["Detector","d",122,70,"proc"],["Symbols","sym",194,42,"data"],["Wires","w",194,108,"data"],["Netlist","nl",280,76,"out"]],e:[["img","d"],["d","sym"],["d","w"],["sym","nl"],["w","nl"]],s:[["Detect components and wires",["img","d"]],["Read symbols and labels",["sym","w"]],["Emit a SPICE netlist",["nl"]]],m:[],g:"abstract"},
  {n:[["Schematic","img",52,70,"in"],["OCR","ocr",108,42,"proc"],["VLM GPT-4o","vlm",108,108,"proc"],["Text","t",188,42,"data"],["Netlist","nl",272,76,"out"]],e:[["img","ocr"],["img","vlm"],["ocr","t"],["t","vlm"],["vlm","nl"]],s:[["OCR extracts the text",["img","ocr","t"]],["VLM assigns refs and values",["vlm"]],["Generate a SPICE netlist",["nl"]]],m:["openai"],g:"method"},
  {n:[["Pins + nets","p",55,55,"in"],["Board state","s",128,76,"data"],["RL agent","a",205,55,"proc"],["Fanout","f",280,96,"out"]],e:[["p","s"],["s","a"],["a","f"]],s:[["Pins and nets to fan out",["p"]],["RL routes from board state",["s","a"]],["Fanout eases later routing",["f"]]],m:[],g:"abstract"},
  {n:[["Board","b",55,55,"in"],["Threats","t",128,42,"data"],["RL router","r",176,100,"proc"],["Traces","tr",252,74,"out"]],e:[["b","t"],["b","r"],["t","r"],["r","tr"]],s:[["Security constraints",["b","t"]],["RL routes the traces",["r"]],["Meet security and rules",["tr"]]],m:[],g:"summary"},
  {n:[["Datasheets","d",55,55,"in"],["Retriever","r",128,76,"proc"],["LLM","l",202,55,"proc"],["Answer","a",278,84,"out"]],e:[["d","r"],["r","l"],["l","a"]],s:[["Datasheets are ingested",["d","r"]],["RAG retrieves evidence",["r","l"]],["Cited answer",["a"]]],m:[],g:"abstract"},
+ {n:[["Prompt","pr",52,55,"in"],["CAD Gym","gym",128,108,"data"],["Tool LLM","llm",128,42,"proc"],["RL Reward","rl",212,75,"proc"],["3D Solid","out",282,75,"out"]],e:[["pr","llm"],["llm","gym"],["gym","rl"],["rl","llm"],["gym","out"]],s:[["Interactive CAD modeling gym",["pr","gym"]],["Curriculum RL trains CAD-CoT",["llm","rl"]],["Tool-calling emits valid 3D solid",["out"]]],m:[],g:"method"},
+ {n:[["Text / Img","ti",52,55,"in"],["3D Spatial Map","sm",132,75,"proc"],["MLLM","ml",212,42,"proc"],["CAD Seq","out",280,75,"out"]],e:[["ti","sm"],["sm","ml"],["ml","out"]],s:[["Encode 3D coords into 1D tokens",["ti","sm"]],["Spatial-aware MLLM predicts sequence",["ml"]],["Reconstruct parametric CAD model",["out"]]],m:[],g:"method"},
+ {n:[["Sketch / Scan","sk",52,55,"in"],["VLLM Agent","vl",132,42,"proc"],["FreeCAD API","fc",132,108,"data"],["Render Check","rc",216,75,"proc"],["Editable CAD","out",284,75,"out"]],e:[["sk","vl"],["vl","fc"],["fc","rc"],["rc","vl"],["rc","out"]],s:[["VLLM plans FreeCAD Python calls",["sk","vl"]],["Execute & render geometry",["fc","rc"]],["Visual feedback refines CAD model",["out"]]],m:[],g:"method"},
  {n:[["Text prompt","t",55,42,"in"],["Annotated CAD","a",55,110,"data"],["Transformer","tr",150,76,"proc"],["Command seq","cs",245,76,"out"]],e:[["t","a"],["t","tr"],["a","tr"],["tr","cs"]],s:[["Annotate CAD models with text",["t","a"]],["Transformer maps text→commands",["tr"]],["Beginner-to-expert prompts",["cs"]]],m:[],g:"method"},
  {n:[["CAD + mask","cm",65,70,"in"],["Tokenizer","tk",140,40,"proc"],["Fine-tuned LLM","llm",140,105,"proc"],["New CAD","nc",240,70,"out"]],e:[["cm","tk"],["tk","llm"],["llm","nc"]],s:[["Mask the part to change",["cm"]],["LLM rewrites its tokens",["tk","llm"]],["Only masked part changes",["nc"]]],m:[],g:"method"},
  {n:[["Text","t",52,42,"in"],["Chain-of-thought","cot",120,82,"proc"],["CadQuery code","code",205,42,"data"],["Render+reward","r",272,98,"out"]],e:[["t","cot"],["cot","code"],["code","r"]],s:[["Reason step by step",["t","cot"]],["Emit runnable CadQuery",["code"]],["Execute and score geometry",["r"]]],m:[],g:"method"},
@@ -479,6 +539,51 @@ document.getElementById("mx").addEventListener("click",closeModal);
 document.getElementById("modal").addEventListener("click",function(e){ if(e.target.id==="modal") closeModal(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
 
+/* ---------- GitHub Repos directory ---------- */
+const REPOS=[
+ ["Seeed-Studio/kicad-mcp-server","ECAD MCP","Seeed-Studio","https://github.com/Seeed-Studio/kicad-mcp-server","MCP server for KiCad 9+ to analyze schematics, inspect PCBs, trace nets, and validate designs."],
+ ["mixelpixx/KiCAD-MCP-Server","ECAD MCP","mixelpixx","https://github.com/mixelpixx/KiCAD-MCP-Server","Model Context Protocol server enabling LLMs to drive KiCad schematic capture, layout, and routing."],
+ ["contextform/freecad-mcp","MCAD MCP","contextform","https://github.com/contextform/freecad-mcp","Open-source FreeCAD MCP server with automated installer and AI copilot workbench integration."],
+ ["neka-nat/freecad-mcp","MCAD MCP","neka-nat","https://github.com/neka-nat/freecad-mcp","Lightweight FreeCAD bridge and MCP server for parametric 3D modeling from Claude/Cursor."],
+ ["shinobi81/fusion360-mcp-server","MCAD MCP","shinobi81","https://github.com/shinobi81/fusion360-mcp-server","Autodesk Fusion MCP server exposing ~100 tools across sketching, features, bodies, and CAM."],
+ ["hedless/onshape-mcp","MCAD MCP","hedless","https://github.com/hedless/onshape-mcp","Onshape cloud CAD MCP server supporting parametric sketches, FeatureScript, and STEP export."],
+ ["sergiudanstan/openscad-mcp","MCAD MCP","sergiudanstan","https://github.com/sergiudanstan/openscad-mcp","OpenSCAD MCP server for generating, previewing, and exporting code-based 3D solids."],
+ ["tanishqbhattad/rhino-mcp","MCAD MCP","tanishqbhattad","https://github.com/tanishqbhattad/rhino-mcp","Rhino 8 MCP server with 100+ modeling tools and geometry intent validation."],
+ ["soheil-mp/solidworks-mcp","MCAD MCP","soheil-mp","https://github.com/soheil-mp/solidworks-mcp","C# (.NET) MCP server controlling live SolidWorks instances via COM API."],
+ ["Adam-CAD/CADAM","Agent","Adam-CAD","https://github.com/Adam-CAD/CADAM","Open-source text-to-CAD web application by Adam for generating parametric 3D models."],
+ ["amagine-ai/Amagine3D","Agent","amagine-ai","https://github.com/amagine-ai/Amagine3D","Translates hardware requirements into editable 3D CAD designs."],
+ ["ghbalf/freecad-ai","Agent","ghbalf","https://github.com/ghbalf/freecad-ai","AI assistant workbench embedded directly inside FreeCAD."],
+ ["Pan-Chera/Multi-Agent-CAD","Agent","Pan-Chera","https://github.com/Pan-Chera/Multi-Agent-CAD","Decoupled multi-agent framework for iterative text-to-CAD generation."],
+ ["mlightcad/awesome-cad-agent","Agent","mlightcad","https://github.com/mlightcad/awesome-cad-agent","Sister curated list focused on open-source CAD MCP servers and agent skills."],
+ ["atopile/atopile","ECAD","atopile","https://github.com/atopile/atopile","Design circuit boards with code (.ato) — version control, validation, and package reuse."],
+ ["tscircuit/tscircuit","ECAD","tscircuit","https://github.com/tscircuit/tscircuit","Build schematics and PCBs using TypeScript and React components."],
+ ["KiCad/kicad-source-mirror","ECAD","KiCad","https://www.kicad.org/","The open-source EDA standard; plain-text S-expression files + headless kicad-cli."],
+ ["devbisme/skidl","ECAD","devbisme","https://github.com/devbisme/skidl","Python module to describe electronic circuits programmatically and export netlists."],
+ ["freerouting/freerouting","ECAD","freerouting","https://github.com/freerouting/freerouting","Open-source automatic PCB router supporting Specctra DSN/SES workflows."],
+ ["INTI-CMNB/KiBot","ECAD","INTI-CMNB","https://github.com/INTI-CMNB/KiBot","Headless CI automation for KiCad: Gerbers, drills, BOMs, 3D renders, ERC/DRC reports."],
+ ["openscopeproject/InteractiveHtmlBom","ECAD","openscopeproject","https://github.com/openscopeproject/InteractiveHtmlBom","Generates interactive visual assembly & BOM pages for KiCad, EasyEDA, Eagle, Allegro."],
+ ["FreeCAD/FreeCAD","MCAD","FreeCAD","https://github.com/FreeCAD/FreeCAD","Open-source parametric 3D modeler with full Python API and headless execution mode."],
+ ["CadQuery/cadquery","MCAD","CadQuery","https://github.com/CadQuery/cadquery","Python parametric CAD scripting framework widely used as an LLM code-generation target."],
+ ["gumyr/build123d","MCAD","gumyr","https://github.com/gumyr/build123d","Pythonic, context-managed B-Rep CAD library built on OpenCASCADE."],
+ ["openscad/openscad","MCAD","openscad","https://github.com/openscad/openscad","Declarative CSG solid modeler for programmers and text-to-CAD pipelines."],
+ ["KittyCAD/modeling-app","MCAD","KittyCAD","https://github.com/KittyCAD/modeling-app","Open-source code-first CAD app powered by the KittyCAD Language (KCL)."],
+ ["PySpice-org/PySpice","Verify","PySpice-org","https://github.com/PySpice-org/PySpice","Python interface to ngspice/Xyce for programmatic circuit simulation inside agent loops."]
+];
+
+function renderRepos(){
+  const grid=document.getElementById("repo-grid");
+  const q=(document.getElementById("repo-search").value||"").trim().toLowerCase();
+  const activeBtn=document.querySelector("#repo-filters .fpill.active");
+  const cat=activeBtn?activeBtn.dataset.cat:"all";
+  const list=REPOS.filter(r=>(cat==="all"||r[1]===cat)&&(!q||r[0].toLowerCase().includes(q)||r[4].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)));
+  grid.innerHTML=list.map(r=>`<div class="rcard"><div class="rhead"><img src="https://github.com/${r[2]}.png?size=64" alt="${r[2]}" loading="lazy"><a href="${r[3]}" target="_blank" rel="noopener">${r[0]}</a><span class="rtag">${r[1]}</span></div><p class="rdesc">${r[4]}</p></div>`).join("") || '<p class="note">No repositories match your filter.</p>';
+}
+document.querySelectorAll("#repo-filters .fpill").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#repo-filters .fpill").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); renderRepos();
+}));
+document.getElementById("repo-search").addEventListener("input",renderRepos);
+
 buildTable("t-pcb",PCB,{initial:"rate",cols:[
  {key:"model"},{key:"rate",bar:true,max:100,digits:1},{key:"passed"},{key:"cost",money:true},{key:"solved",money:true}
 ]});
@@ -489,6 +594,7 @@ buildTable("t-mech",MECH,{initial:"overall",cols:[
  {key:"model"},{key:"overall",bar:true,max:100,digits:1},{key:"solved",digits:1},{key:"mass",digits:3},
  {key:"visual",digits:3},{key:"feasible",digits:1},{key:"reward",digits:3},{key:"time",digits:1},{key:"cost",money:true}
 ]});
+renderRepos();
 renderPapers();
 </script>
 </body>
