@@ -313,17 +313,54 @@ Agents without physics or rule feedback hallucinate unmanufacturable boards and 
 ### PCB & Schematic Agents (2023–2026)
 - [PCBRouteAgent: How Close Are LLM Agents to Becoming PCB Routing Engineers?](https://arxiv.org/pdf/2611.08175) — **arXiv, 2026** · Multimodal global routing planner + KiCad detailed routing executor with feedback recovery.
 - [pcbGPT: Automatic PCB Schematic Synthesis from Natural Language Requirements](https://arxiv.org/pdf/2606.01188) — **arXiv, 2026** · Grounded Python DSL + component library search synthesizing editable KiCad schematics.
-- [PCBSchemaGen: Reward-Guided LLM Code Synthesis for PCB Schematic Design](https://arxiv.org/pdf/2602.00510) — **arXiv, 2026** · Training-free schematic synthesis with datasheet-induced schemas and deterministic structural verification.
+- [SchGen: PCB Schematic Generation with Semantic-Grounded Code Representations](https://arxiv.org/abs/2605.30345) — **arXiv, 2026** · LLM generates editable PCB schematics via relative placement and pin-name wiring code.
+- [TopoScope: A Graph-Scoped LLM Agent for Printed Circuit Board Schematic Design](https://openreview.net/forum?id=et1Tk9D1jg) — **NeurIPS, 2026** · Training-free agent with graph-scoped context and datasheet-pattern rule feedback.
+- [PCBSchemaGen: Reward-Guided LLM Code Synthesis for PCB Schematic Design](https://arxiv.org/pdf/2602.00510) — **NeurIPS, 2026** · Training-free schematic synthesis with datasheet-induced schemas and deterministic structural verification.
+- [PCBgen: Self-Evolving LLM Agent for Specification-to-Schematic PCB Design](https://doi.org/10.1145/3770743.3803934) — **DAC, 2026** · PCB knowledge graph + SPICE-in-the-loop + TF-GRPO closed loop for spec-to-schematic design.
+- [CircuitLM: A Multi-Agent LLM-Aided Design Framework for Generating Circuit Schematics](https://ieeexplore.ieee.org/document/11768139) — **ICLAD, 2026** · Five-stage agent pipeline emits CircuitJSON schematics checked by ERC and LLM judge.
+- [Weave: Verified Netlist-to-Schematic Conversion via Layered Graph Layout](https://arxiv.org/abs/2607.03835) — **arXiv, 2026** · Deterministic SPICE netlist → LTspice schematic with round-trip connectivity verification.
+- [AMSchem: Automated Schematic Visualization of AMS Circuits via Verifiable Agentic Generation](https://arxiv.org/abs/2611.12333) — **arXiv, 2026** · Training-free, verifier-guided agent renders readable schematics from AMS netlists.
 - [PCB-QA: Task-Specific QA for Chip Datasheet Queries in PCB Design](https://dl.acm.org/doi/pdf/10.1145/3811922) — **TODAES, 2026** · Domain-tuned QA framework for pinout, electrical spec, and datasheet reasoning.
 - [SINA: Circuit Schematic Image-to-Netlist Generator Using AI](https://arxiv.org/pdf/2601.22114) — **DATE, 2026** · End-to-end OCR + VLM pipeline converting schematic drawings into SPICE netlists.
-- [AnalogCoder: Analog Circuit Design via Training-Free Code Generation](https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171) — **AAAI, 2025** · Training-free LLM pipeline generating SPICE-verified analog circuits with feedback loops.
+- [EEschematic: Multimodal-LLM Based AI Agent for Schematic Generation of Analog Circuit](https://arxiv.org/abs/2510.17002) — **arXiv, 2025** · MLLM agent fuses text, vision, and symbols to turn SPICE netlists into schematics.
+- [Evaluating LLM-based Workflows for Switched-Mode Power Supply Design](https://arxiv.org/abs/2507.10639) — **arXiv, 2025** · Reasoning + RAG + SPICE toolkit lifts solve rate on 269 SMPS tasks from 15% to 91%.
+- [Graph Neural Networks for Automatic Addition of Optimizing Components in PCB Schematics](https://arxiv.org/abs/2506.10577) — **arXiv, 2025** · GNN adds pull-ups and decoupling capacitors to improve draft schematics.
+- [GenEDA: Generative Netlist Functional Reasoning via Cross-Modal Circuit Encoder-Decoder Alignment](https://arxiv.org/abs/2504.09485) — **arXiv, 2025** · Aligns circuit encoder and decoder in a shared latent space for netlist reasoning.
+- [PCBAgent: An Agent-based Framework for High-Density Printed Circuit Board Placement](https://doi.org/10.1145/3658617.3697736) — **ASP-DAC, 2025** · RL layout agent + interactive refinement meets industrial placement constraints.
+- [Cypress: VLSI-Inspired PCB Placement with GPU Acceleration](https://doi.org/10.1145/3698364.3705346) — **ISPD, 2025** · VLSI-style analytical placement for PCBs with 10,000+ components.
+- [Applying Existing Large Language Models for Print Circuit Board Routing](https://doi.org/10.3390/engproc2025086002) — **Eng. Proc., 2025** · Benchmarks off-the-shelf LLMs on PCB routing tasks.
+- [Leveraging Large Language Models for Intelligent Power Electronics PCB Routing Optimization](https://doi.org/10.1109/ecce-europe62795.2025.11238369) — **ECCE Europe, 2025** · LLM sets routing priorities and constraints for an A* router.
+- [SRL: A Segmented Reinforcement Learning Framework for Long Sequence Layout Decisions](https://doi.org/10.1007/s40747-025-02193-0) — **Complex Intell. Syst., 2025** · Segmented RL handles long-sequence PCB schematic layout decisions.
+- [Intelligent Ordered Escape Routing via Deep Reinforcement Learning and Hybrid Heuristics](https://doi.org/10.1109/cei66465.2025.11398471) — **CEI, 2025** · PPO + hybrid heuristics route ordered escapes from dense pin arrays.
 - [Netlistify: Transforming Circuit Schematics into Netlists with Deep Learning](https://doi.org/10.1109/mlcad65511.2025.11189145) — **MLCAD, 2025** · Extracts structured electrical netlists directly from schematic images.
 - [Security-Oriented PCB Routing with Deep Reinforcement Learning](https://doi.org/10.1016/j.vlsi.2025.102602) — **Integration, 2025** · RL-based PCB trace routing optimizing signal/security constraints.
+- [Schemato — An LLM for Netlist-to-Schematic Conversion](https://arxiv.org/abs/2411.13899) — **arXiv, 2024** · Fine-tuned LLM converts SPICE netlists into editable LTspice `.asc` schematics.
+- [Masala-CHAI: A Large-Scale SPICE Netlist Dataset for Analog Circuits by Harnessing AI](https://arxiv.org/abs/2411.14299) — **arXiv, 2024** · LLM workflow labels analog circuits, tunes prompts, and generates SPICE netlists at scale.
+- [SER-NET: A Neuralized PCB Simultaneous Escape Routing Method Using Deep RL](https://doi.org/10.1109/icicm63644.2024.10814469) — **ICICM, 2024** · GCN + deep RL escapes pins between two ICs under net-order constraints.
+- [Reinforcement Learning Based PCB Routing Using Dueling Double Deep Q Network](https://doi.org/10.1109/icicm63644.2024.10814351) — **ICICM, 2024** · Multi-agent D3QN optimizes PCB auto-routing from local observations.
+- [Learning Circuit Placement Techniques Through Reinforcement Learning with Adaptive Rewards](https://doi.org/10.23919/date58400.2024.10546526) — **DATE, 2024** · End-to-end RL learns PCB placement techniques with adaptive rewards.
+- [From Words to Wires: Generating Functioning Electronic Devices from Natural Language Descriptions](https://arxiv.org/abs/2305.14874) — **arXiv, 2023** · Pins100 and Micro25 benchmarks for generating working microcontroller circuits from text.
 - [FanoutNet: Neuralized PCB Fanout Automation Using Deep RL](https://ojs.aaai.org/index.php/AAAI/article/download/26030/25802) — **AAAI, 2023** · Automates BGA/dense-pin PCB fanout routing with deep reinforcement learning.
+
+### Analog Circuit & Topology Generation
+- [AnalogCoder: Analog Circuit Design via Training-Free Code Generation](https://ojs.aaai.org/index.php/AAAI/article/download/32016/34171) — **AAAI, 2025** · Training-free LLM pipeline generating SPICE-verified analog circuits with feedback loops.
+- [LaMAGIC2: Advanced Circuit Formulations for Language Model-Based Analog Topology Generation](https://proceedings.mlr.press/v267/chang25b.html) — **ICML, 2025** · SFCI representation shrinks token length to O(|V|) and lifts tight-tolerance success by 34%.
+- [AUTOCIRCUIT-RL: Reinforcement Learning-Driven LLM for Automated Circuit Topology Generation](https://proceedings.mlr.press/v267/vijayaraghavan25a.html) — **ICML, 2025** · Instruction tuning + RL refinement yields 12% more valid topologies.
+- [AnalogGenie: A Generative Engine for Automatic Discovery of Analog Circuit Topologies](https://proceedings.iclr.cc/paper_files/paper/2025/hash/f0552f14388d95b19740dee809f5cad1-Abstract-Conference.html) — **ICLR, 2025** · Universal sequence-graph representation and dataset for analog topology discovery.
+- [AnalogGenie-Lite: Enhancing Scalability and Precision in Circuit Topology Discovery through Lightweight Graph Modeling](https://proceedings.mlr.press/v267/gao25a.html) — **ICML, 2025** · Lightweight graph model scales topology discovery 5–71× with higher validity.
+- [MAGICAL: Toward Fully Automated Analog IC Layout Leveraging Human and Machine Intelligence](https://doi.org/10.1109/ICCAD45719.2019.8942060) — **ICCAD, 2019** · Netlist-to-GDSII flow with symmetry extraction, placement, and routing (open-source journal version: **IEEE D&T, 2021**).
+
+### HDL & LLM-for-EDA Surveys
+- [QiMeng-CodeV-R1: Reasoning-Enhanced Verilog Generation](https://proceedings.neurips.cc/paper_files/paper/2025/hash/e2f7407b62f152b7fe533fbc077fddb7-Abstract-Conference.html) — **NeurIPS, 2025** · RLVR with rule-based testbench equivalence checking hits 68.6% on VerilogEval v2.
+- [LLM4EDA: Emerging Progress in Large Language Models for Electronic Design Automation](https://arxiv.org/abs/2401.12224) — **arXiv, 2024** · Survey across assistant chatbots, HDL/script generation, verification, logic synthesis, and physical design.
+- [A Survey of Research in Large Language Models for Electronic Design Automation](https://arxiv.org/abs/2501.09655) — **TODAES, 2025** · Venue-based meta-survey of 2022–2024 LLM-for-EDA papers.
 
 ### Text, Multimodal & Agentic CAD (MCAD)
 - [ToolCAD: Exploring Tool-Using LLMs in Text-to-CAD Generation with RL](https://arxiv.org/pdf/2604.07960) — **arXiv, 2026** · Interactive CAD modeling gym + curriculum RL for tool-augmented CAD Chain-of-Thought.
+- [FutureCAD: High-Fidelity CAD Generation via LLM Program Generation and Text-Based B-Rep Grounding](https://arxiv.org/abs/2603.11831) — **ICML, 2026** · LLM writes CadQuery scripts; B-Rep grounding transformer resolves fillet/chamfer selections.
 - [CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward](https://arxiv.org/pdf/2505.19713) — **NeurIPS, 2025** · Combines CoT reasoning and geometric execution rewards to generate valid CadQuery code.
+- [CADMorph: Geometry-Driven Parametric CAD Editing via a Plan-Generate-Verify Loop](https://proceedings.neurips.cc/paper_files/paper/2025/file/909d6b6a7c6ac13ea51de4c4cace35db-Paper-Conference.pdf) — **NeurIPS, 2025** · Uses shape latent diffusion and masked-parameter prediction for geometry-driven edits.
+- [GeoCAD: Local Geometry-Controllable CAD Generation with Large Language Models](https://proceedings.neurips.cc/paper_files/paper/2025/file/bdd4cb9ca5cf3bed4fa66e0677a0ab6a-Paper-Conference.pdf) — **NeurIPS, 2025** · Masks a local part and predicts it from geometric instructions for controllable edits.
 - [CAD-GPT: Synthesising CAD Construction Sequences with Spatial Reasoning MLLMs](https://arxiv.org/pdf/2412.19663) — **AAAI, 2025** · Spatial localization mechanism mapping 3D CAD parameters into 1D linguistic sequences.
 - [CAD-Recode: Reverse Engineering CAD Code from Point Clouds](https://arxiv.org/pdf/2412.14042) — **ICCV, 2025** · Translates 3D point clouds directly into editable CadQuery Python programs.
 - [FlexCAD: Controllable CAD Generation with Fine-tuned LLMs](https://arxiv.org/pdf/2411.05823) — **ICLR, 2025** · Hierarchy-aware LLM fine-tuning for partial and full CAD model generation.
@@ -343,10 +380,16 @@ Agents without physics or rule feedback hallucinate unmanufacturable boards and 
 ### Datasets & Evaluation Suites
 - [ABC Dataset](https://deep-geometry.github.io/abc-dataset/) — **CVPR, 2019** · 1M+ real-world B-Rep CAD models with analytic surfaces.
 - [CADAgentBench](https://cadagentbench.github.io/) · [PDF](https://arxiv.org/pdf/2612.06015) — **2026** · 200-task mechanical reconstruction & FEM-verified design benchmark.
+- [CADET / RouteDemos](https://arxiv.org/abs/2611.16913) — **arXiv, 2026** · 100,000 synthetic PCB routing boards with engine-executable demonstrations (zero DRV); behavior cloning + RL baseline.
 - [DeepCAD Dataset](https://github.com/ChrisWu1997/DeepCAD) — **ICCV, 2021** · 178K parametric sketch-and-extrude CAD sequences.
 - [EEBench](https://www.eebench.org/) — **atopile** · Physics-graded electrical engineering benchmark for LLMs.
+- [ENGDESIGN](https://proceedings.neurips.cc/paper_files/paper/2025/file/664f777548205fb6e0cbb0965e8d2e16-Paper-Datasets_and_Benchmarks_Track.pdf) — **NeurIPS, 2025** · Simulation-verified engineering design benchmark across nine domains.
 - [Fusion 360 Gallery](https://github.com/AutodeskAILab/Fusion360GalleryDataset) — **TOG, 2021** · Parametric modeling sequences, assemblies, and segmentation benchmarks.
-- [PCBBench](https://pcbbench.org/) — **ProtoFlow** · 120-task, 10-suite end-to-end PCB engineering & ERC/DRC benchmark.
+- [HWE-Bench](https://arxiv.org/abs/2603.18102) — **arXiv, 2026** · 300 board-level schematic design tasks, 2,914 real IC datasheets; static ERC + SPICE transient verification.
+- [PCB-Bench](https://openreview.net/forum?id=051f3997af1dd65da8e14397b6a72f8e) — **ICLR, 2026** · ~3,700 text Q&A, ~500 image-text problems, and 170+ complete PCB projects for LLM evaluation.
+- [PCBBench](https://pcbbench.org/) — **ProtoFlow** · 120-task, 10-suite end-to-end PCB engineering & ERC/DRC benchmark. *(Distinct from PCB-Bench above and PCBSchemaGen's internal PCBBench.)*
+- [PCBInnoBench](https://neurips.cc/virtual/2026/loc/sydney/poster/139034) — **NeurIPS, 2026** · 372 expert-built KiCad design-and-upgrade tasks with hidden validators; best agent 22.0% / 7.3% Pass@1.
+- [PCBWorld](https://arxiv.org/abs/2607.05915) — **KDD Workshop, 2026** · KiCad-based Gym environment with 58 native APIs, 679 real boards, synthetic generators, and 8 engine-checked metrics.
 
 ---
 
