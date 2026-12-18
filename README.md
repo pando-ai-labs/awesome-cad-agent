@@ -193,6 +193,7 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 - <img src="https://github.com/sergiudanstan.png?size=40" width="22" valign="middle">&nbsp; [openscad-mcp](https://github.com/sergiudanstan/openscad-mcp) - OpenSCAD MCP server for generating, previewing, and exporting code-based 3D solids.
 - <img src="https://github.com/tanishqbhattad.png?size=40" width="22" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
 - <img src="https://github.com/soheil-mp.png?size=40" width="22" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
+- <img src="https://github.com/mst-sg.png?size=40" width="22" valign="middle">&nbsp; [mst-sg/mst-cad-mcp](https://github.com/mst-sg/mst-cad-mcp) - MIT-licensed TypeScript MCP server (13 tools) for offline DXF/STEP inspection, offline STEP folder duplicate audit, SEMI F78 IGS 3D catalog, and MST-BRepA v5 STEP-to-SolidWorks feature tree, CNC DFM & 0.07 ms PDM 3D dedup.
 
 ### Open-Source Agents & Generative CAD
 - <img src="https://github.com/amagine-ai.png?size=40" width="22" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
