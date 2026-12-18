@@ -40,13 +40,24 @@ Most "awesome CAD" lists are either static paper dumps or mechanical-only toy de
 
 ```mermaid
 flowchart LR
-    A["Spec & Requirements"] --> B["Schematic Design (ECAD)<br/>Part Selection · Netlist · BOM"]
+    A["Spec & Requirements<br/>Features · Power · Cost"] --> B["Schematic Design (ECAD)<br/>Part Selection · Netlist · BOM"]
+    A --> D["Mechanical Design (MCAD)<br/>Enclosure · Mounting · Thermal"]
+    A --> F["Firmware<br/>Pinmux · Drivers · Bootloader"]
+    A --> S["Software<br/>UI · Control Logic · Connectivity"]
+
     B --> C["PCB Artwork & Layout<br/>Placement · Routing · Stackup"]
-    C <--> D["Mechanical CAD (MCAD)<br/>Enclosure · Mounting · Thermal"]
+    C <--> D
+    B <-->|"Pins · Connectors · Power Budget"| F
+    C <--> F
+    F <-->|"Protocol · Data Model"| S
+
     B --> E["Automated Verification<br/>ERC · SPICE · SI/PI"]
-    C --> F["Automated Verification<br/>DRC · DFM · EMI"]
-    D --> G["Automated Verification<br/>FEM · Interference · Mass"]
-    E & F & G --> H["Manufacturing Outputs<br/>Gerber · Pick&Place · STEP · BOM"]
+    C --> V1["Automated Verification<br/>DRC · DFM · EMI"]
+    D --> V2["Automated Verification<br/>FEM · Interference · Mass"]
+    F --> V3["Automated Verification<br/>Static Analysis · HIL Tests"]
+    S --> V4["Automated Verification<br/>Unit · Integration Tests · CI"]
+
+    E & V1 & V2 & V3 & V4 --> H["Manufacturing & Release Outputs<br/>Gerber · Pick&Place · STEP · BOM · FW Image · SW Build"]
 ```
 
 - **Focused strictly on physical product design**: **Schematic (ECAD) → PCB Artwork → Mechanical CAD (MCAD)**.
