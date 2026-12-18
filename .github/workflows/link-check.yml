@@ -27,7 +27,9 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Remove pandoai.net from --exclude once https://www.pandoai.net/ is live
-          args: --verbose --no-progress --accept 200,204,403,429 --exclude 'https://www.google.com/s2/favicons' --exclude 'https://www.pandoai.net' './README.md' './CONTRIBUTING.md' './docs/*.html'
+          # 202: IEEE Xplore and doi.org IEEE DOIs answer bot checks with 202 Accepted
+          # analog.com and solidworks.com are valid live sites but fail lychee's HTTP/2 client with a protocol error; verified manually over HTTP/1.1
+          args: --verbose --no-progress --max-retries 2 --accept 200,202,204,403,429 --exclude 'https://www.google.com/s2/favicons' --exclude 'https://www.pandoai.net' --exclude 'https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html' --exclude 'https://www.solidworks.com/' './README.md' './CONTRIBUTING.md' './docs/*.html'
           fail: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
