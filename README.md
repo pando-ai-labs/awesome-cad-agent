@@ -209,6 +209,7 @@ Hardware agents must pass **three distinct physical tests**: design a valid circ
 - <img src="https://github.com/ratchet-design.png?size=40" width="22" valign="middle">&nbsp; [ratchet](https://github.com/ratchet-design/ratchet) - Free, open-source local MCP server that runs a CalculiX FEA check on a single STEP part and returns safety factor, stress pictures and a report.
 - <img src="https://github.com/tanishqbhattad.png?size=40" width="22" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
 - <img src="https://github.com/soheil-mp.png?size=40" width="22" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
+- [SolidCraft CAD guide](https://solidcraftcad.com/solidcraft-mcp) - Guide to SolidCraft, an open-source (MIT OR Apache-2.0) parametric CAD app written in Rust with a built-in MCP server for AI agents; covers MCP setup and STEP/STL export.
 
 ### Open-Source Agents & Generative CAD
 - <img src="https://github.com/amagine-ai.png?size=40" width="22" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
