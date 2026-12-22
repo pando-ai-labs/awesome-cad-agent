@@ -164,7 +164,7 @@
   <span class="kicker">Awesome CAD Agents · Curated by PANDO.AI</span>
   <h1>Hardware AI Leaderboards &amp; Paper TL;DRs</h1>
   <p class="sub">How good are AI agents at real hardware design? Compare frontier models across <b>PCB artwork</b>, <b>circuits</b>, and <b>mechanical CAD</b> — then tap any paper's <b>TL;DR</b> to watch its method.</p>
-  <div class="meta"><span>Snapshot <b>2026-12-14</b></span><span>Sources: PCBBench · EEBench · CADAgentBench</span><span><a href="https://github.com/pando-ai-labs/awesome-cad-agent">Full Market Map &amp; MCP List →</a></span></div>
+  <div class="meta"><span>Snapshot <b>2026-12-14</b> · GPT-Ada <b>2026-12-21</b></span><span>Sources: PCBBench · EEBench · CADAgentBench · OpenAI Voyager · GDPx</span><span><a href="https://github.com/pando-ai-labs/awesome-cad-agent">Full Market Map &amp; MCP List →</a></span></div>
 </div></header>
 
 <nav class="tabs"><div class="wrap">
@@ -172,6 +172,7 @@
   <a href="#pcb">PCB Artwork</a>
   <a href="#ee">Circuit &amp; Schematic</a>
   <a href="#mech">Mechanical CAD</a>
+  <a href="#ada">GPT-Ada vs Astra</a>
   <a href="#repos">GitHub Repos</a>
   <a href="#papers">Paper TL;DRs</a>
 </div></nav>
@@ -259,6 +260,36 @@
       <a class="btn" href="https://github.com/pando-ai-labs/awesome-cad-agent" target="_blank" rel="noopener">Explore Market Map</a>
     </div>
   </div>
+
+  <section class="bench" id="ada">
+    <div class="bh"><h2>Chip &amp; Physical Engineering — GPT-Ada vs Astra</h2></div>
+    <p class="src"><a href="https://openai.com/index/voyager/">OpenAI Voyager</a> (2026-12-21) · <a href="https://gdpx.semianalysis.com/">GDPx</a> · <a href="https://pcbgym.diode.computer/">Diode PCB Gym</a> · GPT-Ada is invitation-only preview — no public price/API listing at launch; results below are vendor-reported except GDPx.</p>
+    <div class="metrics">
+      <div class="mcard"><div class="k">5.0× RISC-V throughput</div><div class="d">Ada's passing RV64GC designs vs reference core (Astra 6.3: 2.1×). Simulated estimate, not silicon.</div></div>
+      <div class="mcard"><div class="k">62.6 PCB Gym hard</div><div class="d">Hardest placement/routing layouts, 0–100 (Astra 6.3: 33.1).</div></div>
+      <div class="mcard"><div class="k">45.48 circuit board</div><div class="d">Internal physical engineering eval, mean 0–100 (Astra 6.3: 23.57).</div></div>
+    </div>
+    <div class="tablecard"><div class="scroll"><table><thead><tr>
+      <th style="text-align:left">Internal physical engineering eval (0–100)</th><th>GPT-Ada</th><th>GPT-6.3 Astra</th>
+    </tr></thead><tbody>
+      <tr><td>Circuit board layout</td><td>45.48</td><td>23.57</td></tr>
+      <tr><td>FreeCAD design</td><td>17.74</td><td>13.07</td></tr>
+      <tr><td>Equipment design</td><td>5.49</td><td>3.28</td></tr>
+      <tr><td>Fluid &amp; structural design</td><td>36.32</td><td>31.45</td></tr>
+      <tr><td>Physics prediction</td><td>28.21</td><td>19.94</td></tr>
+    </tbody></table></div></div>
+    <p class="note">OpenAI internal eval (Voyager charts). Equipment design is still below 6/100 for both models.</p>
+    <div class="tablecard" style="margin-top:14px"><div class="scroll"><table><thead><tr>
+      <th style="text-align:left">Diode PCB Gym — hardest layouts (0–100)</th><th>Score</th>
+    </tr></thead><tbody>
+      <tr class="top"><td><span class="model">GPT-Ada</span></td><td>62.6</td></tr>
+      <tr><td><span class="model">GPT-6.3 Astra</span></td><td>33.1</td></tr>
+      <tr><td><span class="model">GPT-6.2 Astra</span></td><td>30.6</td></tr>
+      <tr><td><span class="model">Claude Fable 5.2</span></td><td>24.5</td></tr>
+      <tr><td><span class="model">Gemini 4 Neon</span></td><td>11.0</td></tr>
+    </tbody></table></div></div>
+    <p class="note">Chip design: 90% of Ada's RV64GC designs passed at max reasoning; passing designs averaged 5.0× reference estimated throughput vs 2.1× (6.3 Astra) / 1.6× (6.2 Astra). GDPx chip design (SemiAnalysis, Persistent): GPT-Ada 37.1 (no price) vs GPT-6.3 Astra 29.4 — Claude Opus 5.6 leads overall at 61.0 under a different harness. Check source footnotes before quoting gaps.</p>
+  </section>
 
   <section class="bench" id="repos">
     <div class="bh"><h2>GitHub Repos — Agents, MCP Servers &amp; Open-Source Stack</h2></div>
@@ -567,6 +598,7 @@ const REPOS=[
  ["soheil-mp/solidworks-mcp","MCAD MCP","soheil-mp","https://github.com/soheil-mp/solidworks-mcp","C# (.NET) MCP server controlling live SolidWorks instances via COM API."],
  ["Adam-CAD/CADAM","Agent","Adam-CAD","https://github.com/Adam-CAD/CADAM","Open-source text-to-CAD web application by Adam for generating parametric 3D models."],
  ["amagine-ai/Amagine3D","Agent","amagine-ai","https://github.com/amagine-ai/Amagine3D","Translates hardware requirements into editable 3D CAD designs."],
+ ["BackplaneWorks/Backplane","Agent","BackplaneWorks","https://github.com/BackplaneWorks/Backplane","Open-source (Rust, MIT) agentic hardware workspace: agents edit KiCad via IPC fork plus SolidCraft/FreeCAD files, with live review and KiStack skills."],
  ["ghbalf/freecad-ai","Agent","ghbalf","https://github.com/ghbalf/freecad-ai","AI assistant workbench embedded directly inside FreeCAD."],
  ["Pan-Chera/Multi-Agent-CAD","Agent","Pan-Chera","https://github.com/Pan-Chera/Multi-Agent-CAD","Decoupled multi-agent framework for iterative text-to-CAD generation."],
  ["mlightcad/awesome-cad-agent","Agent","mlightcad","https://github.com/mlightcad/awesome-cad-agent","Sister curated list focused on open-source CAD MCP servers and agent skills."],
