@@ -237,6 +237,7 @@ Chip design: from a written spec, Ada designed a **64-bit RV64GC out-of-order RI
 - <img src="https://github.com/ratchet-design.png?size=40" width="22" valign="middle">&nbsp; [ratchet](https://github.com/ratchet-design/ratchet) - Free, open-source local MCP server that runs a CalculiX FEA check on a single STEP part and returns safety factor, stress pictures and a report.
 - <img src="https://github.com/tanishqbhattad.png?size=40" width="22" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
 - <img src="https://github.com/soheil-mp.png?size=40" width="22" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
+- <img src="https://iptorch.com/acquisition-assets/iptorch-logo.png" width="20" valign="middle">&nbsp; [IPtorch Patent Search MCP](https://iptorch.com/free-patent-search-connector) - Free hosted Streamable HTTP MCP server (`https://iptorch.com/mcp/open`, no API key) for mechanical prior-art search, full-text inspection, and patent family lookup across 6.2M+ US (1976+) and EP (Dec 1978+) patents.
 
 ### Open-Source Agents & Generative CAD
 - <img src="https://github.com/amagine-ai.png?size=40" width="22" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
