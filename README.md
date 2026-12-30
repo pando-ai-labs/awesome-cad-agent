@@ -239,6 +239,7 @@ Chip design: from a written spec, Ada designed a **64-bit RV64GC out-of-order RI
 - <img src="https://github.com/tanishqbhattad.png?size=40" width="22" valign="middle">&nbsp; [rhino-mcp](https://github.com/tanishqbhattad/rhino-mcp) - Rhino 8 MCP server with 100+ modeling tools and geometry validation.
 - <img src="https://github.com/simriot.png?size=40" width="22" valign="middle">&nbsp; [sim4](https://github.com/simriot/sim4agent) - Hosted MCP server that runs finite-element stress checks on STEP parts and returns safety factor, displacement and a 3D result page (account needed, free monthly credits, beta).
 - <img src="https://github.com/soheil-mp.png?size=40" width="22" valign="middle">&nbsp; [solidworks-mcp](https://github.com/soheil-mp/solidworks-mcp) - C# (.NET) MCP server controlling live SolidWorks instances via COM API for parts, assemblies, and drawings.
+- <img src="https://github.com/darg-labs.png?size=40" width="22" valign="middle">&nbsp; [worldir](https://github.com/darg-labs/worldir) - MIT/Apache-2.0 Rust CLI and read-only MCP server that compiles STEP assemblies into an engineering IR and derives screw-by-screw assembly operations and robot-cell requirements.
 
 ### Open-Source Agents & Generative CAD
 - <img src="https://github.com/amagine-ai.png?size=40" width="22" valign="middle">&nbsp; [Amagine3D](https://github.com/amagine-ai/Amagine3D) - Translates hardware requirements into editable 3D CAD designs.
