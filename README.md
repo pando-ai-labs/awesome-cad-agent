@@ -16,7 +16,7 @@
 
 <p>
   <img src="assets/logo-icon.png" alt="PANDO.AI" width="26" valign="middle">&nbsp;
-  Curated by <a href="https://www.pandoai.net/"><b>PANDO.AI</b></a> — building autonomous end-to-end <b>Schematic &amp; PCB Artwork</b> agents <i>(MCAD on roadmap)</i>.
+  Curated by <a href="https://www.pandoai.net/"><b>PANDO.AI</b></a> (<a href="https://www.pandopcb.com">www.pandopcb.com</a>) — building autonomous end-to-end <b>Schematic &amp; PCB Artwork</b> agents <i>(MCAD on roadmap)</i>.
 </p>
 
 <p>
@@ -122,7 +122,7 @@ Over **$1.3B+** has flowed into AI-native hardware design, simulation, and manuf
 | <img src="https://www.google.com/s2/favicons?domain=lumafield.com&sz=64" width="26" valign="middle">&nbsp; **[Lumafield](https://www.lumafield.com)** | QA / Inspection | **$160M+** *($75M Series C + $50M Debt, 2025)* | IVP, Spark Capital, SVB | Accessible industrial X-ray CT + AI defect & geometry inspection |
 | <img src="https://www.google.com/s2/favicons?domain=instrumental.com&sz=64" width="26" valign="middle">&nbsp; **[Instrumental](https://www.instrumental.com)** | Manufacturing AI | **$80M+** *($50M Series C + NVentures, 2026)* | BAM Elevate, Canaan, NVentures | Vision AI & production data platform for electronics/PCB defect detection |
 | <img src="https://www.google.com/s2/favicons?domain=cofactr.com&sz=64" width="26" valign="middle">&nbsp; **[Cofactr](https://www.cofactr.com)** | BOM & Supply Chain | **$28.8M** *($17.2M Series A, Dec 2024)* | Bain Capital Ventures, YC | AI-powered electronics procurement, BOM risk & logistics |
-| <img src="https://www.google.com/s2/favicons?domain=breadboard.co&sz=64" width="26" valign="middle">&nbsp; **[Breadboard](https://www.breadboard.co)** | BOM & Sourcing | **$5M** *(Acquired by EETech, Jul 2025)* | Founder Collective, Twelve Below | Automated electronics component sourcing & purchasing workflows |
+| <img src="https://www.google.com/s2/favicons?domain=breadboard.com&sz=64" width="26" valign="middle">&nbsp; **[Breadboard](https://www.breadboard.com)** | BOM & Sourcing | **$5M** *(Acquired by EETech, Jul 2025)* | Founder Collective, Twelve Below | Automated electronics component sourcing & purchasing workflows |
 
 <sub>Legend: ✅ Core focus · ⚠️ Partial / assisted · ❌ Not covered · 🗓️ On roadmap. Funding figures reflect publicly announced rounds; PRs welcome for updates.</sub>
 
@@ -467,5 +467,5 @@ Dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publi
 <div align="center">
   <img src="assets/logo.png" alt="PANDO.AI" width="240"><br>
   <b>Curated by <a href="https://www.pandoai.net/">PANDO.AI</a></b> — Automating end-to-end Schematic &amp; PCB Artwork design with AI.<br>
-  <sub>Building hardware? <a href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Request Early Access (chan@pandoai.net)</a> · <a href="https://www.pandoai.net/">pandoai.net</a> · Star this repo to track the Hardware AI landscape.</sub>
+  <sub>Building hardware? <a href="mailto:chan@pandoai.net?subject=PANDO.AI%20Early%20Access">Request Early Access (chan@pandoai.net)</a> · <a href="https://www.pandoai.net/">pandoai.net</a> · <a href="https://www.pandopcb.com">www.pandopcb.com</a> · Star this repo to track the Hardware AI landscape.</sub>
 </div>
