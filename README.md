@@ -302,6 +302,7 @@ Real-world hardware teams overwhelmingly run on these incumbent suites. Understa
 
 ### Mechanical CAD (MCAD) — Scriptable & Code-First
 - <img src="https://github.com/gumyr.png?size=40" width="22" valign="middle">&nbsp; [build123d](https://github.com/gumyr/build123d) - Pythonic, context-managed B-Rep CAD library built on OpenCASCADE.
+- <img src="https://github.com/Archee-Studio.png?size=40" width="22" valign="middle">&nbsp; [Cadaver](https://github.com/Archee-Studio/cadaver) - Headless CAD CLI for agents that reads, edits, converts and renders DWG and DXF files.
 - <img src="https://github.com/CadQuery.png?size=40" width="22" valign="middle">&nbsp; [CadQuery](https://github.com/CadQuery/cadquery) - Popular Python parametric CAD scripting framework widely used as an LLM code-generation target.
 - <img src="https://github.com/FreeCAD.png?size=40" width="22" valign="middle">&nbsp; [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Open-source parametric 3D modeler with full Python API and headless execution mode.
 - <img src="https://github.com/openscad.png?size=40" width="22" valign="middle">&nbsp; [OpenSCAD](https://github.com/openscad/openscad) - Declarative CSG solid modeler for programmers and text-to-CAD pipelines.
