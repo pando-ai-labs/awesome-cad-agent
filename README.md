@@ -301,6 +301,7 @@ Real-world hardware teams overwhelmingly run on these incumbent suites. Understa
 - <img src="https://github.com/curtacircuitos.png?size=40" width="22" valign="middle">&nbsp; [pcb-tools](https://github.com/curtacircuitos/pcb-tools) - Python library for parsing and rendering Gerber and Excellon manufacturing files.
 
 ### Mechanical CAD (MCAD) — Scriptable & Code-First
+- <img src="https://github.com/Archee-Studio.png?size=40" width="22" valign="middle">&nbsp; [Arc](https://github.com/Archee-Studio/arc) - Apache-2.0 text language for mechanical parts: the compiler checks units, fits and rules and writes drawings and STEP, with a CLI and MCP server for agents.
 - <img src="https://github.com/gumyr.png?size=40" width="22" valign="middle">&nbsp; [build123d](https://github.com/gumyr/build123d) - Pythonic, context-managed B-Rep CAD library built on OpenCASCADE.
 - <img src="https://github.com/CadQuery.png?size=40" width="22" valign="middle">&nbsp; [CadQuery](https://github.com/CadQuery/cadquery) - Popular Python parametric CAD scripting framework widely used as an LLM code-generation target.
 - <img src="https://github.com/FreeCAD.png?size=40" width="22" valign="middle">&nbsp; [FreeCAD](https://github.com/FreeCAD/FreeCAD) - Open-source parametric 3D modeler with full Python API and headless execution mode.
